@@ -41,7 +41,12 @@ def formation(request):
 
 @require_GET
 def demonstration(request):
-    return render(request, 'formation.html', catalogue(request, demonstration=True))
+    contexte = catalogue(request, demonstration=True)
+    # Le template partagé attend cette clé pour afficher le bloc dédié.
+    # Sans elle, les cartes apparaissent dans les domaines mais le texte
+    # « Démonstration non clinique » du bloc de présentation est absent.
+    contexte['formations_demo'] = contexte['niveaux']
+    return render(request, 'formation.html', contexte)
 
 
 @require_GET
