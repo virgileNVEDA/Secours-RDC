@@ -1,0 +1,99 @@
+{
+  "vues": [
+    {
+      "vue": "catalogue",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "demonstration",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "programme",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "lecon",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "quiz",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "catalogue",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "demonstration",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "programme",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "lecon",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "quiz",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "catalogue",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "demonstration",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "programme",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "lecon",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "quiz",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 1440,
+      "debordement": false
+    }
+  ],
+  "erreurs_js": [],
+  "parcours": "leçon → quiz échoué → reprise → quiz réussi → progression persistée",
+  "medias": "illustration avec alt, média manquant masqué, vidéo absente sans bloc cassé",
+  "confidentialite": "nouvelle session isolée et aperçu réservé au compte autorisé",
+  "donnees": "copie temporaire ; aucune publication sur la base réelle"
+}

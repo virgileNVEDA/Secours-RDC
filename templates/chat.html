@@ -1,0 +1,192 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Urgence SOS · Secours RDC{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/chat.css' %}">{% endblock %}
+{% block content %}<div class="interactive-page"><p class="notice">Guides du prototype : revue médicale humaine à réaliser. Cet espace ne déclenche aucun appel aux secours. L’annuaire est indicatif et non vérifié localement.</p><!-- EN-TÊTE -->
+
+<div class="header">
+
+  <h1>🆘 Assistant Secours RDC</h1>
+
+  <p>
+    Décrivez la situation par écrit. La voix est optionnelle ; une photo seule ne suffit pas à choisir un guide.
+  </p>
+
+</div>
+
+
+<!-- LOCALISATION -->
+
+<div id="locStatus" class="location">
+
+  📍 Recherche de votre position...
+
+</div>
+
+
+<!-- ZONE DE COMMUNICATION -->
+
+<div class="input-box">
+
+  {% csrf_token %}
+
+
+  <label for="textInput">Votre situation</label><textarea
+    id="textInput"
+    placeholder="Ex : Mon enfant vient de se brûler... Que dois-je faire ?"
+  ></textarea>
+
+
+  <!-- CAMERA -->
+
+  <div
+    id="cameraBox"
+    class="camera-box"
+  >
+
+    <video
+      id="cameraVideo"
+      autoplay
+      playsinline
+    ></video>
+
+
+    <div class="camera-actions">
+
+      <button
+        type="button"
+        id="takePhoto"
+        class="take-photo"
+      >
+
+        📸 Prendre la photo
+
+      </button>
+
+
+      <button
+        type="button"
+        id="closeCamera"
+        class="close-camera"
+      >
+
+        ✕ Fermer
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <canvas id="canvas"></canvas>
+
+
+  <!-- APERÇU IMAGE -->
+
+  <img
+    id="preview"
+    alt="Image envoyée à l'IA"
+  >
+
+
+  <!-- BOUTONS -->
+
+  <div class="actions">
+
+
+    <button
+      id="micro"
+      class="action voice"
+      type="button"
+    >
+
+      <span class="action-icon">🎙️</span>
+
+      Parler
+
+    </button>
+
+
+    <button
+      id="camBtn"
+      class="action camera"
+      type="button"
+    >
+
+      <span class="action-icon">📷</span>
+
+      Photo
+
+    </button>
+
+
+    <button
+      id="sendText"
+      class="action send"
+      type="button"
+    >
+
+      <span class="action-icon">➤</span>
+
+      Envoyer
+
+    </button>
+
+
+  </div>
+
+</div>
+
+
+<!-- REPONSE IA -->
+
+<div class="ai-box">
+
+  <div class="ai-title">
+
+    🤖 Assistant IA
+
+  </div>
+
+
+  <div id="response" role="status" aria-live="polite">
+
+    Décrivez une situation pour commencer.
+
+  </div>
+
+
+  <button
+    id="speakButton"
+    class="speak-button"
+    type="button"
+  >
+
+    🔊 Écouter la réponse
+
+  </button>
+
+</div>
+
+
+<!-- AVERTISSEMENT -->
+
+<div class="warning">
+
+  ⚠️ L'assistant fournit une orientation de premiers secours
+  et ne remplace pas un professionnel de santé.
+  En cas de situation grave, une orientation vers une structure
+  de soins doit être recherchée rapidement.
+
+</div>
+
+
+<a
+  class="back"
+  href="{% url 'home' %}"
+>
+
+  ← Retour à l'accueil
+
+</a></div>{% endblock %}
+{% block scripts %}<script src="{% static 'js/chat.js' %}" defer></script>{% endblock %}

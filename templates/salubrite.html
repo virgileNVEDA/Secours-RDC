@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Défi salubrité · Secours RDC{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/salubrite.css' %}">{% endblock %}
+{% block content %}<div class="interactive-page"><h1>📷 Challenge Salubrité</h1>
+<p class="sub">Photographie un endroit sale de ton quartier avant/après le nettoyage. Ensemble, on rend nos villes plus saines.</p>
+
+<div class="card">
+  <form id="challengeForm" method="post" enctype="multipart/form-data">{% csrf_token %}
+    <label for="pseudo">Ton prénom ou pseudo</label>
+    <input type="text" id="pseudo" name="pseudo" maxlength="100" placeholder="Ex : Gracia" required>
+
+    <label for="quartier">Quartier / Commune</label>
+    <input type="text" id="quartier" name="quartier" maxlength="100" placeholder="Ex : Lemba, Kinshasa" required>
+
+    <label for="description">Description (optionnel)</label>
+    <textarea id="description" name="description" rows="2" placeholder="Ex : Décharge sauvage nettoyée avec 5 voisins"></textarea>
+
+    <label for="photo_avant">Photo AVANT *</label>
+    <input type="file" id="photo_avant" name="photo_avant" accept="image/*" required>
+
+    <label for="photo_apres">Photo APRÈS (optionnel)</label>
+    <input type="file" id="photo_apres" name="photo_apres" accept="image/*">
+
+    <button type="submit" class="send">Envoyer pour revue</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<div class="card">
+  <strong>Dernières participations</strong>
+  {% for pub in publications %}
+  <div class="pub">
+    <div class="who">{{ pub.pseudo }}</div>
+    <div class="where">📍 {{ pub.quartier }} — {{ pub.date|date:"d/m/Y" }}</div>
+    <img src="{{ pub.photo_avant.url }}" alt="Photo avant">
+    {% if pub.photo_apres %}<img src="{{ pub.photo_apres.url }}" alt="Photo après">{% endif %}
+    {% if pub.description %}<p style="font-size:13px;color:#555;">{{ pub.description }}</p>{% endif %}
+  </div>
+  {% empty %}
+  <p style="font-size:13px;color:#888;">Aucune participation pour l'instant. Sois la première !</p>
+  {% endfor %}
+</div>
+
+<a class="back" href="{% url 'home' %}">← Retour à l'accueil</a></div>{% endblock %}
+{% block scripts %}<script src="{% static 'js/salubrite.js' %}" defer></script>{% endblock %}

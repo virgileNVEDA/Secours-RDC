@@ -1,0 +1,110 @@
+
+
+
+
+
+h1 { color: #D9534F; font-size: 23px; margin: 0 0 7px; }
+.sub { color: #666; font-size: 13px; line-height: 1.5; margin: 0 0 18px; }
+
+.timer-wrap, .question-box, .video-box {
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.timer-label { font-size: 13px; color: #666; margin-bottom: 7px; }
+.timer-bar { height: 9px; background: #eee; border-radius: 8px; overflow: hidden; }
+#timerFill { height: 100%; width: 100%; background: #2E6B57; transition: width .4s linear; }
+
+.scene {
+  min-height: 155px;
+  background: #E8F0F8;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.scene-emoji { font-size: 64px; line-height: 1.3; }
+.scene-caption { font-size: 12px; color: #46536B; margin-top: 8px; }
+
+.scene img {
+  display: none;
+  max-width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+#questionText {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 9px;
+  padding: 13px;
+  border-radius: 10px;
+  border: 2px solid #eee;
+  background: #fafafa;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.option:disabled { cursor: default; opacity: 1; }
+.option.good { border-color: #2E6B57; background: #e8f3ee; }
+.option.bad { border-color: #D9534F; background: #fbeaea; }
+
+#feedback {
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 35px;
+  margin: 12px 2px 0;
+}
+
+.score-line { font-size: 19px; line-height: 1.5; font-weight: bold; color: #2F3C7E; }
+.result-detail { line-height: 1.6; font-size: 14px; }
+
+.cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.cta-site { background: #2F3C7E; }
+.cta-share { background: #2E6B57; }
+.cta-retry { background: #E8A34D; color: #231F20; }
+
+.video-box h2 { font-size: 17px; color: #2F3C7E; }
+.video-box p { font-size: 13px; line-height: 1.5; color: #555; }
+.video-box video { width: 100%; border-radius: 10px; }
+.hidden { display: none !important; }
+
+.back {
+  display: block;
+  margin-top: 20px;
+  color: #2F3C7E;
+  text-decoration: none;
+  font-size: 14px;
+}

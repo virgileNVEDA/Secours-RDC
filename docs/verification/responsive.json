@@ -1,0 +1,79 @@
+{
+  "ecrans": [
+    {
+      "page": "accueil",
+      "largeur": 360,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "sos",
+      "largeur": 360,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "formation",
+      "largeur": 360,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "jeux",
+      "largeur": 360,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "accueil",
+      "largeur": 768,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "sos",
+      "largeur": 768,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "formation",
+      "largeur": 768,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "jeux",
+      "largeur": 768,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "accueil",
+      "largeur": 1440,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "sos",
+      "largeur": 1440,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "formation",
+      "largeur": 1440,
+      "debordement": false,
+      "navigation_active": true
+    },
+    {
+      "page": "jeux",
+      "largeur": 1440,
+      "debordement": false,
+      "navigation_active": true
+    }
+  ],
+  "erreurs_js": [],
+  "jeu": "catalogue accessible ; parties serveur dans check_phase3.py",
+  "clavier": "lien d’évitement et accès contenu OK"
+}

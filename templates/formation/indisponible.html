@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card"><h1>Étape indisponible</h1><p>{% if not etape.prete %}Ce contenu est en préparation ou en attente de revue humaine.{% else %}Terminez les étapes précédentes pour accéder à ce contenu.{% endif %}</p><a class="button" href="{% url 'niveau' etape.niveau_id %}">Retour au niveau</a></section>{% endblock %}

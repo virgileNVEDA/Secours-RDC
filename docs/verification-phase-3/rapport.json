@@ -1,0 +1,147 @@
+{
+  "vues": [
+    {
+      "vue": "catalogue",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "regles",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "question",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "bilan",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "chronometre",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "expiration",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "scenario",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "bilan-scenario",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "vue": "catalogue",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "regles",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "question",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "bilan",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "chronometre",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "expiration",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "scenario",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "bilan-scenario",
+      "largeur": 768,
+      "debordement": false
+    },
+    {
+      "vue": "catalogue",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "regles",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "question",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "correction",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "bilan",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "chronometre",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "expiration",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "scenario",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "vue": "bilan-scenario",
+      "largeur": 1440,
+      "debordement": false
+    }
+  ],
+  "erreurs_js": [],
+  "clavier": "lien d’évitement et choix radio par espace/flèche vérifiés",
+  "quiz": "correction persistée, bilan à 66 %, une erreur à revoir",
+  "chrono": "démarrage explicite, correction sans horloge, échéance serveur simulée puis expiration réelle",
+  "scenario": "aperçu privé, deux décisions, conséquences et bilan à 50 %",
+  "concurrence": "deux soumissions simultanées sur SQLite fichier : une seule réponse",
+  "isolation": "autre session refusée ; aucun historique hérité",
+  "donnees": "copie temporaire, médias absents, aucune publication réelle"
+}

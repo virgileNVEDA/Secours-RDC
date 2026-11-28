@@ -1,0 +1,9 @@
+{% load static %}<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#073b80">
+<title>{% block title %}Secours RDC · Apprendre pour agir{% endblock %}</title>
+{% block styles %}{% endblock %}<link rel="stylesheet" href="{% static 'css/site.css' %}"></head><body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>{% include 'includes/header.html' %}
+{% if demo_mode %}<aside class="demo-banner" aria-label="Mode démonstration"><div class="container"><strong>Mode démonstration — contenus en cours de préparation</strong><p>Essais locaux uniquement · aucune publication ni approbation médicale. Progression et résultats de démonstration séparés du mode normal.</p></div></aside>{% endif %}
+<main id="contenu" tabindex="-1" class="container">{% block content %}{% endblock %}</main>
+{% include 'includes/footer.html' %}<nav class="mobile-nav" aria-label="Navigation principale mobile">{% include 'includes/navigation.html' %}</nav>
+{% block scripts %}{% endblock %}</body></html>

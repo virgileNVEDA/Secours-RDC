@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "files.exclude": {"**/__pycache__": true, "**/*.pyc": true}
+}

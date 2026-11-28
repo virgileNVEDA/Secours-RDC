@@ -1,0 +1,87 @@
+{
+  "ecrans": [
+    {
+      "ecran": "accueil",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "programme",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "lecon",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "quiz",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "correction",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "progression",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "scenario-regles",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "scenario-resultat",
+      "largeur": 360,
+      "debordement": false
+    },
+    {
+      "ecran": "accueil",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "programme",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "lecon",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "quiz",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "correction",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "progression",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "scenario-regles",
+      "largeur": 1440,
+      "debordement": false
+    },
+    {
+      "ecran": "scenario-resultat",
+      "largeur": 1440,
+      "debordement": false
+    }
+  ],
+  "mode_normal": "brouillons inaccessibles, URL sans effet",
+  "contenus_editoriaux": "tous inchangés",
+  "support": "Chrome local automatisé, sans appareil physique"
+}
