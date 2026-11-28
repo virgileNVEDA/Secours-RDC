@@ -97,6 +97,25 @@ class SectionInline(admin.StackedInline):
     extra = 0
 
 
+# ============================================================================
+# MODIFICATION DE VIRGILE — ressources directement dans la fiche d'une leçon
+# L'équipe peut ajouter et ordonner plusieurs supports sans quitter la leçon.
+# ============================================================================
+class RessourceInline(admin.TabularInline):
+    model = models.RessourcePedagogique
+    extra = 1
+    fields = (
+        "type_ressource",
+        "titre",
+        "fichier",
+        "url_externe",
+        "description",
+        "ordre",
+        "actif",
+    )
+    ordering = ("ordre",)
+
+
 class QuestionInline(admin.StackedInline):
     model = models.QuestionQuiz
     form = QuestionQuizForm
@@ -122,7 +141,7 @@ class EtapeAdmin(EditorialAdmin):
     def get_inlines(self, request, obj):
         if not obj:
             return ()
-        return (QuestionInline,) if obj.type_etape == 'quiz' else (SectionInline,)
+        return (QuestionInline,) if obj.type_etape == 'quiz' else (SectionInline, RessourceInline)
 
 
 @admin.register(models.QuestionQuiz)
@@ -220,3 +239,22 @@ class JournalAdmin(admin.ModelAdmin):
 class PublicationAdmin(admin.ModelAdmin):
     list_display = ("pseudo", "quartier", "date", "approuve")
     list_filter = ("approuve",)
+
+
+# ============================================================================
+# MODIFICATION DE VIRGILE — administration centralisée des ressources
+# Vue autonome utile pour rechercher, corriger ou désactiver un support.
+# ============================================================================
+@admin.register(models.RessourcePedagogique)
+class RessourcePedagogiqueAdmin(admin.ModelAdmin):
+    list_display = ("titre", "type_ressource", "etape", "ordre", "actif")
+    list_filter = ("type_ressource", "actif", "etape__niveau")
+    search_fields = (
+        "titre",
+        "description",
+        "etape__titre",
+        "etape__niveau__titre",
+    )
+    autocomplete_fields = ("etape",)
+    list_select_related = ("etape", "etape__niveau")
+    ordering = ("etape__niveau__numero", "etape__numero", "ordre")

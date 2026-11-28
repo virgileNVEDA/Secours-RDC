@@ -1,6 +1,14 @@
 from django.db.models.signals import pre_save, post_save, post_delete
 from django.dispatch import receiver
-from .models import QuestionQuiz, SectionLecon, EtapeNiveau, ScenarioJeu, NoeudScenario, ChoixScenario
+from .models import (
+    QuestionQuiz,
+    SectionLecon,
+    EtapeNiveau,
+    ScenarioJeu,
+    NoeudScenario,
+    ChoixScenario,
+    RessourcePedagogique,  # MODIFICATION DE VIRGILE : ressources pédagogiques.
+)
 from .services.editorial import invalider
 
 
@@ -36,3 +44,16 @@ def invalider_scenario(sender, instance, **kwargs):
     ids={actuel,getattr(instance,'_ancien_scenario_id',None)}-{None}
     for scenario in ScenarioJeu.objects.filter(pk__in=ids):
         invalider(scenario)
+
+
+# ============================================================================
+# MODIFICATION DE VIRGILE — cycle éditorial des ressources pédagogiques
+# Toute modification d'une ressource force une nouvelle revue de sa leçon.
+# ============================================================================
+@receiver(post_save, sender=RessourcePedagogique)
+@receiver(post_delete, sender=RessourcePedagogique)
+def invalider_etape_ressource(sender, instance, **kwargs):
+    """Remet la leçon en revue après ajout, modification ou retrait d'une ressource."""
+    etape = EtapeNiveau.objects.filter(pk=instance.etape_id).first()
+    if etape:
+        invalider(etape)

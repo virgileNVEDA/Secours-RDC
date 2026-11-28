@@ -9,6 +9,8 @@ urlpatterns = [
     path("formation/apercu/etape/<int:pk>/", formation_views.apercu_etape, name="apercu_etape"),
     path("formation/media/image/<str:type_objet>/<int:pk>/", formation_views.illustration, name="formation_image"),
     path("formation/media/video/<int:pk>/", formation_views.video, name="formation_video"),
+# MODIFICATION DE VIRGILE — route sécurisée des ressources complémentaires.
+    path("formation/media/ressource/<int:pk>/", formation_views.ressource, name="formation_ressource"),
     path("formation/media/fichier/<path:name>", formation_views.fichier_prive, name="formation_fichier"),
     path("formation/niveau/<int:pk>/", formation_views.niveau, name="niveau"),
     path("formation/etape/<int:pk>/", formation_views.etape, name="etape"),

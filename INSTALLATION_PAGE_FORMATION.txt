@@ -1,0 +1,44 @@
+INSTALLATION — PAGE FORMATION SECOURS RDC
+========================================
+
+LIVRAISON COMPLÈTE
+------------------
+Cette archive contient le projet complet basé sur l'archive source envoyée,
+avec les modifications de la Page Formation déjà intégrées.
+
+Pour remplacer le projet local :
+1. Fermer le serveur Django.
+2. Faire une copie de sauvegarde du dossier actuel et de la base de données.
+3. Décompresser cette archive dans un nouveau dossier de travail.
+4. Ouvrir ce nouveau dossier dans PyCharm.
+5. Réactiver le même environnement virtuel et installer les dépendances du projet.
+6. Exécuter d'abord : python manage.py check
+7. Si le contrôle est sans erreur, exécuter : python manage.py migrate
+8. Lancer les tests : python manage.py test core
+
+MISE À JOUR D'UN PROJET EXISTANT
+--------------------------------
+Le dossier PATCH_PAGE_FORMATION contient uniquement les fichiers modifiés,
+avec leurs chemins d'origine. Copier chaque fichier au même emplacement.
+Les fichiers fournis sont des fichiers complets, pas des extraits.
+
+IMPORTANT : cette mise à jour est construite à partir de l'archive
+ProjetSecours-nouvelle-version.zip. Si d'autres membres ont modifié depuis
+les mêmes fichiers, comparer leurs changements avant remplacement pour éviter
+d'écraser leur travail.
+
+La migration 0008_ressourcepedagogique.py doit rester dans core/migrations.
+Ne créez pas une deuxième migration portant le même numéro.
+
+VÉRIFICATION
+------------
+Dans le terminal PyCharm, avec l'environnement virtuel activé :
+
+    python manage.py check
+
+Puis seulement si le contrôle est sans erreur :
+
+    python manage.py migrate
+    python manage.py test core
+
+Ne pas supprimer les migrations déjà présentes ni la base de données.

@@ -1,0 +1,73 @@
+SECOURS RDC — JOURNAL DES MODIFICATIONS DE VIRGILE
+=================================================
+
+BASE DE TRAVAIL
+---------------
+Archive source : ProjetSecours-nouvelle-version.zip
+Application : Django / application `core`
+Périmètre : Page Formation uniquement
+
+OBJECTIF
+--------
+Améliorer la présentation et les supports de la Page Formation sans
+remplacer l'architecture de l'équipe ni supprimer les fonctions existantes.
+
+MODIFICATIONS APPORTÉES
+-----------------------
+1. Catalogue de formations
+   - Présentation responsive et hiérarchie visuelle clarifiée.
+   - Recherche textuelle instantanée.
+   - Filtres par domaine et difficulté.
+   - Cartes de formation avec progression et accès au programme.
+
+2. Lecteur de leçon
+   - Présentation structurée des objectifs, sections, vidéo et points clés.
+   - Bibliothèque de ressources complémentaires par leçon.
+   - Lecture intégrée des audios et vidéos compatibles.
+   - Liens de consultation/téléchargement pour les documents et images.
+
+3. Ressources pédagogiques
+   - Nouveau modèle RessourcePedagogique.
+   - Types : PDF, audio, vidéo, image et lien externe.
+   - Validation du type et de l'extension du fichier.
+   - Limite applicative de 200 Mo par ressource.
+   - Ordre d'affichage et activation/désactivation.
+
+4. Administration et sécurité
+   - Ajout des ressources dans la fiche d'une leçon.
+   - Écran d'administration autonome pour rechercher et gérer les ressources.
+   - Route de diffusion privée qui vérifie le statut de la leçon parente.
+   - Une modification de ressource remet la leçon dans le cycle de revue éditoriale.
+
+CONVENTIONS D'ÉQUIPE
+--------------------
+- Les fichiers restent dans les dossiers d'origine.
+- Les ajouts sont identifiés par « MODIFICATION DE VIRGILE ».
+- Les fonctionnalités hors Page Formation sont conservées depuis l'archive source.
+- La feuille CSS premium est chargée uniquement sur les pages Formation.
+- Le code existant de progression, de démonstration, de quiz et de revue éditoriale
+  reste la base du fonctionnement.
+
+FICHIERS MODIFIÉS
+-----------------
+core/admin.py
+core/formation_views.py
+core/migrations/0008_ressourcepedagogique.py (nouveau)
+core/models.py
+core/signals.py
+core/urls.py
+static/css/formation-premium.css (nouveau)
+static/js/formation.js
+templates/base.html
+templates/formation.html
+templates/formation/carte.html
+templates/formation/etape.html
+templates/formation/niveau.html
+
+VÉRIFICATIONS EFFECTUÉES
+------------------------
+- Compilation syntaxique Python : réussie.
+- Vérification syntaxique JavaScript (Node.js) : réussie.
+- `python manage.py check` : non exécuté dans l'environnement de livraison,
+  car Django n'y est pas installé. Il doit être exécuté dans l'environnement
+  virtuel du projet avant toute migration.

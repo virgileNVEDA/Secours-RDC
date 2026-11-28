@@ -1,10 +1,151 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Formation · Secours RDC{% endblock %}
-{% block content %}
-<section class="page-banner"><p class="eyebrow">{% if demonstration %}Démonstration non clinique{% else %}Formation{% endif %}</p><h1>{% if demonstration %}Prendre en main la plateforme{% else %}Apprendre, une étape à la fois{% endif %}</h1><p>{% if demonstration %}Un parcours distinct pour découvrir la navigation et la progression. Aucun geste médical n’est enseigné ici.{% else %}Prévenir les risques et découvrir les premiers secours. Choisissez parmi les contenus {% if demo_mode %}disponibles pour les essais locaux, y compris les brouillons rédigés{% else %}publiés par l’équipe{% endif %}.{% endif %}</p></section>
-<section class="card progress-panel"><div><h2>Ma progression{% if demonstration %} de démonstration{% endif %}</h2><p>{{ acquis }} / {{ total }} étapes achevées · Session de ce navigateur</p>{% if not total %}<p>Les contenus de ce parcours sont en préparation.</p>{% endif %}</div><div class="progress-summary"><strong>{{ pourcentage }} %</strong><label for="formation-progress">Progression des formations{% if demo_mode %} en démonstration{% else %} publiées{% endif %}</label><progress id="formation-progress" max="100" value="{{ pourcentage }}">{{ pourcentage }} %</progress></div></section>
-<p class="notice">Les étapes et les niveaux se suivent dans l’ordre. Les contenus en préparation ne sont jamais acquis. Une approbation interne ne constitue aucun agrément officiel. Conservez les cookies de ce navigateur pour reprendre votre progression.</p>
-{% include 'formation/demonstrations.html' %}
-{% for domaine in domaines %}<section aria-labelledby="domaine-{{ domaine.code }}"><div class="section-heading"><h2 id="domaine-{{ domaine.code }}">{{ domaine.titre }}</h2><span>{{ domaine.formations|length }} formation{{ domaine.formations|length|pluralize }}{% if not demo_mode %} publiée{{ domaine.formations|length|pluralize }}{% endif %}</span></div><div class="grid level-grid">{% for niveau in domaine.formations %}{% include 'formation/carte.html' %}{% empty %}<div class="card empty-state"><span class="tile-icon blue" aria-hidden="true">▤</span><h3>En préparation</h3><p>Aucune formation publiée dans ce domaine pour le moment. Les contenus seront disponibles après rédaction et revue de l’équipe.</p></div>{% endfor %}</div></section>{% endfor %}
-<section class="card demo-callout"><h2>{% if demonstration %}Retrouver les formations{% else %}Découvrir le fonctionnement du site{% endif %}</h2><p>{% if demonstration %}Cette démonstration a une progression indépendante des contenus de prévention et de premiers secours.{% else %}Une démonstration non clinique permet de découvrir le parcours avant de suivre une formation, {% if demo_mode %}dans ce mode local{% else %}dès sa publication par l’équipe{% endif %}.{% endif %}</p><a class="button secondary" href="{% if demonstration %}{% url 'formation' %}{% else %}{% url 'demonstration' %}{% endif %}">{% if demonstration %}Retour au catalogue{% else %}Voir la démonstration{% endif %} →</a></section>
+{# ======================================================================== #}
+{# MODIFICATION DE VIRGILE — catalogue de formations avec recherche/filtres #}
+{# ======================================================================== #}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/formation-premium.css' %}">
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/formation.js' %}" defer></script>{% endblock %}
+
+{% block title %}Catalogue des formations · Secours RDC{% endblock %}
+
+{% block content %}
+<section class="formation-hero">
+    <div class="formation-hero-copy">
+        <p class="eyebrow">
+            {% if demonstration %}Parcours de découverte{% else %}Académie Secours RDC{% endif %}
+        </p>
+        <h1>
+            {% if demonstration %}
+                Explorez la plateforme à votre rythme
+            {% else %}
+                Des compétences utiles. Des gestes mieux préparés.
+            {% endif %}
+        </h1>
+        <p>
+            {% if demonstration %}
+                Un parcours de démonstration non clinique, indépendant des formations
+                de prévention et de premiers secours.
+            {% else %}
+                Apprenez progressivement grâce à des leçons structurées, des supports
+                multimédias et des évaluations.
+            {% endif %}
+        </p>
+        <div class="formation-hero-stats">
+            <span><strong>{{ total }}</strong> étapes</span>
+            <span><strong>{{ pourcentage }}%</strong> progression</span>
+            <span><strong>{{ domaines|length }}</strong> domaines</span>
+        </div>
+    </div>
+
+    <div class="formation-hero-art" aria-hidden="true">
+        <span>✚</span>
+        <small>APPRENDRE · PRÉVENIR · AGIR</small>
+    </div>
+</section>
+
+<section class="formation-progress card" aria-label="Votre progression">
+    <div>
+        <p class="eyebrow">Votre apprentissage</p>
+        <h2>Reprenez là où vous en étiez</h2>
+        <p>
+            {{ acquis }} étape{{ acquis|pluralize }} terminée{{ acquis|pluralize }}
+            sur {{ total }} · progression liée à cette session
+        </p>
+    </div>
+    <div class="formation-progress-value">
+        <strong>{{ pourcentage }}%</strong>
+        <progress max="100" value="{{ pourcentage }}">{{ pourcentage }}%</progress>
+    </div>
+</section>
+
+<p class="notice">
+    Les formations suivent un parcours progressif. Les contenus en préparation
+    ne sont pas accessibles au public. Une approbation interne ne constitue pas
+    un agrément officiel ni une validation médicale.
+</p>
+
+{# MODIFICATION DE VIRGILE — recherche textuelle et filtres du catalogue. #}
+<div class="catalog-tools" role="search" aria-label="Filtrer les formations">
+    <label class="catalog-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+            id="formation-search"
+            type="search"
+            placeholder="Rechercher une formation…"
+            aria-label="Rechercher une formation"
+        >
+    </label>
+
+    <label class="catalog-filter">
+        Domaine
+        <select id="formation-domain">
+            <option value="all">Tous les domaines</option>
+            {% for domaine in domaines %}
+                <option value="{{ domaine.code }}">{{ domaine.titre }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label class="catalog-filter">
+        Difficulté
+        <select id="formation-level">
+            <option value="all">Tous les niveaux</option>
+            <option value="debutant">Débutant</option>
+            <option value="intermediaire">Intermédiaire</option>
+            <option value="avance">Avancé</option>
+        </select>
+    </label>
+</div>
+
+{% include 'formation/demonstrations.html' %}
+
+{% for domaine in domaines %}
+    <section class="catalog-section" data-domain-section="{{ domaine.code }}">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Parcours thématique</p>
+                <h2>{{ domaine.titre }}</h2>
+            </div>
+            <span>{{ domaine.formations|length }} parcours</span>
+        </div>
+
+        <div class="grid level-grid">
+            {% for niveau in domaine.formations %}
+                {% include 'formation/carte.html' %}
+            {% empty %}
+                <div class="card empty-state">
+                    <h3>Contenus en préparation</h3>
+                    <p>Les formations de ce domaine seront publiées après rédaction et revue.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endfor %}
+
+<p id="formation-empty" class="card empty-state" hidden>
+    Aucune formation ne correspond à votre recherche.
+</p>
+
+<section class="card demo-callout">
+    <h2>
+        {% if demonstration %}
+            Revenir aux formations
+        {% else %}
+            Découvrir le parcours de démonstration
+        {% endif %}
+    </h2>
+    <p>
+        La démonstration permet de découvrir la navigation sans mélanger sa
+        progression avec les formations principales.
+    </p>
+    <a class="button secondary" href="{% if demonstration %}{% url 'formation' %}{% else %}{% url 'demonstration' %}{% endif %}">
+        {% if demonstration %}Retour au catalogue{% else %}Découvrir la démonstration{% endif %} →
+    </a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/formation.js' %}" defer></script>
+{% endblock %}

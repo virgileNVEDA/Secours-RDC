@@ -354,3 +354,83 @@ class ReponseJeu(models.Model):
     class Meta:
         ordering = ('numero',)
         constraints = [models.UniqueConstraint(fields=['partie','numero'],name='reponse_unique_par_partie_et_numero')]
+
+
+# ============================================================================
+# MODIFICATION DE VIRGILE — bibliothèque de ressources pédagogiques
+# Une leçon peut recevoir plusieurs supports : PDF, audio, vidéo, image ou lien.
+# Le modèle est ajouté après les modèles historiques pour limiter les conflits.
+# ============================================================================
+class RessourcePedagogique(models.Model):
+    """Support complémentaire associé à une étape de type leçon."""
+
+    TYPES = [
+        ("pdf", "Document PDF"),
+        ("audio", "Audio"),
+        ("video", "Vidéo complémentaire"),
+        ("image", "Image"),
+        ("lien", "Lien externe"),
+    ]
+
+    etape = models.ForeignKey(
+        EtapeNiveau,
+        related_name="ressources",
+        on_delete=models.CASCADE,
+    )
+    type_ressource = models.CharField(max_length=12, choices=TYPES)
+    titre = models.CharField(max_length=180)
+    fichier = models.FileField(
+        storage=pedagogical_storage,
+        upload_to="ressources/",
+        blank=True,
+    )
+    url_externe = models.URLField(blank=True)
+    description = models.CharField(max_length=255, blank=True)
+    ordre = models.PositiveSmallIntegerField(default=1)
+    actif = models.BooleanField(default=True)
+    ajoute_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["ordre", "pk"]
+        verbose_name = "ressource pédagogique"
+        verbose_name_plural = "Ressources pédagogiques"
+
+    def clean(self):
+        """Vérifie la cohérence entre le type déclaré et le support fourni."""
+        super().clean()
+        erreurs = {}
+
+        if self.type_ressource == "lien":
+            if not self.url_externe:
+                erreurs["url_externe"] = "Renseignez l’adresse du lien."
+            if self.fichier:
+                erreurs["fichier"] = "Un lien externe ne nécessite pas de fichier."
+        else:
+            if not self.fichier:
+                erreurs["fichier"] = "Sélectionnez un fichier."
+            else:
+                extension = (
+                    self.fichier.name.lower().rsplit(".", 1)[-1]
+                    if "." in self.fichier.name
+                    else ""
+                )
+                extensions_autorisees = {
+                    "pdf": {"pdf"},
+                    "audio": {"mp3", "wav", "ogg", "m4a"},
+                    "video": {"mp4", "webm"},
+                    "image": {"jpg", "jpeg", "png", "webp"},
+                }
+                autorisees = extensions_autorisees.get(self.type_ressource, set())
+
+                if extension not in autorisees:
+                    erreurs["fichier"] = (
+                        "Le format du fichier ne correspond pas au type de ressource."
+                    )
+                elif self.fichier.size > 200 * 1024 * 1024:
+                    erreurs["fichier"] = "La ressource ne peut pas dépasser 200 Mo."
+
+        if erreurs:
+            raise ValidationError(erreurs)
+
+    def __str__(self):
+        return f"{self.titre} — {self.etape}"

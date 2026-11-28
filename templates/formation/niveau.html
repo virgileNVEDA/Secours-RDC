@@ -1,4 +1,5 @@
-{% extends 'base.html' %}{% load static %}{% block title %}{{ niveau.titre }} · Formation{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block styles %}<link rel="stylesheet" href="{% static 'css/formation-premium.css' %}">{% endblock %}
+{% block title %}{{ niveau.titre }} · Formation{% endblock %}
 {% block content %}
 <a class="breadcrumb" href="{% if niveau.demonstration %}{% url 'demonstration' %}{% else %}{% url 'formation' %}{% endif %}">← Catalogue des formations</a>
 {% if apercu %}<p class="notice">Aperçu privé · {{ niveau.get_statut_display }} · Aucun achèvement enregistré. Approbation interne uniquement.</p>{% endif %}

@@ -5,7 +5,7 @@ from core.services.formation import catalogue, catalogue_navigation, corriger, e
 from core.services.formation import fichier_present
 from django.http import Http404, FileResponse
 from django.urls import reverse
-from core.models import SectionLecon
+from core.models import SectionLecon, RessourcePedagogique
 from django.views.decorators.cache import never_cache
 from core.services.demo import mode_demo
 
@@ -18,7 +18,18 @@ def contexte_lecteur(etape):
     sections = list(etape.sections.all())
     for section in sections:
         section.illustration_url = reverse('formation_image', args=['section', section.pk]) if fichier_present(section.illustration) else ''
-    return {'sections': sections, 'objectifs': etape.objectifs.splitlines(),
+    # MODIFICATION DE VIRGILE — supports complémentaires de la leçon.
+    ressources = list(
+        etape.ressources.filter(actif=True).order_by("ordre", "pk")
+    )
+    for ressource in ressources:
+        if fichier_present(ressource.fichier):
+            ressource.media_url = reverse(
+                "formation_ressource", args=[ressource.pk]
+            )
+        else:
+            ressource.media_url = ressource.url_externe
+    return {'sections': sections, 'ressources': ressources, 'objectifs': etape.objectifs.splitlines(),
             'points_cles': etape.points_cles.splitlines(),
             'video_url': reverse('formation_video', args=[etape.pk]) if fichier_present(etape.video) else ''}
 
@@ -141,3 +152,33 @@ def fichier_prive(request, name):
     if etape:
         return video(request, etape.pk)
     raise Http404
+
+
+# ============================================================================
+# MODIFICATION DE VIRGILE — accès sécurisé aux ressources complémentaires
+# Les fichiers restent privés : seule une leçon publiée, la démo ou un aperçu
+# autorisé par l'administration permet leur consultation.
+# ============================================================================
+@require_GET
+def ressource(request, pk):
+    """Diffuse une ressource après vérification des droits sur sa leçon."""
+    objet = get_object_or_404(
+        RessourcePedagogique.objects.select_related("etape__niveau"),
+        pk=pk,
+        actif=True,
+    )
+    etape_obj = objet.etape
+    contenu_publie = (
+        etape_obj.statut == "publie"
+        and etape_obj.niveau.statut == "publie"
+    )
+    autorise = (
+        mode_demo(request)
+        or contenu_publie
+        or peut_previsualiser(request, etape_obj)
+    )
+
+    if not autorise or not fichier_present(objet.fichier):
+        raise Http404
+
+    return reponse_media(objet.fichier)
