@@ -359,7 +359,7 @@ CATALOGUE = [
 ]
 
 class Command(BaseCommand):
-    help = "Ajoute les 12 parcours complémentaires du catalogue Secours RDC."
+    help = "Ajoute les 15 parcours complémentaires (n° 4 à 18) du catalogue Secours RDC."
 
     @transaction.atomic
     def handle(self, *args, **options):
