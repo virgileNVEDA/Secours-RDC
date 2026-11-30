@@ -13,11 +13,36 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, postgresql]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: secours_rdc
+          POSTGRES_USER: secours_user
+          POSTGRES_PASSWORD: ci-postgres-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U secours_user -d secours_rdc"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       DJANGO_DEBUG: "1"
       DJANGO_SECRET_KEY: "ci-only-not-for-production"
       DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1]"
       SECOURS_DEMO_MODE: "0"
+      SECOURS_DB_ENGINE: ${{ matrix.database }}
+      SECOURS_DB_NAME: secours_rdc
+      SECOURS_DB_USER: secours_user
+      SECOURS_DB_PASSWORD: ci-postgres-password
+      SECOURS_DB_HOST: 127.0.0.1
+      SECOURS_DB_PORT: "5432"
+      SECOURS_DB_SSLMODE: disable
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
