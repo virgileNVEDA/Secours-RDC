@@ -68,3 +68,9 @@ Le workflow GitHub Actions `.github/workflows/django.yml` vérifie la configurat
 
 Le service worker met uniquement en cache les ressources statiques publiques. Les pages dynamiques, API, sessions et médias pédagogiques privés ne sont pas mis en cache.
 
+
+## Base de données et langues
+
+SQLite est utilisé par défaut pour le développement et les tests. PostgreSQL est disponible par configuration via `SECOURS_DB_ENGINE=postgresql` et les variables `SECOURS_DB_*`. Le chargement des cinq libellés de langue (français, lingala, swahili, tshiluba, kikongo) se fait avec `python manage.py seed_langues`. Cette commande initialise les langues dans le référentiel ; elle ne constitue pas une traduction complète de l'interface ni des contenus médicaux.
+
+Les instructions de connexion, migration des données, stockage persistant et sauvegardes sont décrites dans [le guide d'installation et de sécurité](docs/INSTALLATION_ET_SECURITE.md).
