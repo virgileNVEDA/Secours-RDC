@@ -39,6 +39,15 @@ Dans le terminal PyCharm, avec l'environnement virtuel activé :
 Puis seulement si le contrôle est sans erreur :
 
     python manage.py migrate
+    python manage.py seed_academie
+    python manage.py seed_catalogue_complet
     python manage.py test core
 
+Les deux commandes seed alimentent le catalogue dans la base de données
+locale ciblée. Elles peuvent être relancées : elles sont conçues pour être
+idempotentes et ne remplacent pas les contenus déjà passés en revue,
+approuvés ou publiés. Les nouveaux parcours restent en brouillon jusqu'à
+leur validation éditoriale et professionnelle.
+
 Ne pas supprimer les migrations déjà présentes ni la base de données.
+
