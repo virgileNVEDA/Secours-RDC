@@ -28,3 +28,10 @@
   .lesson-visual img { aspect-ratio:16/9; }
 }
 @media(prefers-reduced-motion:reduce) { .course-image,.course-placeholder { transition:none!important; } }
+
+/* Visuels de couverture sur les pages de programme et de leçon. */
+.course-page-banner { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.48fr); align-items:center; gap:24px; }
+.course-page-banner::after { content:""; display:block; width:100%; aspect-ratio:16/10; border:1px solid #ffffff50; border-radius:18px; background:#ffffff12 url("../images/academy/first-aid.svg") center/cover no-repeat; box-shadow:0 16px 34px #001b3d30; }
+.course-page-banner[data-domain="prevention"]::after { background-image:url("../images/academy/prevention.svg"); }
+.reader-layout .lesson::before { content:""; display:block; width:100%; aspect-ratio:16/7; margin:0 0 24px; border-radius:16px; background:#eaf1fb url("../images/academy/first-aid.svg") center/cover no-repeat; box-shadow:0 12px 28px #073b8018; }
+@media(max-width:767px){.course-page-banner{grid-template-columns:1fr;}.course-page-banner::after{aspect-ratio:16/9;}.reader-layout .lesson::before{aspect-ratio:16/9;}}
