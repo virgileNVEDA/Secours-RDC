@@ -18,6 +18,7 @@ PARCOURS = [
         "description": "Parcours débutant : repérer les dangers, réduire les risques et préparer une réponse organisée.",
         "domaine": "prevention",
         "difficulte": "debutant",
+        "duree_minutes": 50,
         "lecons": [
             {
                 "titre": "Comprendre les risques du quotidien",
@@ -62,6 +63,7 @@ PARCOURS = [
         "description": "Parcours intermédiaire : sécuriser une scène, observer une personne en difficulté et transmettre une alerte claire.",
         "domaine": "secours",
         "difficulte": "intermediaire",
+        "duree_minutes": 55,
         "lecons": [
             {
                 "titre": "Sécuriser une situation d'urgence",
@@ -106,6 +108,7 @@ PARCOURS = [
         "description": "Parcours avancé : coordonner l'alerte, communiquer avec les témoins et comprendre les limites d'une intervention non professionnelle.",
         "domaine": "secours",
         "difficulte": "avance",
+        "duree_minutes": 60,
         "lecons": [
             {
                 "titre": "Organiser les témoins et les premières actions",
@@ -161,6 +164,7 @@ class Command(BaseCommand):
                     "domaine": parcours["domaine"],
                     "difficulte": parcours["difficulte"],
                     "seuil_reussite": 80,
+                    "duree_minutes": parcours["duree_minutes"],
                     "sources": "Référentiel pédagogique introductif Secours RDC. Contenu à relire et valider avant publication.",
                 },
             )
@@ -175,6 +179,7 @@ class Command(BaseCommand):
             niveau.description = parcours["description"]
             niveau.domaine = parcours["domaine"]
             niveau.difficulte = parcours["difficulte"]
+            niveau.duree_minutes = parcours["duree_minutes"]
             niveau.sources = "Référentiel pédagogique introductif Secours RDC. Contenu à relire et valider avant publication."
             niveau.save()
 
