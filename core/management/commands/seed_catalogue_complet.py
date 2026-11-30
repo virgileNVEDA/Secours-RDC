@@ -12,7 +12,7 @@ from core.models import NiveauFormation, EtapeNiveau, SectionLecon, QuestionQuiz
 # Les domaines restent compatibles avec les choix du modèle existant.
 CATALOGUE = [
 {
-"n":4,"titre":"Plaies, saignements et hémorragies","domaine":"secours","diff":"intermediaire",
+"n":4,"titre":"Plaies, saignements et hémorragies","domaine":"secours","diff":"intermediaire","duree":55,
 "desc":"Reconnaître une plaie, limiter l'exposition au sang et organiser une aide adaptée.",
 "lessons":[
 ("Comprendre les plaies","Distinguer les blessures superficielles des situations graves.",
@@ -35,7 +35,7 @@ CATALOGUE = [
 ("Pourquoi porter une barrière de protection ?",["Pour éviter le contact avec le sang","Pour gagner du temps","Pour cacher la blessure"],0,"La protection réduit l'exposition aux liquides biologiques."),
 ("Que transmettre aux secours ?",["Des suppositions","Les faits observés et les circonstances","Des informations non vérifiées"],1,"Une transmission factuelle aide les professionnels.") ]},
 {
-"n":5,"titre":"Brûlures et accidents thermiques","domaine":"secours","diff":"intermediaire",
+"n":5,"titre":"Brûlures et accidents thermiques","domaine":"secours","diff":"intermediaire","duree":50,
 "desc":"Identifier les risques liés à la chaleur, aux liquides chauds et aux produits corrosifs.",
 "lessons":[
 ("Reconnaître une brûlure","Identifier les circonstances et les signes qui nécessitent une prise en charge.",
@@ -58,7 +58,7 @@ CATALOGUE = [
 ("Un vêtement collé à la peau doit être :",["Arraché","Découpé avec la peau","Laissé en place en attendant une aide adaptée"],2,"Ne décollez pas un vêtement adhérant à la brûlure."),
 ("Une brûlure électrique doit être :",["Ignorée si elle semble petite","Évaluée médicalement en urgence","Frottée"],1,"Les lésions électriques peuvent être plus profondes que leur apparence.") ]},
 {
-"n":6,"titre":"Étouffement et obstruction des voies respiratoires","domaine":"secours","diff":"avance",
+"n":6,"titre":"Étouffement et obstruction des voies respiratoires","domaine":"secours","diff":"avance","duree":45,
 "desc":"Reconnaître une obstruction respiratoire et connaître les limites d'une intervention non professionnelle.",
 "lessons":[
 ("Reconnaître l'étouffement","Différencier une toux efficace d'une obstruction grave.",
@@ -81,7 +81,7 @@ CATALOGUE = [
 ("Les gestes chez le nourrisson sont-ils identiques à ceux de l'adulte ?",["Oui","Non, ils sont spécifiques","Il n'existe aucun geste"],1,"Les techniques dépendent de l'âge et doivent être apprises auprès d'un formateur."),
 ("Que faire en cas de perte de connaissance ?",["Attendre seul","Alerter et suivre les instructions de secours","Donner à boire"],1,"La perte de connaissance impose une alerte urgente.") ]},
 {
-"n":7,"titre":"Réanimation cardio-pulmonaire et défibrillateur","domaine":"secours","diff":"avance",
+"n":7,"titre":"Réanimation cardio-pulmonaire et défibrillateur","domaine":"secours","diff":"avance","duree":60,
 "desc":"Comprendre l'arrêt cardiaque, l'alerte rapide et l'apprentissage encadré de la RCP et du défibrillateur.",
 "lessons":[
 ("Reconnaître un arrêt cardiaque possible","Identifier l'inconscience et l'absence de respiration normale.",
@@ -104,7 +104,7 @@ CATALOGUE = [
 ("Comment apprendre correctement la RCP ?",["Uniquement par lecture","Avec une formation pratique sur mannequin","En improvisant"],1,"La technique nécessite un apprentissage et un entraînement pratiques."),
 ("Pendant l'analyse du DAE, il faut :",["Toucher la victime","Écarter tout contact avec la victime","Retirer les électrodes"],1,"Personne ne doit toucher la victime pendant l'analyse.") ]},
 {
-"n":8,"titre":"AVC, crise cardiaque et urgences neurologiques","domaine":"secours","diff":"avance",
+"n":8,"titre":"AVC, crise cardiaque et urgences neurologiques","domaine":"secours","diff":"avance","duree":50,
 "desc":"Reconnaître des signes d'alerte cardiovasculaires et neurologiques et accélérer l'accès aux soins.",
 "lessons":[
 ("Reconnaître un AVC","Identifier des signes soudains qui nécessitent une alerte immédiate.",
@@ -127,7 +127,7 @@ CATALOGUE = [
 ("Que noter en cas de suspicion d'AVC ?",["L'heure de début des signes","La marque des vêtements","Le repas de la veille uniquement"],0,"L'heure de début aide les équipes médicales."),
 ("Pendant une convulsion, il faut :",["Mettre un objet dans la bouche","Retenir les membres","Écarter les dangers et protéger la tête"],2,"Ne retenez pas la personne et ne placez rien dans sa bouche.") ]},
 {
-"n":9,"titre":"Fractures, traumatismes et blessures de la tête","domaine":"secours","diff":"intermediaire",
+"n":9,"titre":"Fractures, traumatismes et blessures de la tête","domaine":"secours","diff":"intermediaire","duree":50,
 "desc":"Repérer les traumatismes sérieux et limiter les manipulations en attendant les professionnels.",
 "lessons":[
 ("Reconnaître un traumatisme","Comprendre les circonstances et les signes de gravité.",
@@ -150,7 +150,7 @@ CATALOGUE = [
 ("Que faire devant un os possiblement fracturé ?",["Le remettre en place","Éviter les manipulations et demander de l'aide","Faire bouger le membre"],1,"La réduction d'une fracture relève de professionnels."),
 ("Quelle information transmettre ?",["Le mécanisme et l'heure de l'accident","Une supposition","Une rumeur"],0,"Les circonstances et les faits observés sont utiles.") ]},
 {
-"n":10,"titre":"Premiers secours chez l'enfant et le nourrisson","domaine":"secours","diff":"avance",
+"n":10,"titre":"Premiers secours chez l'enfant et le nourrisson","domaine":"secours","diff":"avance","duree":55,
 "desc":"Identifier les urgences pédiatriques et comprendre pourquoi les gestes dépendent de l'âge.",
 "lessons":[
 ("Particularités de l'enfant","Comprendre les différences de communication et d'observation.",
@@ -173,7 +173,7 @@ CATALOGUE = [
 ("Quel signe chez un enfant exige une aide urgente ?",["Difficulté respiratoire","Un jeu bruyant","Une faim habituelle"],0,"Une difficulté respiratoire est une urgence."),
 ("Comment prévenir les intoxications domestiques ?",["Transvaser les produits","Garder les produits étiquetés hors de portée","Mélanger les produits"],1,"Conservez les produits dans leur emballage d'origine et hors de portée.") ]},
 {
-"n":11,"titre":"Premiers secours aux personnes âgées et vulnérables","domaine":"secours","diff":"intermediaire",
+"n":11,"titre":"Premiers secours aux personnes âgées et vulnérables","domaine":"secours","diff":"intermediaire","duree":45,
 "desc":"Adapter l'observation, la communication et la protection aux besoins des personnes vulnérables.",
 "lessons":[
 ("Repérer les changements inhabituels","Reconnaître les signes qui peuvent masquer une urgence.",
@@ -196,7 +196,7 @@ CATALOGUE = [
 ("Après une chute, faut-il toujours relever immédiatement la personne ?",["Oui","Non, il faut d'abord rechercher les signes de gravité","Seulement si elle le demande"],1,"Un relevage précipité peut aggraver une blessure."),
 ("Quel principe guide l'accompagnement ?",["Respect de la dignité et du consentement","Décider sans expliquer","Publier son état"],0,"La personne doit être informée et respectée.") ]},
 {
-"n":12,"titre":"Urgences pendant la grossesse et après l'accouchement","domaine":"secours","diff":"avance",
+"n":12,"titre":"Urgences pendant la grossesse et après l'accouchement","domaine":"secours","diff":"avance","duree":45,
 "desc":"Reconnaître les signes d'alerte maternels et orienter sans retarder l'accès aux soins.",
 "lessons":[
 ("Signes d'alerte pendant la grossesse","Identifier les symptômes nécessitant un avis médical urgent.",
@@ -219,7 +219,7 @@ CATALOGUE = [
 ("Que faire en cas de convulsions pendant la grossesse ?",["Alerter immédiatement les secours","Donner à boire","Attendre la fin de journée"],0,"Les convulsions pendant la grossesse sont une urgence."),
 ("Une détresse psychologique après l'accouchement doit être :",["Moquée","Accueillie et orientée vers un professionnel","Cachée"],1,"La santé mentale maternelle nécessite écoute et soutien professionnel.") ]},
 {
-"n":13,"titre":"Hygiène, infections et prévention des maladies transmissibles","domaine":"prevention","diff":"intermediaire",
+"n":13,"titre":"Hygiène, infections et prévention des maladies transmissibles","domaine":"prevention","diff":"intermediaire","duree":50,
 "desc":"Réduire les risques de transmission et adopter des pratiques d'hygiène adaptées au contexte communautaire.",
 "lessons":[
 ("Comprendre la transmission","Identifier les voies possibles de propagation des infections.",
@@ -242,7 +242,7 @@ CATALOGUE = [
 ("Comment traiter une rumeur sanitaire ?",["La partager immédiatement","Vérifier auprès d'une source sanitaire fiable","Inventer une réponse"],1,"La communication doit reposer sur des informations vérifiées."),
 ("Que faire devant des symptômes préoccupants ?",["Orienter vers une structure de santé","Promettre une guérison","Cacher les symptômes"],0,"Les professionnels évaluent et prennent en charge les symptômes.") ]},
 {
-"n":14,"titre":"Incendies, évacuation et sécurité domestique","domaine":"prevention","diff":"intermediaire",
+"n":14,"titre":"Incendies, évacuation et sécurité domestique","domaine":"prevention","diff":"intermediaire","duree":45,
 "desc":"Prévenir les incendies, préparer l'évacuation et éviter les interventions dangereuses.",
 "lessons":[
 ("Prévenir les départs de feu","Repérer les causes courantes et réduire les risques.",
@@ -265,7 +265,7 @@ CATALOGUE = [
 ("Après évacuation, faut-il retourner chercher un objet ?",["Oui","Non","Seulement seul"],1,"Ne retournez jamais dans un bâtiment en feu."),
 ("Qui doit utiliser un extincteur ?",["Toute personne sans formation","Une personne formée, si la situation reste sûre","Un enfant"],1,"L'extinction n'est envisageable que dans des conditions de sécurité strictes.") ]},
 {
-"n":15,"titre":"Accidents de circulation et sécurité routière","domaine":"prevention","diff":"intermediaire",
+"n":15,"titre":"Accidents de circulation et sécurité routière","domaine":"prevention","diff":"intermediaire","duree":55,
 "desc":"Prévenir les accidents de route et sécuriser une scène avant de porter assistance.",
 "lessons":[
 ("Prévenir les collisions","Adopter des comportements de mobilité plus sûrs.",
@@ -288,7 +288,7 @@ CATALOGUE = [
 ("Quand déplacer une victime ?",["Toujours","Uniquement si un danger immédiat l'exige ou sur consigne","Pour libérer la route"],1,"Les déplacements inutiles peuvent aggraver les blessures."),
 ("Quelle information donner aux secours ?",["Le lieu précis et les dangers","Une rumeur","Une estimation inventée"],0,"La localisation et les risques facilitent l'intervention.") ]},
 {
-"n":16,"titre":"Catastrophes, inondations et préparation communautaire","domaine":"prevention","diff":"avance",
+"n":16,"titre":"Catastrophes, inondations et préparation communautaire","domaine":"prevention","diff":"avance","duree":55,
 "desc":"Préparer les ménages et communautés aux inondations, intempéries et autres événements majeurs.",
 "lessons":[
 ("Identifier les risques locaux","Cartographier les dangers et les personnes à accompagner.",
@@ -311,7 +311,7 @@ CATALOGUE = [
 ("Quand préparer un sac d'urgence ?",["Avant l'événement","Après l'évacuation uniquement","Jamais"],0,"La préparation préalable facilite une évacuation rapide."),
 ("Après un sinistre, quand réintégrer un bâtiment ?",["Dès que la pluie cesse","Après autorisation des services compétents","Quand un voisin entre"],1,"Un bâtiment peut rester dangereux après l'événement.") ]},
 {
-"n":17,"titre":"Sécurité au travail, écoles et lieux publics","domaine":"prevention","diff":"debutant",
+"n":17,"titre":"Sécurité au travail, écoles et lieux publics","domaine":"prevention","diff":"debutant","duree":45,
 "desc":"Installer une culture de prévention et des réflexes de sécurité dans les établissements.",
 "lessons":[
 ("Repérer les dangers d'un établissement","Observer les risques dans les espaces collectifs.",
@@ -334,7 +334,7 @@ CATALOGUE = [
 ("Pourquoi organiser des exercices ?",["Pour apprendre les itinéraires et rôles","Pour effrayer les participants","Pour éviter les contrôles"],0,"Les exercices aident à connaître les procédures."),
 ("Une consigne de sécurité efficace doit être :",["Complexe","Claire et adaptée au public","Cachée"],1,"Une consigne claire est plus facile à appliquer.") ]},
 {
-"n":18,"titre":"Secours psychologiques et accompagnement après un choc","domaine":"secours","diff":"intermediaire",
+"n":18,"titre":"Secours psychologiques et accompagnement après un choc","domaine":"secours","diff":"intermediaire","duree":50,
 "desc":"Apporter une écoute respectueuse et orienter vers un soutien adapté sans se substituer aux professionnels.",
 "lessons":[
 ("Comprendre les réactions au stress","Reconnaître des réactions possibles après un événement difficile.",
@@ -371,6 +371,7 @@ class Command(BaseCommand):
                     "titre": item["titre"], "description": item["desc"],
                     "domaine": item["domaine"], "difficulte": item["diff"],
                     "seuil_reussite": 80,
+                    "duree_minutes": item["duree"],
                     "sources": "Base pédagogique Secours RDC ; revue clinique, réglementaire et locale obligatoire avant publication.",
                 },
             )
@@ -381,6 +382,7 @@ class Command(BaseCommand):
                 continue
             level.titre, level.description = item["titre"], item["desc"]
             level.domaine, level.difficulte = item["domaine"], item["diff"]
+            level.duree_minutes = item["duree"]
             level.sources = "Base pédagogique Secours RDC ; revue clinique, réglementaire et locale obligatoire avant publication."
             level.save()
             for index, lesson in enumerate(item["lessons"], 1):
