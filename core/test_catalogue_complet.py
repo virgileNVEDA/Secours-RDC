@@ -3,6 +3,7 @@ from io import StringIO
 
 from django.core.management import call_command
 from django.test import TestCase
+from django.db.models import Count
 
 from core.models import (
     EtapeNiveau,
@@ -27,6 +28,10 @@ class CatalogueCompletSeedTests(TestCase):
         lecons = EtapeNiveau.objects.filter(niveau__in=niveaux, type_etape="lecon")
         self.assertEqual(lecons.count(), 45)
         self.assertFalse(lecons.exclude(sections__isnull=False).exists())
+        self.assertFalse(lecons.annotate(section_count=Count("sections")).exclude(section_count=3).exists())
+        quizzes = EtapeNiveau.objects.filter(niveau__in=niveaux, type_etape="quiz")
+        self.assertEqual(quizzes.count(), 15)
+        self.assertFalse(quizzes.annotate(question_count=Count("questions")).exclude(question_count=3).exists())
 
     def test_reexecution_ne_duplique_pas_le_catalogue(self):
         call_command("seed_catalogue_complet", stdout=StringIO())
@@ -61,3 +66,4 @@ class CatalogueCompletSeedTests(TestCase):
         self.assertEqual(EtapeNiveau.objects.filter(niveau__in=niveaux).count(), 12)
         self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 27)
         self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 9)
+        self.assertFalse(niveaux.filter(duree_minutes__isnull=True).exists())
