@@ -10,6 +10,11 @@ class Command(BaseCommand):
     help = "Sauvegarde SQLite cohérente avant migration ou modification des données."
 
     def handle(self, *args, **options):
+        if settings.DATABASES['default']['ENGINE'] != 'django.db.backends.sqlite3':
+            raise CommandError(
+                "Cette commande sauvegarde SQLite uniquement. Pour PostgreSQL, "
+                "utilisez pg_dump et testez la restauration avec pg_restore."
+            )
         source = Path(settings.DATABASES['default']['NAME'])
         if not source.is_file():
             raise CommandError("Aucune base existante à sauvegarder.")
