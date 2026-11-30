@@ -1,4 +1,4 @@
-"""Ajoute les 12 parcours complémentaires au catalogue Secours RDC.
+"""Ajoute les 15 parcours complémentaires (n° 4 à 18) au catalogue Secours RDC.
 
 Idempotent : ne modifie jamais un contenu déjà soumis en revue, approuvé ou publié.
 Les contenus sont des bases pédagogiques à faire valider par des professionnels
