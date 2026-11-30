@@ -1,9 +1,11 @@
 import os
 from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 from .local_config import secret_key, demo_mode
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 if not DEBUG and not os.environ.get("DJANGO_SECRET_KEY"):
