@@ -16,6 +16,7 @@ from core.models import (
     QuestionQuiz,
     SectionLecon,
     RessourcePedagogique,
+    Langue,
 )
 from django.contrib.auth.models import AnonymousUser
 
@@ -156,3 +157,18 @@ class RessourcePedagogiqueAccessTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content, b"support")
+
+
+class LanguesNationalesTests(TestCase):
+    def test_initialise_les_cinq_langues_sans_doublons(self):
+        call_command("seed_langues", stdout=StringIO())
+        call_command("seed_langues", stdout=StringIO())
+        attendues = {
+            "fr": "Français",
+            "ln": "Lingala",
+            "sw": "Swahili",
+            "lua": "Tshiluba",
+            "kg": "Kikongo",
+        }
+        self.assertEqual(Langue.objects.count(), 5)
+        self.assertEqual(dict(Langue.objects.values_list("code", "nom")), attendues)
