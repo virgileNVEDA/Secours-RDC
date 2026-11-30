@@ -30,3 +30,16 @@
 .home-photo-credits{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:baseline;padding:11px 14px;margin:22px 0 10px;border:1px solid #e1e9f3;border-radius:12px;background:#fff;color:#73839a;font-size:.68rem;line-height:1.6}
 .home-photo-credits strong{color:#25415f;font-size:.7rem}
 .home-photo-credits a{color:#0753a1;text-decoration:underline}
+
+/* Galerie photo pédagogique — six thèmes, même identité premium. */
+.home-visual-library{margin:38px 0}
+.home-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-visual-card{overflow:hidden;min-width:0;border:1px solid #e0e9f4;border-radius:17px;background:#fff;box-shadow:0 7px 22px #073b800a}
+.home-visual-card>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#eaf1fb}
+.home-visual-card>div{padding:15px}
+.home-visual-card span{font-size:.62rem;letter-spacing:.1em;font-weight:850;color:#0a579c}
+.home-visual-card h3{font-size:1rem;line-height:1.3;color:#102f54;margin:7px 0}
+.home-visual-card p{font-size:.76rem;line-height:1.55;color:#697d95;margin:0}
+.home-visual-note{padding:12px 15px;margin:13px 0 0;border-radius:10px;background:#eef5ff;color:#526d8a;font-size:.72rem;line-height:1.6}
+@media(max-width:850px){.home-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.home-visual-grid{grid-template-columns:1fr 1fr;gap:9px}.home-visual-card>div{padding:10px}.home-visual-card span{font-size:.53rem}.home-visual-card h3{font-size:.78rem}.home-visual-card p{font-size:.65rem}.home-visual-card>img{aspect-ratio:4/3}}
