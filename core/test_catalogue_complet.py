@@ -5,6 +5,10 @@ from django.core.management import call_command
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.db.models import Count
+from django.test import RequestFactory
+from django.http import HttpResponse
+from django.urls import reverse
+from unittest.mock import patch
 
 from core.models import (
     EtapeNiveau,
@@ -13,6 +17,7 @@ from core.models import (
     SectionLecon,
     RessourcePedagogique,
 )
+from django.contrib.auth.models import AnonymousUser
 
 
 class CatalogueCompletSeedTests(TestCase):
@@ -111,3 +116,46 @@ class RessourcePedagogiqueTests(TestCase):
         )
 
         ressource.full_clean()
+
+
+class RessourcePedagogiqueAccessTests(TestCase):
+    def setUp(self):
+        self.niveau = NiveauFormation.objects.create(
+            numero=91, titre="Accès ressource", description="Test de confidentialité."
+        )
+        self.lecon = EtapeNiveau.objects.create(
+            niveau=self.niveau, numero=1, titre="Leçon", type_etape="lecon"
+        )
+        self.ressource = RessourcePedagogique.objects.create(
+            etape=self.lecon, type_ressource="lien", titre="Lien de test",
+            url_externe="https://example.org/guide",
+        )
+        self.factory = RequestFactory()
+
+    @patch("core.formation_views.mode_demo", return_value=False)
+    @patch("core.formation_views.fichier_present", return_value=True)
+    def test_une_ressource_de_brouillon_reste_inaccessible_au_public(self, _fichier, _demo):
+        request = self.factory.get(reverse("formation_ressource", args=[self.ressource.pk]))
+        request.user = AnonymousUser()
+
+        response = __import__("core.formation_views", fromlist=["ressource"]).ressource(
+            request, self.ressource.pk
+        )
+
+        self.assertEqual(response.status_code, 404)
+
+    @patch("core.formation_views.mode_demo", return_value=False)
+    @patch("core.formation_views.fichier_present", return_value=True)
+    @patch("core.formation_views.reponse_media", return_value=HttpResponse("support"))
+    def test_une_ressource_publiee_est_diffusable(self, _media, _fichier, _demo):
+        NiveauFormation.objects.filter(pk=self.niveau.pk).update(statut="publie")
+        EtapeNiveau.objects.filter(pk=self.lecon.pk).update(statut="publie")
+        request = self.factory.get(reverse("formation_ressource", args=[self.ressource.pk]))
+        request.user = AnonymousUser()
+
+        response = __import__("core.formation_views", fromlist=["ressource"]).ressource(
+            request, self.ressource.pk
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"support")
