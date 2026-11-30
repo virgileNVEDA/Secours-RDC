@@ -1,0 +1,4 @@
+# Dépendances nécessaires au fonctionnement et aux tests de Secours-RDC
+Django>=5.2,<5.3
+Pillow>=10,<13
+requests>=2.32,<3
