@@ -400,6 +400,9 @@ class RessourcePedagogique(models.Model):
         super().clean()
         erreurs = {}
 
+        if self.etape_id and self.etape.type_etape != "lecon":
+            erreurs["etape"] = "Une ressource complémentaire doit être associée à une leçon."
+
         if self.type_ressource == "lien":
             if not self.url_externe:
                 erreurs["url_externe"] = "Renseignez l’adresse du lien."
