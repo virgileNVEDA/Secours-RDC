@@ -1,0 +1,30 @@
+/* SECOURS RDC — identité visuelle premium unifiée pour les images de l’Académie et des jeux. */
+.course-placeholder { position:relative; min-height:0!important; height:auto!important; aspect-ratio:16/9; overflow:hidden; background-color:#eaf1fb!important; background-size:cover!important; background-position:center!important; border-radius:14px!important; box-shadow:0 12px 28px #073b8018; }
+.course-placeholder span,.course-placeholder small { display:none!important; }
+.formation-card[data-domain="prevention"] .course-placeholder { background-image:url("../images/academy/prevention.svg")!important; }
+.formation-card[data-domain="secours"] .course-placeholder { background-image:url("../images/academy/first-aid.svg")!important; }
+.formation-hero-art { position:relative; overflow:hidden; background-image:url("../images/academy/community.svg"); background-size:cover; background-position:center; }
+.formation-hero-art span { display:none!important; }
+.formation-hero-art small { position:relative; z-index:1; padding:8px 12px; border-radius:999px; background:#062958d9; color:#fff!important; }
+.hero-emblem { position:relative; overflow:hidden; background-image:url("../images/academy/community.svg"); background-size:cover; background-position:center; }
+.hero-emblem>span { display:none!important; }
+.hero-emblem p { display:inline-block; padding:8px 14px; border-radius:999px; background:#062958d9; color:#fff!important; }
+.quick-links .card { overflow:hidden; }
+.quick-links .card:nth-child(1)::before,.quick-links .card:nth-child(2)::before,.quick-links .card:nth-child(3)::before { content:""; display:block; width:calc(100% + 48px); aspect-ratio:16/8; margin:-24px -24px 20px; background-size:cover; background-position:center; background-repeat:no-repeat; }
+.quick-links .card:nth-child(1)::before { background-image:url("../images/academy/first-aid.svg"); }
+.quick-links .card:nth-child(2)::before { background-image:url("../images/academy/prevention.svg"); }
+.quick-links .card:nth-child(3)::before { background-image:url("../images/academy/simulation.svg"); }
+.games-grid .game-card { overflow:hidden; padding-top:0; }
+.games-grid .game-card::before { content:""; display:block; width:calc(100% + 48px); aspect-ratio:16/8; margin:0 -24px 20px; background-size:cover; background-position:center; background-repeat:no-repeat; }
+.games-grid .game-card:nth-child(1)::before { background-image:url("../images/academy/simulation.svg"); }
+.games-grid .game-card:nth-child(2)::before { background-image:url("../images/academy/resources.svg"); }
+.games-grid .game-card:nth-child(3)::before { background-image:url("../images/academy/emergency.svg"); }
+.games-grid .game-card h2 { margin-top:8px; }
+.lesson-visual { overflow:hidden; border-radius:18px; background:#eaf1fb; box-shadow:0 12px 28px #073b8018; }
+.lesson-visual img { display:block; width:100%; aspect-ratio:16/7; object-fit:cover; }
+@media(max-width:767px) {
+  .quick-links .card:nth-child(1)::before,.quick-links .card:nth-child(2)::before,.quick-links .card:nth-child(3)::before { width:calc(100% + 40px); margin:-20px -20px 18px; aspect-ratio:16/8; }
+  .games-grid .game-card::before { width:calc(100% + 40px); margin-inline:-20px; aspect-ratio:16/7; }
+  .lesson-visual img { aspect-ratio:16/9; }
+}
+@media(prefers-reduced-motion:reduce) { .course-image,.course-placeholder { transition:none!important; } }
