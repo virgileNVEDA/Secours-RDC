@@ -1,0 +1,53 @@
+"""Tests d'intégration de la commande de chargement du catalogue."""
+from io import StringIO
+
+from django.core.management import call_command
+from django.test import TestCase
+
+from core.models import (
+    EtapeNiveau,
+    NiveauFormation,
+    QuestionQuiz,
+    SectionLecon,
+)
+
+
+class CatalogueCompletSeedTests(TestCase):
+    def test_charge_les_quinze_parcours_et_leur_structure(self):
+        call_command("seed_catalogue_complet", stdout=StringIO())
+
+        niveaux = NiveauFormation.objects.filter(numero__gte=4, numero__lte=18)
+        self.assertEqual(niveaux.count(), 15)
+        self.assertEqual(EtapeNiveau.objects.filter(niveau__in=niveaux).count(), 60)
+        self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 135)
+        self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 45)
+        self.assertFalse(niveaux.exclude(statut="brouillon").exists())
+
+        lecons = EtapeNiveau.objects.filter(niveau__in=niveaux, type_etape="lecon")
+        self.assertEqual(lecons.count(), 45)
+        self.assertFalse(lecons.exclude(sections__isnull=False).exists())
+
+    def test_reexecution_ne_duplique_pas_le_catalogue(self):
+        call_command("seed_catalogue_complet", stdout=StringIO())
+        call_command("seed_catalogue_complet", stdout=StringIO())
+
+        niveaux = NiveauFormation.objects.filter(numero__gte=4, numero__lte=18)
+        self.assertEqual(niveaux.count(), 15)
+        self.assertEqual(EtapeNiveau.objects.filter(niveau__in=niveaux).count(), 60)
+        self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 135)
+        self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 45)
+
+    def test_ne_modifie_pas_un_parcours_deja_publie(self):
+        niveau = NiveauFormation.objects.create(
+            numero=4,
+            titre="Formation publiée protégée",
+            description="Contenu validé à préserver.",
+        )
+        NiveauFormation.objects.filter(pk=niveau.pk).update(statut="publie")
+
+        call_command("seed_catalogue_complet", stdout=StringIO())
+
+        niveau.refresh_from_db()
+        self.assertEqual(niveau.titre, "Formation publiée protégée")
+        self.assertEqual(niveau.statut, "publie")
+        self.assertFalse(niveau.etapes.exists())
