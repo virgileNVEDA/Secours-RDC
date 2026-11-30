@@ -51,3 +51,12 @@ class CatalogueCompletSeedTests(TestCase):
         self.assertEqual(niveau.titre, "Formation publiée protégée")
         self.assertEqual(niveau.statut, "publie")
         self.assertFalse(niveau.etapes.exists())
+
+    def test_charge_egalement_les_trois_parcours_initiaux(self):
+        call_command("seed_academie", stdout=StringIO())
+
+        niveaux = NiveauFormation.objects.filter(numero__gte=1, numero__lte=3)
+        self.assertEqual(niveaux.count(), 3)
+        self.assertEqual(EtapeNiveau.objects.filter(niveau__in=niveaux).count(), 12)
+        self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 27)
+        self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 9)
