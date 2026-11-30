@@ -2,6 +2,7 @@
 from io import StringIO
 
 from django.core.management import call_command
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.db.models import Count
 
@@ -10,6 +11,7 @@ from core.models import (
     NiveauFormation,
     QuestionQuiz,
     SectionLecon,
+    RessourcePedagogique,
 )
 
 
@@ -67,3 +69,45 @@ class CatalogueCompletSeedTests(TestCase):
         self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 27)
         self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 9)
         self.assertFalse(niveaux.filter(duree_minutes__isnull=True).exists())
+
+
+class RessourcePedagogiqueTests(TestCase):
+    def setUp(self):
+        self.niveau = NiveauFormation.objects.create(
+            numero=90,
+            titre="Parcours de test",
+            description="Parcours utilisé pour tester les ressources.",
+        )
+
+    def test_une_ressource_ne_peut_pas_etre_associee_a_un_quiz(self):
+        quiz = EtapeNiveau.objects.create(
+            niveau=self.niveau,
+            numero=1,
+            titre="Évaluation",
+            type_etape="quiz",
+        )
+        ressource = RessourcePedagogique(
+            etape=quiz,
+            type_ressource="lien",
+            titre="Support externe",
+            url_externe="https://example.org/guide",
+        )
+
+        with self.assertRaises(ValidationError):
+            ressource.full_clean()
+
+    def test_un_lien_externe_est_valide_sur_une_lecon(self):
+        lecon = EtapeNiveau.objects.create(
+            niveau=self.niveau,
+            numero=1,
+            titre="Leçon",
+            type_etape="lecon",
+        )
+        ressource = RessourcePedagogique(
+            etape=lecon,
+            type_ressource="lien",
+            titre="Guide complémentaire",
+            url_externe="https://example.org/guide",
+        )
+
+        ressource.full_clean()
