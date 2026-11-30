@@ -46,7 +46,7 @@ python manage.py seed_academie
 python manage.py seed_catalogue_complet
 ```
 
-Ces commandes alimentent la base de données de l'environnement où elles sont exécutées. Aucun déploiement Railway n'est effectué par cette modification.
+Ces commandes alimentent la base de données de l'environnement où elles sont exécutées. Les tests `core.test_catalogue_complet` vérifient les volumes attendus, la relance sans doublon et la protection d'un parcours déjà publié. Ils doivent être exécutés avec `python manage.py test core.test_catalogue_complet`. Aucun déploiement Railway n'est effectué par cette modification.
 
 ## Sécurité éditoriale
 
