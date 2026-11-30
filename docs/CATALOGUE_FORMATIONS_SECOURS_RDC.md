@@ -28,7 +28,7 @@ La commande `python manage.py seed_catalogue_complet` ajoute les parcours 4 à 1
 
 ## Composition du contenu
 
-Les parcours 4 à 18 contiennent chacun trois leçons structurées (trois sections par leçon), une évaluation de trois questions avec correction et des points clés. Les trois premiers parcours préexistants sont conservés. Les contenus nouvellement ajoutés restent en brouillon.
+Les parcours 4 à 18 contiennent chacun trois leçons structurées (trois sections par leçon), une évaluation de trois questions avec correction et des points clés. Une durée indicative est affichée sur chaque parcours ; elle sert à planifier l'apprentissage et ne constitue pas une durée de certification. Les trois premiers parcours préexistants sont conservés. Les contenus nouvellement ajoutés restent en brouillon.
 
 ## Supports multimédias et jeux
 
