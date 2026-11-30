@@ -83,9 +83,12 @@ def catalogue_navigation(request):
     if mode_demo(request):
         prise_en_main = catalogue(request, demonstration=True)
         contexte['formations_demo'] = prise_en_main['niveaux']
+        contexte['accueil_niveaux'] = prise_en_main['niveaux']
         contexte['total'] += prise_en_main['total']
         contexte['acquis'] += prise_en_main['acquis']
         contexte['pourcentage'] = round(100 * contexte['acquis'] / contexte['total']) if contexte['total'] else 0
+    else:
+        contexte['accueil_niveaux'] = contexte['niveaux']
     return contexte
 
 
