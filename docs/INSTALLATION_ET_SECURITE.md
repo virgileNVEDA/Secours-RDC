@@ -20,7 +20,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Sous Windows, copier manuellement `.env.example` vers `.env` si la commande `cp` n'existe pas. Charger ensuite les variables du fichier dans le terminal ou utiliser un outil local de gestion d'environnement : Django ne lit pas automatiquement le fichier `.env`.
+Sous Windows, copier manuellement `.env.example` vers `.env` si la commande `cp` n'existe pas. Le projet charge automatiquement ce fichier au démarrage ; les variables d'environnement déjà définies dans le système restent prioritaires.
 
 Pour le développement local, garder `DJANGO_DEBUG=1` et remplacer `DJANGO_SECRET_KEY` par une clé aléatoire privée.
 
@@ -28,6 +28,7 @@ Pour le développement local, garder `DJANGO_DEBUG=1` et remplacer `DJANGO_SECRE
 python manage.py check
 python manage.py migrate
 python manage.py init_content_roles
+python manage.py seed_langues
 python manage.py seed_data
 python manage.py seed_academie
 python manage.py seed_catalogue_complet
@@ -48,7 +49,27 @@ Les commandes de catalogue sont prévues pour être relancées sans dupliquer le
 - Configurer des sauvegardes régulières et tester leur restauration.
 - Ne jamais versionner `.env`, les clés, la base de données ou les sauvegardes.
 
-Le projet utilise encore SQLite dans ses paramètres par défaut. La migration vers PostgreSQL, le stockage média durable, la collecte des fichiers statiques et la configuration du fournisseur d'hébergement doivent être préparés et testés séparément avant une mise en production. Aucun déploiement n'est déclenché par ce guide.
+### PostgreSQL
+
+Le projet peut maintenant utiliser PostgreSQL sans changer le code applicatif. Installer les dépendances déjà présentes dans `requirements.txt`, puis définir :
+
+```dotenv
+SECOURS_DB_ENGINE=postgresql
+SECOURS_DB_NAME=secours_rdc
+SECOURS_DB_USER=secours_user
+SECOURS_DB_PASSWORD=un-secret-long
+SECOURS_DB_HOST=nom-du-serveur
+SECOURS_DB_PORT=5432
+SECOURS_DB_SSLMODE=require
+```
+
+Les cinq variables de connexion principales sont obligatoires. `SECOURS_DB_SSLMODE` vaut `prefer` par défaut ; utiliser `require` si le fournisseur impose TLS. Après configuration, vérifier la connexion avec `python manage.py check`, puis appliquer `python manage.py migrate`. La migration des données existantes SQLite vers PostgreSQL doit être planifiée séparément : changer le moteur ne copie pas les anciennes données.
+
+### Fichiers et sauvegardes
+
+Les ressources pédagogiques restent dans le stockage privé `SECOURS_CONTENT_PATH`, hors du répertoire public. En production, ce chemin doit pointer vers un volume persistant et sauvegardé. Le répertoire `MEDIA_ROOT` reçoit les médias ordinaires ; il doit également être persistant si ces médias doivent survivre aux redéploiements.
+
+La commande `python manage.py backup_db` sauvegarde uniquement SQLite. Pour PostgreSQL, utiliser `pg_dump` et vérifier régulièrement la restauration avec `pg_restore`. Aucun déploiement n'est déclenché par ce guide.
 
 ## Vérifications automatisées
 
