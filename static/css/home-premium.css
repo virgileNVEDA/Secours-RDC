@@ -26,7 +26,7 @@
 
 /* Photographies documentaires intégrées — recadrage homogène sans déformer les sujets. */
 .home-hero-art>img{aspect-ratio:16/10;object-fit:cover;object-position:center 44%}
-.home-community-card>img{content:url("https://upload.wikimedia.org/wikipedia/commons/4/4e/CPR_Training_sessions_in_CERT_Academy.jpg");object-position:center 35%}
+.home-community-card>img{content:url("../images/academy/community.svg");object-position:center 35%}
 .home-photo-credits{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:baseline;padding:11px 14px;margin:22px 0 10px;border:1px solid #e1e9f3;border-radius:12px;background:#fff;color:#73839a;font-size:.68rem;line-height:1.6}
 .home-photo-credits strong{color:#25415f;font-size:.7rem}
 .home-photo-credits a{color:#0753a1;text-decoration:underline}
