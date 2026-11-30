@@ -1,19 +1,43 @@
-/* Service worker minimal : cache hors ligne des pages principales */
-var CACHE = "secours-rdc-v1";
-var URLS = ["/", "/formation/", "/chat/", "/jeu/", "/installation/"];
+/* Cache PWA limité aux ressources statiques publiques.
+   Ne jamais mettre en cache les pages, sessions, API ou médias privés. */
+"use strict";
 
-self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(URLS); }));
+const CACHE = "secours-rdc-static-v2";
+
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
 });
 
-self.addEventListener("fetch", function (e) {
-  e.respondWith(
-    caches.match(e.request).then(function (cached) {
-      return cached || fetch(e.request).then(function (resp) {
-        var copy = resp.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        return resp;
-      }).catch(function () { return cached; });
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith("/static/")) {
+    // Les pages dynamiques, sessions, API et médias pédagogiques restent réseau uniquement.
+    return;
+  }
+
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
+      const response = await fetch(request);
+      const cacheable = response.ok
+        && response.type === "basic"
+        && !response.headers.get("Cache-Control")?.includes("no-store");
+
+      if (cacheable) await cache.put(request, response.clone());
+      return response;
     })
   );
 });
