@@ -22,6 +22,7 @@ class CatalogueCompletSeedTests(TestCase):
         self.assertEqual(SectionLecon.objects.filter(etape__niveau__in=niveaux).count(), 135)
         self.assertEqual(QuestionQuiz.objects.filter(etape__niveau__in=niveaux).count(), 45)
         self.assertFalse(niveaux.exclude(statut="brouillon").exists())
+        self.assertFalse(niveaux.filter(duree_minutes__isnull=True).exists())
 
         lecons = EtapeNiveau.objects.filter(niveau__in=niveaux, type_etape="lecon")
         self.assertEqual(lecons.count(), 45)
