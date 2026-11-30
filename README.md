@@ -24,6 +24,13 @@ python manage.py test core.test_catalogue_complet
 
 Les commandes de chargement peuvent être relancées. Elles sont conçues pour éviter les doublons et ne remplacent pas un parcours déjà soumis à la revue, approuvé ou publié. Les nouveaux contenus restent en brouillon jusqu'à leur revue éditoriale et leur validation par des professionnels compétents.
 
+
+### Ressources pédagogiques et confidentialité
+
+Les supports complémentaires sont rattachés aux leçons (et non aux évaluations). Les formats acceptés sont PDF, audio (MP3, WAV, OGG, M4A), vidéo (MP4, WebM), image (JPG, JPEG, PNG, WebP) et lien externe. Les fichiers sont stockés dans l'espace pédagogique privé ; leur diffusion vérifie le statut de publication de la leçon et de son parcours. Les brouillons restent réservés aux aperçus autorisés.
+
+Les tests dédiés contrôlent la structure du catalogue, l'idempotence du chargement, la préservation des parcours publiés, la validation des ressources et le refus d'accès public aux supports de brouillon.
+
 ### Revue et publication
 
 Le cycle éditorial est :
