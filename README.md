@@ -54,3 +54,17 @@ Les langues de référence prévues dans les données sont le français, le ling
 Les fichiers et commandes de l'Académie ont été ajoutés au dépôt. Les tests doivent encore être exécutés dans l'environnement Django du projet avant de considérer l'intégration comme vérifiée. Aucun déploiement Railway n'est effectué par ces modifications.
 
 Pour les détails du catalogue, consulter [la documentation des formations](docs/CATALOGUE_FORMATIONS_SECOURS_RDC.md).
+
+
+## Installation et configuration
+
+Les dépendances minimales sont listées dans `requirements.txt`. Pour installer le projet, configurer les variables d'environnement, initialiser la base et lancer les vérifications, suivre le guide [Installation et sécurité](docs/INSTALLATION_ET_SECURITE.md).
+
+Le projet utilise SQLite par défaut pour le prototype. La configuration PostgreSQL et le stockage persistant de production restent à préparer avant un déploiement réel.
+
+## Qualité et intégration continue
+
+Le workflow GitHub Actions `.github/workflows/django.yml` vérifie la configuration Django, détecte les migrations manquantes et exécute les tests de `core` sur Python 3.12. Le statut de cette vérification est consultable dans l'onglet **Actions** du dépôt.
+
+Le service worker met uniquement en cache les ressources statiques publiques. Les pages dynamiques, API, sessions et médias pédagogiques privés ne sont pas mis en cache.
+
