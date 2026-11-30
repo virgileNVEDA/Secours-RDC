@@ -3,7 +3,7 @@
 ## Catalogue prévu
 
 La commande `python manage.py seed_academie` crée les parcours 1 à 3.
-La commande `python manage.py seed_catalogue_complet` ajoute les parcours 4 à 15.
+La commande `python manage.py seed_catalogue_complet` ajoute les parcours 4 à 18.
 
 | N° | Formation | Domaine |
 |---:|---|---|
