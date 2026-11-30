@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.db.models import Count
 from django.test import RequestFactory
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 from django.urls import reverse
 from unittest.mock import patch
 
@@ -138,11 +138,9 @@ class RessourcePedagogiqueAccessTests(TestCase):
         request = self.factory.get(reverse("formation_ressource", args=[self.ressource.pk]))
         request.user = AnonymousUser()
 
-        response = __import__("core.formation_views", fromlist=["ressource"]).ressource(
-            request, self.ressource.pk
-        )
-
-        self.assertEqual(response.status_code, 404)
+        from core.formation_views import ressource
+        with self.assertRaises(Http404):
+            ressource(request, self.ressource.pk)
 
     @patch("core.formation_views.mode_demo", return_value=False)
     @patch("core.formation_views.fichier_present", return_value=True)
@@ -153,9 +151,8 @@ class RessourcePedagogiqueAccessTests(TestCase):
         request = self.factory.get(reverse("formation_ressource", args=[self.ressource.pk]))
         request.user = AnonymousUser()
 
-        response = __import__("core.formation_views", fromlist=["ressource"]).ressource(
-            request, self.ressource.pk
-        )
+        from core.formation_views import ressource
+        response = ressource(request, self.ressource.pk)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content, b"support")
