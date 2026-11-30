@@ -66,15 +66,38 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "secours_rdc.wsgi.application"
 
-# SQLite pour le prototype et les tests. Une configuration PostgreSQL dédiée
-# devra être ajoutée avant de basculer la production sur PostgreSQL.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.environ.get("SECOURS_DB_PATH", BASE_DIR / "db.sqlite3"),
-        "OPTIONS": {"timeout": 20},
+# SQLite reste le choix par défaut pour les tests et l'installation simple.
+# PostgreSQL s'active explicitement avec SECOURS_DB_ENGINE=postgresql.
+DB_ENGINE = os.environ.get("SECOURS_DB_ENGINE", "sqlite").lower()
+if DB_ENGINE == "postgresql":
+    required_db = ("SECOURS_DB_NAME", "SECOURS_DB_USER", "SECOURS_DB_PASSWORD", "SECOURS_DB_HOST")
+    missing_db = [name for name in required_db if not os.environ.get(name)]
+    if missing_db:
+        raise ImproperlyConfigured(
+            "Variables PostgreSQL manquantes : " + ", ".join(missing_db)
+        )
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ["SECOURS_DB_NAME"],
+            "USER": os.environ["SECOURS_DB_USER"],
+            "PASSWORD": os.environ["SECOURS_DB_PASSWORD"],
+            "HOST": os.environ["SECOURS_DB_HOST"],
+            "PORT": os.environ.get("SECOURS_DB_PORT", "5432"),
+            "CONN_MAX_AGE": int(os.environ.get("SECOURS_DB_CONN_MAX_AGE", "60")),
+            "OPTIONS": {"sslmode": os.environ.get("SECOURS_DB_SSLMODE", "prefer")},
+        }
     }
-}
+elif DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.environ.get("SECOURS_DB_PATH", BASE_DIR / "db.sqlite3"),
+            "OPTIONS": {"timeout": 20},
+        }
+    }
+else:
+    raise ImproperlyConfigured("SECOURS_DB_ENGINE doit être sqlite ou postgresql.")
 
 LANGUAGE_CODE = "fr"
 TIME_ZONE = "Africa/Kinshasa"
