@@ -4,6 +4,7 @@ from django.utils import timezone
 from core.models import NiveauFormation, ProgressionUtilisateur
 from django.urls import reverse
 from .demo import contenu_visible
+from .course_media import appliquer_visuels_catalogue
 
 
 def identite(request):
@@ -71,6 +72,7 @@ def catalogue(request, demonstration=False):
         precedent_termine = precedent_termine and bool(niveau.total)
         total += niveau.total
         acquis += niveau.acquis
+    appliquer_visuels_catalogue(niveaux)
     domaines = [{'code': code, 'titre': titre, 'formations': [n for n in niveaux if n.domaine == code]}
                 for code, titre in NiveauFormation._meta.get_field('domaine').choices]
     return {"niveaux": niveaux, "domaines": domaines, "total": total, "acquis": acquis,
