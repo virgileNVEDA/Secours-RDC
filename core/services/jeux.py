@@ -120,7 +120,7 @@ def verrouiller(pk):
     # SELECT FOR UPDATE seul n'a pas d'effet sur SQLite. Une écriture neutre
     # prend le verrou avant toute lecture pour sérialiser les doubles POST.
     PartieJeu.objects.filter(pk=pk).update(position=F('position'))
-    return PartieJeu.objects.select_for_update().select_related('scenario__formation').get(pk=pk)
+    return PartieJeu.objects.select_for_update(of=('self',)).select_related('scenario__formation').get(pk=pk)
 
 
 @transaction.atomic
