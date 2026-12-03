@@ -214,6 +214,128 @@ CONTENUS_SPECIALISES = {
          "Si la détresse persiste, s'aggrave ou empêche les activités habituelles, encouragez une consultation auprès d'un professionnel de santé mentale ou d'une structure compétente. En cas de danger immédiat, demandez une aide urgente.")
     ]
 
+
+    "Chutes et fragilité": [
+        ("Repérer les facteurs de chute",
+         "Un éclairage insuffisant, des tapis instables, des passages encombrés, des chaussures inadaptées et certains obstacles augmentent le risque de chute. Les facteurs personnels et l'environnement doivent être considérés ensemble."),
+        ("Aménager les espaces",
+         "Dégagez les trajets fréquents, améliorez l'éclairage, fixez les tapis et placez les objets utiles à portée de main. Les barres d'appui et autres adaptations doivent être choisies et installées de manière appropriée."),
+        ("Éviter les gestes brusques",
+         "Ne tirez pas une personne par les bras pour la relever après une chute. Si elle présente une douleur importante, une déformation, un choc à la tête ou ne peut pas se relever, demandez une évaluation professionnelle."),
+        ("Prévenir avec la personne",
+         "Discutez des difficultés de déplacement avec la personne concernée et ses proches, sans lui retirer inutilement son autonomie. Un professionnel de santé peut aider à identifier les facteurs individuels.")
+    ],
+    "Dignité et accompagnement": [
+        ("Respecter les choix",
+         "Adressez-vous directement à la personne, demandez son accord avant de l'aider et respectez ses préférences. La présence d'un handicap, de l'âge ou d'une maladie ne supprime pas le droit de décider."),
+        ("Préserver l'intimité",
+         "Évitez les commentaires sur le corps, les besoins personnels ou la situation familiale devant des tiers. Fermez les espaces de soin ou d'accompagnement lorsque cela est possible et ne prenez pas de photographie sans consentement."),
+        ("Communiquer de manière accessible",
+         "Parlez clairement, laissez le temps de répondre et vérifiez la compréhension. Demandez à la personne le moyen de communication qui lui convient et ne vous adressez pas systématiquement à son accompagnateur."),
+        ("Prévenir les abus",
+         "Toute suspicion de violence, de négligence ou d'exploitation doit être transmise par les voies de protection prévues localement, en respectant la confidentialité et la sécurité de la personne.")
+    ],
+    "Repérer les changements inhabituels": [
+        ("Observer l'évolution",
+         "Un changement soudain du comportement, de la parole, de la mobilité, de la respiration ou du niveau de vigilance mérite attention. Comparez avec ce que la personne indique être son état habituel, sans conclure à un diagnostic."),
+        ("Rechercher des informations fiables",
+         "Demandez quand le changement a commencé, ce qui s'est passé avant et si d'autres signes sont apparus. Notez les mots de la personne et les faits observés, sans interprétation ni rumeur."),
+        ("Savoir quand orienter",
+         "Une difficulté respiratoire, une perte de connaissance, une faiblesse soudaine, une douleur intense ou une aggravation rapide nécessite une aide urgente. En cas de doute sur un changement marqué, demandez un avis professionnel."),
+        ("Protéger la confidentialité",
+         "Ne discutez pas de l'état de santé d'une personne dans un groupe public. Transmettez les informations nécessaires uniquement aux professionnels ou proches autorisés.")
+    ],
+    "Signes d'alerte pendant la grossesse": [
+        ("Reconnaître les signaux préoccupants",
+         "Un saignement, une douleur abdominale intense, une perte de liquide, une forte céphalée inhabituelle, des troubles visuels, une convulsion, une difficulté respiratoire ou une diminution marquée des mouvements du bébé nécessitent une évaluation médicale urgente."),
+        ("Ne pas banaliser les symptômes",
+         "N'attribuez pas automatiquement une douleur ou un malaise à une évolution normale de la grossesse. La gravité ne peut pas être déterminée à distance par un témoin ou une fiche pédagogique."),
+        ("Faciliter l'accès aux soins",
+         "Aidez la femme à contacter rapidement une maternité ou une structure de santé compétente. Préparez la localisation, le terme approximatif de la grossesse et l'heure de début des signes si ces informations sont connues."),
+        ("Éviter l'automédication",
+         "Ne conseillez pas de médicament, de plante ou de préparation traditionnelle sans avis d'un professionnel de santé. N'attendez pas une amélioration spontanée si des signes d'alerte sont présents.")
+    ],
+    "Urgences autour de l'accouchement": [
+        ("Identifier une situation urgente",
+         "Un accouchement qui semble imminent, un saignement abondant, une convulsion, une perte de connaissance ou une difficulté respiratoire chez la mère nécessite une aide médicale urgente."),
+        ("Organiser l'appel",
+         "Contactez la maternité ou le service compétent et indiquez le lieu exact, les signes observés, le stade apparent du travail si la personne peut le décrire et les difficultés d'accès."),
+        ("Préserver la sécurité et l'intimité",
+         "Ne laissez pas la femme seule si cela peut être évité sans danger, limitez les personnes présentes et respectez sa dignité. Ne tentez pas de gestes obstétricaux ou de traction non appris."),
+        ("Suivre les instructions professionnelles",
+         "Restez en communication avec le personnel compétent et suivez ses indications. La plateforme ne doit pas être utilisée comme guide d'accouchement autonome.")
+    ],
+    "Après l'accouchement": [
+        ("Surveiller les signes d'alerte",
+         "Un saignement abondant, une fièvre, une douleur intense, une difficulté respiratoire, une convulsion, un malaise important ou une aggravation de l'état de la mère ou du nouveau-né exige une évaluation rapide."),
+        ("Favoriser le suivi postnatal",
+         "Encouragez le respect des rendez-vous et des conseils donnés par la maternité ou le professionnel de santé. Les questions concernant l'allaitement, les médicaments ou les soins du nouveau-né doivent être adressées à une personne qualifiée."),
+        ("Protéger le nouveau-né",
+         "Maintenez un environnement propre et sûr, évitez les manipulations par des personnes malades et demandez conseil à un professionnel pour toute difficulté d'alimentation, de respiration ou de comportement inhabituel."),
+        ("Soutenir sans juger",
+         "La fatigue et les émotions après la naissance peuvent être importantes. Écoutez la mère, aidez-la à accéder au soutien souhaité et orientez vers un professionnel si une détresse apparaît ou persiste.")
+    ],
+    "Comprendre la transmission": [
+        ("Distinguer transmission et contamination",
+         "Les maladies infectieuses peuvent se transmettre par différentes voies : contact, gouttelettes, air, eau, aliments, vecteurs ou sang. La voie dépend de l'agent infectieux ; une seule mesure ne protège pas contre toutes les situations."),
+        ("Comprendre les chaînes de transmission",
+         "La transmission implique généralement une source, une voie de passage et une personne susceptible d'être infectée. Les mesures de prévention cherchent à interrompre une ou plusieurs étapes de cette chaîne."),
+        ("Choisir une prévention adaptée",
+         "L'hygiène des mains, l'eau potable, l'assainissement, la vaccination, la ventilation, la protection contre les vecteurs et les précautions adaptées peuvent contribuer à réduire les risques selon la maladie."),
+        ("Éviter les fausses informations",
+         "Ne présentez pas une rumeur comme un fait médical. Les informations sur une épidémie doivent provenir des autorités sanitaires et des professionnels compétents.")
+    ],
+    "Alerte et évacuation": [
+        ("Reconnaître les critères d'évacuation",
+         "Une fumée qui progresse, un feu qui se développe, une structure qui devient instable, une fuite dangereuse ou une consigne officielle peuvent imposer l'évacuation. N'attendez pas que le danger soit visible partout."),
+        ("Choisir un chemin sûr",
+         "Utilisez les sorties connues qui ne traversent pas la zone dangereuse. N'utilisez pas les ascenseurs en cas d'incendie et ne retournez pas chercher des objets. Si une voie est bloquée ou enfumée, ne vous y engagez pas."),
+        ("Aider sans créer de panique",
+         "Donnez des instructions courtes et calmes. Aidez les personnes qui en ont besoin uniquement si cela ne vous expose pas et si le plan du bâtiment le prévoit."),
+        ("Rejoindre le point de rassemblement",
+         "Éloignez-vous du bâtiment, rejoignez le lieu convenu et signalez toute personne manquante aux responsables ou intervenants. Ne retournez jamais dans la zone évacuée sans autorisation.")
+    ],
+    "Limites de l'extinction": [
+        ("Évaluer le danger à distance",
+         "La fumée, la chaleur, la propagation rapide, les produits inconnus, les installations électriques et l'absence de sortie sûre rendent toute tentative d'extinction dangereuse."),
+        ("Ne pas improviser le matériel",
+         "Un extincteur doit être adapté au type de feu, entretenu et utilisé par une personne formée. L'eau peut être dangereuse sur certains feux, notamment lorsqu'ils impliquent l'électricité ou des huiles de cuisson."),
+        ("Prioriser l'alerte et l'évacuation",
+         "Si le feu n'est pas immédiatement maîtrisable avec un moyen approprié et une voie de sortie libre, éloignez-vous, alertez et évacuez. La protection des personnes prime sur les biens."),
+        ("Connaître les limites personnelles",
+         "Une personne non formée ne doit pas pénétrer dans une pièce enfumée ni tenter de récupérer des objets. Les exercices d'extinction doivent être organisés par des professionnels qualifiés.")
+    ],
+    "Aider et transmettre": [
+        ("Définir ce que l'on peut faire",
+         "Un témoin peut protéger à distance, alerter, rassurer et transmettre les faits. Les gestes techniques sont réservés aux personnes formées et doivent suivre les consignes professionnelles."),
+        ("Communiquer les faits utiles",
+         "Précisez le lieu, l'heure, le nombre de personnes, les dangers, les signes observés et les changements. Séparez les faits confirmés des informations inconnues."),
+        ("Passer le relais",
+         "À l'arrivée des intervenants, indiquez ce qui a été observé, les appels effectués et les consignes suivies. Laissez les professionnels organiser la prise en charge."),
+        ("Respecter les personnes",
+         "Demandez l'accord lorsque cela est possible, préservez l'intimité et ne diffusez pas d'image ni d'identité. Ne promettez pas un résultat que vous ne pouvez garantir.")
+    ],
+    "Réagir pendant et après": [
+        ("Pendant l'événement",
+         "Suivez les consignes des autorités et des responsables du site. Évitez les zones dangereuses, ne propagez pas de rumeurs et aidez les personnes proches uniquement si cela peut être fait sans vous exposer."),
+        ("Après le danger immédiat",
+         "Ne retournez pas dans une zone évacuée ou endommagée avant l'autorisation des autorités compétentes. Des dangers secondaires peuvent persister : câbles, structures fragiles, eau contaminée ou circulation."),
+        ("Recenser les besoins",
+         "Identifiez les personnes qui manquent, les besoins prioritaires, les accès bloqués et les informations à transmettre aux services compétents. Ne publiez pas de listes nominatives ou de données sensibles."),
+        ("Tirer les leçons",
+         "Après l'événement, consignez les difficultés, les ressources utiles et les améliorations à apporter au plan local. Distinguez les faits vérifiés des estimations.")
+    ],
+    "Protéger les publics": [
+        ("Identifier les besoins spécifiques",
+         "Les enfants, personnes âgées, personnes en situation de handicap, personnes isolées et visiteurs peuvent rencontrer des obstacles différents. Écoutez les intéressés et ne présumez pas de leurs besoins."),
+        ("Rendre les consignes accessibles",
+         "Utilisez des phrases simples, des pictogrammes compréhensibles, des annonces orales et, si nécessaire, plusieurs langues. Vérifiez que les informations sont accessibles aux personnes ayant des difficultés sensorielles ou de lecture."),
+        ("Prévoir une assistance respectueuse",
+         "Désignez des personnes formées pour accompagner celles qui le souhaitent. Demandez leur accord et prévoyez une solution de remplacement si l'accompagnateur habituel est absent."),
+        ("Éviter la discrimination",
+         "L'aide doit être organisée selon les besoins et la sécurité, sans exclusion fondée sur l'âge, le handicap, la langue, l'origine ou la situation sociale.")
+    ]
+
 }
 
 def approfondissement_pour(titre):
