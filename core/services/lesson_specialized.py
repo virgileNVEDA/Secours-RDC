@@ -334,6 +334,145 @@ CONTENUS_SPECIALISES = {
          "L'aide doit être organisée selon les besoins et la sécurité, sans exclusion fondée sur l'âge, le handicap, la langue, l'origine ou la situation sociale.")
     ]
 
+
+    "Comprendre les plaies": [
+        ("Observer une plaie sans l'explorer", "Décrivez la localisation, l'aspect général et les circonstances sans introduire d'objet, sonder la profondeur ni retirer un corps étranger. Une apparence limitée ne permet pas toujours d'évaluer la gravité."),
+        ("Réduire l'exposition au sang", "Évitez tout contact direct avec le sang et les liquides biologiques. Utilisez une protection adaptée disponible et appliquez les règles d'hygiène des mains. Signalez toute exposition accidentelle à un professionnel."),
+        ("Repérer les situations préoccupantes", "Un saignement abondant, une plaie profonde ou étendue, une morsure importante, une amputation, un objet fiché ou un malaise associé nécessitent une évaluation urgente."),
+        ("Transmettre les circonstances", "Indiquez l'heure, le mécanisme, la localisation de la blessure, les signes observés et les mesures déjà prises. Ne partagez aucune photographie identifiable.")
+    ],
+    "Conduite devant un saignement": [
+        ("Reconnaître l'urgence", "Un saignement abondant, persistant ou associé à une pâleur, une faiblesse, une confusion ou un malaise doit être considéré comme une urgence. Alertez sans attendre."),
+        ("Se protéger avant d'aider", "Évitez le contact direct avec le sang et utilisez une barrière de protection adaptée si elle est disponible. Ne vous exposez pas à un danger supplémentaire."),
+        ("Suivre une instruction qualifiée", "Les gestes de contrôle d'un saignement doivent être appris en formation pratique et adaptés à la blessure. Suivez les indications du service d'urgence ou d'un formateur qualifié plutôt que d'improviser."),
+        ("Surveiller et transmettre", "Restez auprès de la personne si le lieu est sûr, observez son état et communiquez aux professionnels l'évolution, l'heure et les gestes réalisés.")
+    ],
+    "Surveillance et transmission": [
+        ("Observer l'évolution", "Notez les changements visibles ou rapportés : état de conscience, respiration, douleur déclarée, quantité apparente de sang et comportement. Décrivez les faits sans poser de diagnostic."),
+        ("Éviter les interventions inadaptées", "Ne donnez pas de médicament, de boisson ou de nourriture sans instruction professionnelle. Ne retirez pas un objet fiché et ne manipulez pas la blessure."),
+        ("Préparer un compte rendu utile", "Transmettez le lieu, l'heure, les circonstances, les signes observés, les changements et les gestes effectués. Distinguez clairement ce qui a été vu de ce qui a été rapporté."),
+        ("Protéger la confidentialité", "Communiquez les informations uniquement aux personnes chargées de la prise en charge et ne publiez ni identité ni image.")
+    ],
+    "Reconnaître une brûlure": [
+        ("Identifier la source", "Une brûlure peut être liée à une flamme, un liquide chaud, de la vapeur, une surface chauffée, un produit chimique ou l'électricité. La source et la durée d'exposition sont des informations utiles."),
+        ("Ne pas se fier uniquement à l'apparence", "La profondeur et l'étendue peuvent être difficiles à apprécier au début. Une brûlure électrique ou chimique peut entraîner des lésions importantes même si la marque visible paraît limitée."),
+        ("Repérer les zones et personnes à risque", "Le visage, les mains, les pieds, les articulations et les zones génitales nécessitent une attention particulière. Les enfants, personnes âgées et personnes fragiles doivent être évalués avec prudence."),
+        ("Écarter l'exposition sans danger", "Ne touchez pas une source électrique, un produit corrosif ou un récipient dangereux. Éloignez-vous et demandez une aide professionnelle.")
+    ],
+    "Premiers réflexes prudents": [
+        ("Sécuriser l'environnement", "N'approchez que si la scène est sûre. Éloignez les autres personnes de la source et évitez de vous exposer à la chaleur, à la fumée, à l'électricité ou à un produit inconnu."),
+        ("Éviter les remèdes improvisés", "N'appliquez ni beurre, huile, dentifrice, poudre ni glace. Ne percez pas les cloques et ne décollez pas un vêtement adhérant à la peau."),
+        ("Suivre les recommandations reconnues", "Les mesures de refroidissement et de protection dépendent du type de brûlure et des recommandations locales. Demandez rapidement l'avis d'un professionnel et suivez ses consignes."),
+        ("Préparer la transmission", "Indiquez la source, l'heure, la durée approximative d'exposition, les zones touchées et les signes associés, notamment une inhalation possible de fumée.")
+    ],
+    "Quand demander une aide urgente": [
+        ("Reconnaître les signes de gravité", "Une brûlure étendue ou profonde, une difficulté respiratoire, une exposition électrique ou chimique, une brûlure du visage ou une altération de la conscience justifie une aide urgente."),
+        ("Tenir compte de la personne", "Chez un nourrisson, un enfant, une personne âgée ou fragile, demandez une évaluation médicale sans tarder, même si la surface semble limitée."),
+        ("Ne pas retarder l'alerte", "Ne perdez pas de temps à rechercher un remède domestique ou à mesurer précisément la blessure. Communiquez les faits observés et suivez les instructions des secours."),
+        ("Surveiller sans manipuler", "Restez à proximité si l'environnement est sûr, observez la respiration et l'état général, et signalez toute aggravation.")
+    ],
+    "Reconnaître l'étouffement": [
+        ("Distinguer toux efficace et obstruction grave", "Une personne qui parle et tousse avec force conserve un passage d'air. Une incapacité soudaine à parler, respirer ou tousser efficacement est un signe d'obstruction grave."),
+        ("Agir rapidement par l'alerte", "Demandez immédiatement à une personne précise d'appeler les secours. Si vous êtes seul, utilisez le moyen d'alerte disponible et suivez les consignes du service contacté."),
+        ("Ne pas confondre les situations", "Une gêne respiratoire peut avoir plusieurs causes. Décrivez les signes et les circonstances sans conclure automatiquement à un étouffement."),
+        ("Prévenir les récidives", "Surveillez les jeunes enfants pendant les repas, adaptez les aliments à leur âge et rangez piles, pièces et petits objets hors de portée.")
+    ],
+    "Conduite encadrée": [
+        ("Comprendre les différences d'âge", "Les gestes de désobstruction ne sont pas identiques chez l'adulte, l'enfant et le nourrisson. La taille, l'âge et l'état de conscience modifient la conduite à tenir."),
+        ("Apprendre en présentiel", "Les techniques doivent être enseignées et pratiquées avec un formateur qualifié et des supports adaptés. Une description écrite ne permet pas de maîtriser les gestes."),
+        ("Suivre les consignes en situation réelle", "Alertez les secours et suivez les instructions du régulateur. Ne pratiquez pas un geste dont vous n'avez pas appris l'exécution."),
+        ("Prévoir une formation actualisée", "Les familles, écoles et structures d'accueil devraient identifier les personnes formées et vérifier régulièrement la validité de leur apprentissage.")
+    ],
+    "Prévention de l'étouffement": [
+        ("Adapter les repas", "Installez les jeunes enfants dans une position stable pendant les repas, adaptez la taille et la texture des aliments à leur âge et évitez les repas en courant ou en jouant."),
+        ("Rendre l'environnement sûr", "Gardez hors de portée les petites pièces, piles boutons, ballons non gonflés et objets pouvant être avalés. Vérifiez l'âge recommandé des jouets."),
+        ("Surveiller activement", "La présence d'un adulte attentif pendant les repas et les jeux réduit les risques. La surveillance ne doit pas être remplacée par un écran ou une autre activité."),
+        ("Former les adultes responsables", "Les parents, enseignants et personnes de garde devraient suivre une formation pratique adaptée aux nourrissons et aux enfants.")
+    ],
+    "Reconnaître un arrêt cardiaque possible": [
+        ("Repérer les signes d'alerte", "Une personne qui ne répond pas et ne respire pas normalement peut être en arrêt cardiaque. Des gasps ou une respiration anormale ne doivent pas rassurer les témoins."),
+        ("Alerter immédiatement", "Faites appeler les secours et demandez qu'un défibrillateur automatisé externe soit apporté s'il est disponible. Précisez l'adresse et les signes constatés."),
+        ("Suivre les instructions", "Suivez les indications du régulateur et les gestes correspondant à votre formation. Ne retardez pas l'alerte pour rechercher une cause."),
+        ("Organiser les témoins", "Désignez une personne pour appeler, une autre pour chercher le défibrillateur et une personne pour guider les intervenants, si plusieurs témoins sont présents.")
+    ],
+    "RCP : apprentissage pratique": [
+        ("Comprendre l'objectif", "La réanimation cardio-pulmonaire vise à maintenir une circulation minimale en attendant une prise en charge spécialisée. Elle s'inscrit dans une chaîne d'alerte et de soins."),
+        ("Privilégier l'entraînement", "La position, le rythme, la profondeur et les adaptations selon l'âge doivent être appris sur mannequin avec un formateur compétent. Un texte ne remplace pas cet entraînement."),
+        ("Se laisser guider", "En situation réelle, appelez les secours, activez le haut-parleur si possible et suivez les instructions données par le régulateur."),
+        ("Entretenir les compétences", "Les gestes évoluent avec les recommandations. Les personnes formées doivent actualiser leurs compétences auprès d'organismes reconnus.")
+    ],
+    "Défibrillateur automatisé externe": [
+        ("Identifier l'appareil", "Un défibrillateur automatisé externe analyse le rythme cardiaque et indique vocalement si un choc est conseillé. Il est conçu pour guider l'utilisateur."),
+        ("Suivre les messages", "Allumez l'appareil et écoutez attentivement ses instructions. Placez les électrodes selon les schémas affichés et les indications vocales."),
+        ("Respecter la sécurité", "Personne ne doit toucher la victime pendant l'analyse ou la délivrance éventuelle du choc. Éloignez clairement les témoins au moment indiqué."),
+        ("Poursuivre la chaîne de secours", "L'utilisation du défibrillateur ne remplace pas l'appel aux secours. Suivez ses instructions jusqu'à la relève par les professionnels.")
+    ],
+    "Reconnaître un AVC": [
+        ("Observer les signes soudains", "Une asymétrie du visage, une faiblesse d'un bras, un trouble de la parole, de la vision ou de l'équilibre apparu brutalement peut signaler un AVC."),
+        ("Noter l'heure", "Retenez l'heure à laquelle les signes ont commencé ou la dernière heure à laquelle la personne allait normalement. Cette information est importante pour les équipes médicales."),
+        ("Alerter sans attendre", "Une amélioration spontanée ne suffit pas à écarter le danger. Demandez immédiatement une évaluation médicale urgente."),
+        ("Ne pas improviser de traitement", "Ne donnez ni médicament, ni boisson, ni nourriture. Ne laissez pas la personne conduire et transmettez les signes observés.")
+    ],
+    "Douleur thoracique et infarctus possible": [
+        ("Prendre les symptômes au sérieux", "Une oppression ou douleur thoracique, un essoufflement, des sueurs, des nausées ou un malaise peuvent révéler une urgence cardiovasculaire."),
+        ("Reconnaître les présentations variables", "Les symptômes peuvent être atypiques ou moins évidents chez certaines personnes, notamment les femmes, les personnes âgées ou diabétiques. L'absence d'une douleur classique ne rassure pas."),
+        ("Alerter et limiter l'effort", "Arrêtez l'activité, installez la personne dans une position confortable et demandez une aide médicale urgente. Suivez les instructions des professionnels."),
+        ("Éviter l'automédication", "Ne donnez pas de médicament de votre propre initiative. Notez l'heure de début, les symptômes et leur évolution.")
+    ],
+    "Convulsions et troubles neurologiques": [
+        ("Sécuriser l'espace", "Écartez les objets susceptibles de blesser la personne et protégez son environnement. Ne tentez pas d'immobiliser ses mouvements."),
+        ("Éviter les gestes dangereux", "Ne placez aucun objet, doigt, aliment ou médicament dans la bouche. Ne retenez pas les membres et ne tentez pas de donner à boire."),
+        ("Observer la durée et l'évolution", "Notez l'heure de début et la durée approximative de la crise. Une première crise, une crise prolongée ou répétée, une blessure ou une difficulté respiratoire impose une aide urgente."),
+        ("Accompagner après la crise", "Restez présent, préservez l'intimité et observez le retour à l'état habituel. Transmettez les faits aux professionnels sans poser de diagnostic.")
+    ],
+    "Reconnaître un traumatisme": [
+        ("Comprendre le mécanisme", "Une chute, une collision, un écrasement ou un choc violent peut provoquer des blessures internes même si elles ne sont pas immédiatement visibles."),
+        ("Observer sans tester", "Décrivez les douleurs exprimées, les déformations visibles, les saignements et les changements de comportement. Ne testez pas la mobilité d'un membre ou du cou."),
+        ("Repérer les signes préoccupants", "Une perte de connaissance, une confusion, des vomissements répétés après un choc à la tête, une douleur intense ou une aggravation rapide nécessitent une évaluation urgente."),
+        ("Transmettre les circonstances", "Précisez l'heure, la hauteur ou la vitesse si elles sont connues, la zone touchée et les changements observés.")
+    ],
+    "Protéger sans déplacer inutilement": [
+        ("Limiter les mouvements", "Après un traumatisme important, évitez les déplacements inutiles, particulièrement si une atteinte du cou, du dos ou de la tête est possible."),
+        ("Évaluer le danger de l'environnement", "Un déplacement ne se discute que si un danger immédiat menace la personne et si l'action peut être réalisée sans créer un nouveau risque. Demandez conseil aux secours."),
+        ("Ne pas manipuler une blessure", "Ne réalignez pas un membre, ne remettez pas un os en place et ne testez pas les articulations. Laissez les gestes techniques aux personnes formées."),
+        ("Rassurer et transmettre", "Expliquez calmement ce que vous faites, surveillez l'évolution et communiquez aux professionnels les circonstances et les gestes déjà réalisés.")
+    ],
+    "Transmission et suivi": [
+        ("Structurer les informations", "Un compte rendu utile comprend le lieu, l'heure, le mécanisme de l'accident, les signes observés, les changements et les actions déjà entreprises."),
+        ("Distinguer faits et suppositions", "Utilisez des formulations précises : « la personne dit avoir mal » ou « j'ai observé une difficulté à parler ». Évitez les diagnostics non confirmés."),
+        ("Faciliter la relève", "À l'arrivée des professionnels, indiquez les informations essentielles et laissez-les organiser la prise en charge. Ne bloquez pas les accès."),
+        ("Préserver les données personnelles", "Ne diffusez ni identité, ni photographie, ni information médicale dans des groupes publics. Partagez uniquement ce qui est nécessaire aux personnes autorisées.")
+    ],
+    "Particularités de l'enfant": [
+        ("Adapter l'observation", "Un enfant peut avoir du mal à décrire ses symptômes. Observez son comportement, sa respiration, sa réactivité et les changements par rapport à son état habituel."),
+        ("Tenir compte de l'âge", "Les gestes, les dispositifs et les décisions de prise en charge varient selon l'âge et parfois le poids. Ne transposez pas automatiquement les consignes destinées à l'adulte."),
+        ("Communiquer avec l'enfant et l'accompagnant", "Utilisez des mots simples, rassurez sans faire de promesse et recueillez auprès de l'accompagnant les circonstances et l'évolution."),
+        ("Alerter devant une aggravation", "Une difficulté respiratoire, une altération de la conscience, une convulsion ou une dégradation rapide nécessite une aide médicale urgente.")
+    ],
+    "Urgences fréquentes": [
+        ("Repérer les changements importants", "Une respiration difficile, une somnolence inhabituelle, une convulsion, une réaction allergique sévère ou une aggravation rapide chez un enfant justifie une évaluation urgente."),
+        ("Éviter les traitements improvisés", "Ne donnez pas de médicament, de dose adulte ou de remède traditionnel sans avis adapté à l'enfant. Les doses et indications dépendent de plusieurs facteurs."),
+        ("Conserver les informations utiles", "En cas d'exposition à un produit, conservez l'emballage à distance sûre et transmettez son nom aux professionnels. Ne faites pas vomir l'enfant."),
+        ("Organiser une aide adaptée", "Alertez rapidement, précisez l'âge de l'enfant, les signes, l'heure de début et les éventuelles expositions.")
+    ],
+    "Prévention et environnement sûr": [
+        ("Sécuriser les espaces de vie", "Protégez les escaliers, fenêtres, prises, points d'eau, sources de chaleur et zones de circulation. Adaptez les mesures à l'âge et aux capacités de l'enfant."),
+        ("Ranger les substances dangereuses", "Gardez médicaments et produits ménagers dans leur emballage d'origine, fermés et hors de portée. Ne les transvasez jamais dans des bouteilles de boisson."),
+        ("Prévenir les accidents pendant les jeux", "Choisissez des jouets adaptés à l'âge, vérifiez leur état et éloignez les petits éléments qui peuvent être avalés ou inhalés."),
+        ("Construire une routine de prévention", "Les adultes responsables peuvent effectuer régulièrement un tour d'observation du logement, de la cour ou de la classe et corriger les dangers accessibles sans risque.")
+    ],
+    "Prévenir les départs de feu": [
+        ("Identifier les sources d'inflammation", "Les flammes, appareils de cuisson, installations électriques défectueuses, bougies et matières combustibles rapprochées peuvent provoquer un départ de feu."),
+        ("Réduire les risques électriques", "Évitez les prises surchargées, les rallonges abîmées et les branchements improvisés. Les réparations doivent être confiées à une personne qualifiée."),
+        ("Organiser le rangement", "Gardez les matières inflammables loin des sources de chaleur et maintenez les sorties et passages dégagés. Rangez les allumettes et briquets hors de portée des enfants."),
+        ("Préparer l'alerte", "Vérifiez que les occupants connaissent le signal d'alarme, les sorties et le point de rassemblement. Les équipements de sécurité doivent être entretenus et contrôlés.")
+    ],
+    "Orienter et protéger": [
+        ("Écouter sans imposer", "Accueillez la parole avec calme, respect et discrétion. Ne forcez pas une personne à raconter un événement difficile et ne promettez pas une confidentialité absolue si une protection urgente est nécessaire."),
+        ("Identifier les besoins immédiats", "Demandez ce qui aiderait la personne à se sentir en sécurité : présence d'un proche de confiance, lieu calme, accès à un service ou aide pratique."),
+        ("Orienter vers des ressources compétentes", "Proposez un contact avec un professionnel de santé, un service social ou une structure de protection adaptée. Vérifiez les ressources réellement disponibles dans la zone."),
+        ("Respecter le choix et la dignité", "Expliquez les possibilités sans jugement, respectez le consentement lorsque cela est possible et ne diffusez pas l'histoire ou l'identité de la personne.")
+    ],
 }
 
 def approfondissement_pour(titre):
