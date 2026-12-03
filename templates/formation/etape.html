@@ -41,6 +41,9 @@
         </a>
     </aside>
 
+    {% if langue_active != 'fr' and not etape.traduction_complete %}
+        <p class="notice">La traduction complète de cette leçon n’est pas encore validée dans {{ nom_langue_active }}. Le contenu reste en français pour éviter une traduction partielle ou imprécise.</p>
+    {% endif %}
     {% if etape.type_etape == 'lecon' %}
         <div class="button-row lesson-audio-controls" aria-label="Écoute et téléchargement de la leçon">
             <button class="button" type="button" id="lesson-speak">▶ Écouter la leçon</button>
