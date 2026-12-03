@@ -1,6 +1,6 @@
-{% with route=request.resolver_match.url_name %}
-<a href="{% url 'home' %}" {% if route == 'home' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span> Accueil</a>
-<a class="nav-sos" href="{% url 'chat' %}" {% if route == 'chat' %}aria-current="page"{% endif %}><span aria-hidden="true">✚</span> Urgence SOS</a>
-<a href="{% url 'formation' %}" {% if route == 'formation' or route == 'niveau' or route == 'etape' or route == 'demonstration' or route == 'apercu_niveau' or route == 'apercu_etape' %}aria-current="page"{% endif %}><span aria-hidden="true">▤</span> Formation</a>
-<a href="{% url 'jeu' %}" {% if route == 'jeu' or route == 'salubrite' or route == 'jeu_chrono' or route == 'jeu_quiz' or route == 'jeu_scenario' or route == 'apercu_scenario' or route == 'partie_jeu' %}aria-current="page"{% endif %}><span aria-hidden="true">⚑</span> Jeux et défis</a>
+{% load interface_i18n %}{% with route=request.resolver_match.url_name %}
+<a href="{% url 'home' %}" {% if route == 'home' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span> {% tr "Accueil" %}</a>
+<a class="nav-sos" href="{% url 'chat' %}" {% if route == 'chat' %}aria-current="page"{% endif %}><span aria-hidden="true">✚</span> {% tr "Urgence SOS" %}</a>
+<a href="{% url 'formation' %}" {% if route == 'formation' or route == 'niveau' or route == 'etape' or route == 'demonstration' or route == 'apercu_niveau' or route == 'apercu_etape' %}aria-current="page"{% endif %}><span aria-hidden="true">▤</span> {% tr "Formation" %}</a>
+<a href="{% url 'jeu' %}" {% if route == 'jeu' or route == 'salubrite' or route == 'jeu_chrono' or route == 'jeu_quiz' or route == 'jeu_scenario' or route == 'apercu_scenario' or route == 'partie_jeu' %}aria-current="page"{% endif %}><span aria-hidden="true">⚑</span> {% tr "Jeux et défis" %}</a>
 {% endwith %}
