@@ -38,7 +38,7 @@ def fichier_present(fichier):
 
 
 def catalogue(request, demonstration=False):
-    demo = mode_demo(request)
+    demo = contenu_visible(request)
     session_id = identite(request)
     finis = set(ProgressionUtilisateur.objects.filter(session_id=session_id, termine=True)
                 .values_list("etape_id", flat=True))
@@ -80,7 +80,7 @@ def catalogue(request, demonstration=False):
 
 def catalogue_navigation(request):
     contexte = catalogue(request)
-    if mode_demo(request):
+    if contenu_visible(request):
         prise_en_main = catalogue(request, demonstration=True)
         contexte['formations_demo'] = prise_en_main['niveaux']
         contexte['accueil_niveaux'] = prise_en_main['niveaux']
