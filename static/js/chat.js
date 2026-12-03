@@ -145,6 +145,8 @@ async function sendToAssistant(formData) {
     responseBox.textContent =
       data.advice;
 
+    const locales = { fr: "fr-FR", ln: "ln-CD", sw: "sw-KE", kg: "kg-CD", lua: "lua-CD" };
+    responseBox.dataset.voiceLocale = locales[data.langue_reponse || "fr"] || "fr-FR";
 
     speakResponse(
       data.advice
@@ -603,8 +605,7 @@ function speakResponse(text) {
     );
 
 
-  const languageRoot = document.querySelector(".interactive-page");
-  utterance.lang = languageRoot?.dataset.voiceLocale || "fr-FR";
+  utterance.lang = responseBox.dataset.voiceLocale || "fr-FR";
 
 
   utterance.rate =
