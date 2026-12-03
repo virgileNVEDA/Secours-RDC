@@ -83,7 +83,7 @@ def partie(request, pk):
         except (ValueError,ValidationError) as exc:
             erreur=' '.join(exc.messages) if isinstance(exc,ValidationError) else 'Choix invalide.'
     valide=sources_valides(p,demo=contenu_visible(request))
-    contexte={'partie':p,'erreur':erreur,'apercu':p.apercu,'sources_valides':valide}
+    contexte={'partie':p,'erreur':erreur,'apercu':p.apercu,'sources_valides':valide,'langue_partie':p.instantane.get('langue','fr')}
     if p.statut in FINALES:
         reponses=list(p.reponses.all())
         contexte.update(reponses=reponses if valide else [],bonnes=sum(r.correct for r in reponses),
@@ -103,12 +103,13 @@ def partie(request, pk):
         return render(request,'jeux/retire.html',contexte)
     if p.statut=='correction':
         contexte['reponse']=p.reponses.get(numero=p.position)
+        contexte['traduction_disponible']=contexte['reponse'].correction.get('traduction_disponible',False)
     elif p.mode=='scenario':
         noeud=p.instantane['graphe']['noeuds'][p.noeud_courant]
         contexte.update(question=noeud['contexte'],options=[c['texte'] for c in noeud['choix']],titre=noeud['titre'])
     else:
         q=p.instantane['questions'][p.position]
-        contexte.update(question=q['question'],options=q['options'],titre=f'Question {p.position+1} sur {len(p.instantane["questions"])}')
+        contexte.update(question=q['question'],options=q['options'],titre=f'Question {p.position+1} sur {len(p.instantane["questions"])}',traduction_disponible=q.get('traduction_disponible',False))
     contexte['reste_ms']=temps_restant(p)
     contexte['reste_secondes']=(contexte['reste_ms']+999)//1000
     return render(request,'jeux/partie.html',contexte,status=400 if erreur else 200)
