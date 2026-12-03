@@ -2,7 +2,7 @@ name: Django checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/catalogue-formations-jeux-public-preview]
   pull_request:
     branches: [main]
   workflow_dispatch:
