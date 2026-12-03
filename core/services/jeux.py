@@ -1,5 +1,6 @@
 """Questions partagées, horloge et machine d'état contrôlées par le serveur."""
 from datetime import timedelta
+from copy import deepcopy
 import hashlib
 import json
 import random
@@ -68,6 +69,8 @@ def traduire_instantane_scenario(scenario, instantane, langue):
         return instantane
     from core.models import NoeudScenario
     from core.services.content_i18n import appliquer_traduction_complete
+    source_titre, source_description = scenario.titre, scenario.description
+    source_graphe = deepcopy(instantane["graphe"])
     appliquer_traduction_complete(scenario, langue, ("titre", "description"))
     instantane["titre"] = scenario.titre
     instantane["description"] = scenario.description
@@ -93,6 +96,10 @@ def traduire_instantane_scenario(scenario, instantane, langue):
             item["consequence"] = choix[index].consequence
             item["explication"] = choix[index].explication
             complet = complet and getattr(choix[index], "_traduction_disponible", False)
+    if not complet:
+        scenario.titre, scenario.description = source_titre, source_description
+        instantane["titre"], instantane["description"] = source_titre, source_description
+        instantane["graphe"] = source_graphe
     instantane["langue"] = langue
     instantane["traduction_disponible"] = complet
     return instantane
