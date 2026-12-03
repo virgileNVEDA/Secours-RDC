@@ -105,9 +105,11 @@ def enregistrer(request, etape, score, reussi):
     progression.save()
 
 
-def corriger(etape, donnees):
+def corriger(etape, donnees, langue='fr'):
     corrections = []
+    from core.services.content_i18n import appliquer_traduction_complete
     for q in etape.questions.order_by("pk"):
+        appliquer_traduction_complete(q, langue, ("question", "options", "explication"))
         try:
             choix = int(donnees.get(f"question_{q.pk}", ""))
         except (ValueError, TypeError):
