@@ -68,3 +68,17 @@ def contexte_langue(request):
             ("kg", "Kikongo"), ("lua", "Tshiluba"),
         ]).get(code, "Français"),
     }
+
+
+def appliquer_traduction_complete(obj, langue, champs_requis):
+    """N'affiche pas une traduction partielle qui mélangerait deux langues."""
+    valeurs = obtenir_traduction(obj, langue)
+    if not set(champs_requis).issubset(valeurs):
+        obj._traduction_langue = "fr"
+        obj._traduction_disponible = False
+        return obj
+    for cle, valeur in valeurs.items():
+        setattr(obj, cle, valeur)
+    obj._traduction_langue = langue
+    obj._traduction_disponible = True
+    return obj
