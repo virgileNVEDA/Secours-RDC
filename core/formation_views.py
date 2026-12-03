@@ -130,6 +130,7 @@ def pdf_lecon(request, pk):
     sections_pdf = list(objet.sections.all())
     for section in sections_pdf:
         appliquer_traduction_complete(section, langue, ("titre", "texte"))
+    pdf_traduction_complete = (langue == "fr" or (getattr(objet, "_traduction_disponible", False) and getattr(objet.niveau, "_traduction_disponible", False) and all(getattr(section, "_traduction_disponible", False) for section in sections_pdf)))
 
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = (
@@ -171,6 +172,7 @@ def pdf_lecon(request, pk):
 
     story = [
         para(f'SECOURS AFRIQUE · FICHE PÉDAGOGIQUE · {langue.upper()}', 'SecoursSmall'),
+        *([] if pdf_traduction_complete else [para('Traduction intégrale non disponible : le contenu pédagogique ci-dessous est conservé en français afin d’éviter un mélange de langues.', 'SecoursSmall')]),
         Spacer(1, 2*mm),
         para(objet.titre, 'SecoursTitle'),
         para(f'Parcours {objet.niveau.numero} — {objet.niveau.titre}', 'SecoursBody'),
