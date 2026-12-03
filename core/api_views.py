@@ -26,6 +26,7 @@ SYSTEM_PROMPT = (
 @require_POST
 def api_ask(request):
     langue = langue_active(request)
+    langue_reponse = "fr"
     noms_langues = {"fr": "français", "ln": "lingala", "sw": "kiswahili", "kg": "kikongo", "lua": "tshiluba"}
     texte = (request.POST.get("text") or "").strip()
     image = request.FILES.get("image")
@@ -86,6 +87,7 @@ def api_ask(request):
                     % (texte, description_image, g.titre, g.source_reference, etapes))
         try:
             langue_guide = g.langue.code if g.langue else "fr"
+            langue_reponse = langue if langue_guide == langue else "fr"
             prompt_langue = SYSTEM_PROMPT + (" Réponds exclusivement en " + noms_langues.get(langue, "français") + "." if langue_guide == langue else " Le guide est uniquement disponible en français : ne prétends pas avoir traduit les consignes. Réponds en français simple.")
             reponse = generer_reponse(contexte, prompt_langue)
             if not reponse:
@@ -110,7 +112,7 @@ def api_ask(request):
     msg.type_message = type_msg
     msg.save()
 
-    return JsonResponse({"advice": reponse, "categorie": cat.nom if cat else None, "langue": langue})
+    return JsonResponse({"advice": reponse, "categorie": cat.nom if cat else None, "langue": langue, "langue_reponse": langue_reponse})
 
 
 # ---------- API jeu ----------
