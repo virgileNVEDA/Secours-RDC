@@ -41,7 +41,7 @@ def question_snapshot(q, langue="fr"):
     version=empreinte(donnees)
     appliquer_traduction_complete(q, langue, ("question", "options", "explication"))
     contenu={cle:getattr(q,cle) for cle in ("question", "options", "explication")}
-    return {**donnees, **contenu, "version":version}
+    return {**donnees, **contenu, "version":version, "traduction_disponible": getattr(q, "_traduction_disponible", False)}
 
 
 def scenario_snapshot(scenario):
