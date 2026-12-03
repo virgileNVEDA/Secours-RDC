@@ -7,7 +7,7 @@ Exécution : python manage.py seed_academie
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from core.models import (
+from core.services.lesson_builder import construire_contenu_pedagogique\nfrom core.models import (
     NiveauFormation, EtapeNiveau, SectionLecon, QuestionQuiz,
 )
 
@@ -203,7 +203,7 @@ class Command(BaseCommand):
                 etape.titre = data["titre"]
                 etape.type_etape = "lecon"
                 etape.objectifs = "\n".join(data["objectifs"])
-                etape.contenu = ""
+                etape.contenu = construire_contenu_pedagogique(\n                    niveau, data["titre"], data["objectifs"], data["sections"], data["points"]\n                )
                 etape.points_cles = "\n".join(data["points"])
                 etape.sources = "Référentiel pédagogique introductif Secours RDC. Relecture spécialisée requise avant publication."
                 etape.save()
