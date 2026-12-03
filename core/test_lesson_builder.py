@@ -83,5 +83,5 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
             [],
         )
 
-        self.assertIn("consignes de sécurité de votre établissement", contenu)
+        self.assertIn("règles de sécurité de votre établissement", contenu)
         self.assertIn("Comprendre les notions essentielles", contenu)
