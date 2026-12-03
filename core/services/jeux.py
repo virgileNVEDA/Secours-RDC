@@ -10,6 +10,7 @@ from django.utils import timezone
 from core.models import QuestionQuiz, PartieJeu, ReponseJeu
 from .formation import disponible
 from .scenarios import graphe_scenario
+from core.services.content_i18n import appliquer_traduction_complete
 
 FINALES={'terminee','expiree','arretee','annulee'}
 
@@ -33,11 +34,14 @@ def banque(demo=False):
     return resultat
 
 
-def question_snapshot(q):
+def question_snapshot(q, langue="fr"):
     donnees={'id':q.pk,'question':q.question,'options':q.options,'bonne_reponse':q.bonne_reponse,
         'explication':q.explication,'etape_id':q.etape_id,'formation_id':q.etape.niveau_id,
         'revision_etape':str(q.etape.modifie_le),'revision_formation':str(q.etape.niveau.modifie_le)}
-    return {**donnees,'version':empreinte(donnees)}
+    version=empreinte(donnees)
+    appliquer_traduction_complete(q, langue, ("question", "options", "explication"))
+    contenu={cle:getattr(q,cle) for cle in ("question", "options", "explication")}
+    return {**donnees, **contenu, "version":version}
 
 
 def scenario_snapshot(scenario):
@@ -71,7 +75,7 @@ def sources_valides(partie, demo=False):
     return all(actuelles.get(q['id'])==q['version'] for q in partie.instantane['questions'])
 
 
-def demarrer(session_id, jeton, mode, etape_id=None, scenario=None, apercu=False, demo=False):
+def demarrer(session_id, jeton, mode, etape_id=None, scenario=None, apercu=False, demo=False, langue='fr'):
     existante=PartieJeu.objects.filter(pk=jeton,session_id=session_id).first()
     if existante:
         return existante
@@ -87,7 +91,7 @@ def demarrer(session_id, jeton, mode, etape_id=None, scenario=None, apercu=False
             raise ValidationError('Aucune question publiée et autorisée n’est disponible.')
         if mode=='chrono':
             questions=random.SystemRandom().sample(questions,min(6,len(questions)))
-        instantane={'questions':[question_snapshot(q) for q in questions]}
+        instantane={'questions':[question_snapshot(q, langue=langue) for q in questions], 'langue': langue}
         noeud=''
     instantane['demo_mode'] = demo
     partie, _=PartieJeu.objects.get_or_create(pk=jeton,defaults={
