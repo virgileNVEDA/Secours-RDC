@@ -87,8 +87,9 @@ def api_ask(request):
                     % (texte, description_image, g.titre, g.source_reference, etapes))
         try:
             langue_guide = g.langue.code if g.langue else "fr"
-            langue_reponse = langue if langue_guide == langue else "fr"
-            prompt_langue = SYSTEM_PROMPT + (" Réponds exclusivement en " + noms_langues.get(langue, "français") + "." if langue_guide == langue else " Le guide est uniquement disponible en français : ne prétends pas avoir traduit les consignes. Réponds en français simple.")
+            traduction_guide_validee = getattr(g, "_traduction_disponible", False)
+            langue_reponse = langue if langue_guide == langue or traduction_guide_validee else "fr"
+            prompt_langue = SYSTEM_PROMPT + (" Réponds exclusivement en " + noms_langues.get(langue, "français") + "." if langue_reponse == langue else " Le guide est uniquement disponible en français : ne prétends pas avoir traduit les consignes. Réponds en français simple.")
             reponse = generer_reponse(contexte, prompt_langue)
             if not reponse:
                 raise ValueError("Réponse IA vide")
