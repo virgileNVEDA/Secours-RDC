@@ -11,6 +11,7 @@ from django.utils.text import slugify
 from xml.sax.saxutils import escape
 from core.services.demo import contenu_visible
 from core.services.content_i18n import langue_active, appliquer_traduction_complete, obtenir_traduction, traduire_objets, langue_voix
+from core.services.interface_i18n import traduire_interface
 
 
 def peut_previsualiser(request, obj):
@@ -171,27 +172,27 @@ def pdf_lecon(request, pk):
         return Paragraph(escape(str(value or '')).replace('\\n', '<br/>'), styles[style])
 
     story = [
-        para(f'SECOURS AFRIQUE · FICHE PÉDAGOGIQUE · {langue.upper()}', 'SecoursSmall'),
+        para(f'SECOURS AFRIQUE · {traduire_interface("FICHE PÉDAGOGIQUE", langue)} · {langue.upper()}', 'SecoursSmall'),
         *([] if pdf_traduction_complete else [para('Traduction intégrale non disponible : le contenu pédagogique ci-dessous est conservé en français afin d’éviter un mélange de langues.', 'SecoursSmall')]),
         Spacer(1, 2*mm),
         para(objet.titre, 'SecoursTitle'),
-        para(f'Parcours {objet.niveau.numero} — {objet.niveau.titre}', 'SecoursBody'),
+        para(f'{traduire_interface("Parcours", langue)} {objet.niveau.numero} — {objet.niveau.titre}', 'SecoursBody'),
         para(objet.niveau.description, 'SecoursBody'),
         HRFlowable(width='100%', thickness=0.7, color=colors.HexColor('#d6dfeb')),
     ]
     objectifs = [x.strip() for x in objet.objectifs.splitlines() if x.strip()]
     if objectifs:
-        story.append(para('Objectifs d’apprentissage', 'SecoursHeading'))
+        story.append(para(traduire_interface('Objectifs d’apprentissage', langue), 'SecoursHeading'))
         story.extend(para('• ' + item) for item in objectifs)
     if objet.contenu.strip():
-        story.append(para('Présentation', 'SecoursHeading'))
+        story.append(para(traduire_interface('Présentation', langue), 'SecoursHeading'))
         story.append(para(objet.contenu))
     for index, section in enumerate(sections_pdf, start=1):
         story.append(para(f'{index}. {section.titre}', 'SecoursHeading'))
         story.append(para(section.texte))
     points = [x.strip() for x in objet.points_cles.splitlines() if x.strip()]
     if points:
-        story.append(para('À retenir', 'SecoursHeading'))
+        story.append(para(traduire_interface('À retenir', langue), 'SecoursHeading'))
         story.extend(para('• ' + item) for item in points)
     story.extend([
         Spacer(1, 5*mm),
