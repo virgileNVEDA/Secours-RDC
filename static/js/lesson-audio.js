@@ -67,12 +67,14 @@
     }
     const part = chunks[index++];
     current = new SpeechSynthesisUtterance(part);
-    current.lang = "fr-FR";
+    current.lang = article.dataset.speechLocale || "fr-FR";
     current.rate = 0.9;
     current.pitch = 1;
     const voices = synth.getVoices();
-    const voice = voices.find(v => /^fr[-_]FR$/i.test(v.lang))
-      || voices.find(v => /^fr([_-]|$)/i.test(v.lang));
+    const wanted = (article.dataset.speechLocale || "fr-FR").toLowerCase();
+    const base = wanted.split(/[-_]/)[0];
+    const voice = voices.find(v => v.lang.toLowerCase() === wanted)
+      || voices.find(v => v.lang.toLowerCase().startsWith(base + "-") || v.lang.toLowerCase().startsWith(base + "_"));
     if (voice) current.voice = voice;
 
     current.onstart = () => {
@@ -80,7 +82,7 @@
       start.textContent = "Lecture en cours…";
       pause.disabled = false;
       stop.disabled = false;
-      status.textContent = "Lecture en français : partie " + index + " sur " + chunks.length + ".";
+      status.textContent = "Lecture (" + current.lang + ") : partie " + index + " sur " + chunks.length + ".";
     };
     current.onend = () => {
       if (token !== runId) return;
@@ -116,7 +118,7 @@
     }
     pause.disabled = true;
     stop.disabled = false;
-    status.textContent = "Préparation de la lecture…";
+    status.textContent = "Préparation de la lecture dans la langue du contenu…";
     // Laisser Android vider la file après cancel() avant le premier segment.
     window.setTimeout(() => speakNext(token), 250);
   });
