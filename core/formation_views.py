@@ -149,6 +149,9 @@ def pdf_lecon(request, pk):
     for section in sections_pdf:
         appliquer_traduction_complete(section, langue, ("titre", "texte"))
     pdf_traduction_complete = (langue == "fr" or (getattr(objet, "_traduction_disponible", False) and getattr(objet.niveau, "_traduction_disponible", False) and all(getattr(section, "_traduction_disponible", False) for section in sections_pdf)))
+    if langue != "fr" and not pdf_traduction_complete:
+        objet = get_object_or_404(EtapeNiveau.objects.select_related("niveau").prefetch_related("sections"), pk=pk, type_etape="lecon", **filtres)
+        sections_pdf = list(objet.sections.all())
 
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = (
