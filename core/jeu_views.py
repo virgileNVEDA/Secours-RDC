@@ -27,6 +27,8 @@ def jeu(request):
         appliquer_traduction_complete(theme, langue, ('titre', 'contenu', 'objectifs', 'points_cles'))
     candidats=ScenarioJeu.objects.all() if demo else ScenarioJeu.objects.filter(statut='publie',demonstration=False)
     scenarios=[s for s in candidats.select_related('formation') if scenario_public(s, demo=demo)]
+    for scenario in scenarios:
+        appliquer_traduction_complete(scenario, langue, ('titre', 'description'))
     parties=PartieJeu.objects.filter(session_id=identite(request),apercu=False).order_by('-cree_le')[:8]
     apercus=ScenarioJeu.objects.filter(demonstration=True) if request.user.is_active and request.user.is_staff and request.user.has_perm('core.view_scenariojeu') else []
     return render(request,'jeu.html',{'nb_questions':len(questions),'themes':list(themes.values()),'scenarios':scenarios,'parties':parties,'apercus':apercus})
@@ -44,6 +46,7 @@ def lancement(request, mode, pk=None, apercu=False):
         scenario=get_object_or_404(ScenarioJeu,pk=pk)
         if not (peut_previsualiser(request,scenario) if apercu else scenario_public(scenario, demo=contenu_visible(request))):
             raise Http404
+        appliquer_traduction_complete(scenario, langue, ('titre', 'description'))
         titre=scenario.titre
     else:
         questions=banque(demo=contenu_visible(request))
