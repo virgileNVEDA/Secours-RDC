@@ -14,6 +14,10 @@
             loading="lazy"
             data-optional-media
         >
+        <p class="image-credit">
+            Photo : {{ niveau.illustration_credit }} ·
+            <a href="{{ niveau.illustration_source }}" target="_blank" rel="noopener noreferrer">Source et licence ({{ niveau.illustration_licence }})</a>
+        </p>
     {% else %}
         <div class="course-placeholder">
             <span aria-hidden="true">
