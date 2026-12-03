@@ -61,6 +61,43 @@ def scenario_public(scenario, demo=False):
     return True
 
 
+def traduire_instantane_scenario(scenario, instantane, langue):
+    if langue == "fr":
+        instantane["langue"] = "fr"
+        instantane["traduction_disponible"] = True
+        return instantane
+    from core.models import NoeudScenario
+    from core.services.content_i18n import appliquer_traduction_complete
+    appliquer_traduction_complete(scenario, langue, ("titre", "description"))
+    instantane["titre"] = scenario.titre
+    instantane["description"] = scenario.description
+    complet = getattr(scenario, "_traduction_disponible", False)
+    noeuds = {str(n.pk): n for n in scenario.noeuds.prefetch_related("choix__suivant")}
+    for cle, donnees in instantane["graphe"]["noeuds"].items():
+        noeud = noeuds.get(cle)
+        if not noeud:
+            complet = False
+            continue
+        appliquer_traduction_complete(noeud, langue, ("titre", "contexte", "bilan"))
+        donnees["titre"] = noeud.titre
+        donnees["contexte"] = noeud.contexte
+        donnees["bilan"] = noeud.bilan
+        complet = complet and getattr(noeud, "_traduction_disponible", False)
+        choix = list(noeud.choix.all())
+        for index, item in enumerate(donnees["choix"]):
+            if index >= len(choix):
+                complet = False
+                continue
+            appliquer_traduction_complete(choix[index], langue, ("texte", "consequence", "explication"))
+            item["texte"] = choix[index].texte
+            item["consequence"] = choix[index].consequence
+            item["explication"] = choix[index].explication
+            complet = complet and getattr(choix[index], "_traduction_disponible", False)
+    instantane["langue"] = langue
+    instantane["traduction_disponible"] = complet
+    return instantane
+
+
 def sources_valides(partie, demo=False):
     if partie.instantane.get('demo_mode', False) != demo:
         return False
@@ -84,6 +121,7 @@ def demarrer(session_id, jeton, mode, etape_id=None, scenario=None, apercu=False
             raise ValidationError('Ce scénario est en préparation.')
         contenu=scenario_snapshot(scenario)
         instantane={**contenu,'version':empreinte(contenu)}
+        instantane=traduire_instantane_scenario(scenario, instantane, langue)
         noeud=contenu['graphe']['depart']
     else:
         questions=[q for q in banque(demo=demo) if mode=='chrono' or q.etape_id==etape_id]
