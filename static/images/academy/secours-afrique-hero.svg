@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Formation aux premiers secours en Afrique</title>
+<desc id="desc">Illustration chaleureuse d'une secouriste africaine en tenue rouge pratiquant une formation de réanimation sur un mannequin, dans un espace extérieur verdoyant.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#b7d4f4"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4767"/><stop offset="1" stop-color="#c90d3e"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a5737"/><stop offset="1" stop-color="#63351f"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fc49b"/><stop offset="1" stop-color="#3c9972"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#123c6b" flood-opacity=".2"/></filter>
+</defs>
+<rect width="1200" height="760" rx="42" fill="url(#bg)"/>
+<circle cx="1010" cy="145" r="125" fill="#fff" opacity=".35"/>
+<path d="M0 420Q180 330 370 410T760 390T1200 360V760H0Z" fill="#a9d5bf"/>
+<path d="M0 520Q210 450 420 510T840 485T1200 470V760H0Z" fill="url(#ground)"/>
+<g opacity=".45" fill="#247b58"><circle cx="115" cy="380" r="80"/><circle cx="210" cy="390" r="62"/><circle cx="1060" cy="365" r="95"/><circle cx="1150" cy="400" r="60"/></g>
+<g filter="url(#shadow)">
+ <!-- training mat -->
+ <path d="M190 570Q450 500 940 560L1010 665Q620 720 230 660Z" fill="#e8f2fb"/>
+ <!-- mannequin body -->
+ <path d="M330 555Q370 485 520 485Q655 485 760 540L810 620Q670 660 475 645Q355 630 330 555Z" fill="#f2d8c4"/>
+ <ellipse cx="355" cy="548" rx="62" ry="48" fill="#e6c2a9"/>
+ <path d="M298 543Q310 490 372 492Q424 500 420 553Q410 596 354 598Q305 590 298 543Z" fill="#f5ddc9"/>
+ <path d="M320 533Q350 520 384 533" fill="none" stroke="#d3aa91" stroke-width="7" stroke-linecap="round"/>
+ <!-- rescuer legs -->
+ <path d="M700 420L840 495L810 565L680 505Z" fill="#243f65"/>
+ <path d="M835 486L930 565L885 615L790 540Z" fill="#1c3456"/>
+ <!-- rescuer torso -->
+ <path d="M610 230Q690 205 770 260L825 405L720 480L580 400Z" fill="url(#shirt)"/>
+ <path d="M635 250L700 340L770 268" fill="none" stroke="#ff9aac" stroke-width="13" opacity=".65"/>
+ <!-- neck and face -->
+ <path d="M660 205L665 255L725 265L720 202Z" fill="url(#skin)"/>
+ <ellipse cx="685" cy="150" rx="74" ry="88" fill="url(#skin)"/>
+ <path d="M610 146Q610 65 690 58Q775 70 760 150Q740 105 680 105Q645 110 610 146Z" fill="#241a1a"/>
+ <path d="M615 135Q590 75 660 40Q735 18 770 95L745 125Q695 78 635 125Z" fill="#211b1c"/>
+ <path d="M650 157Q660 165 670 157M705 157Q716 165 728 156" fill="none" stroke="#241a1a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M680 185Q700 196 716 182" fill="none" stroke="#4a211b" stroke-width="5" stroke-linecap="round"/>
+ <!-- arms -->
+ <path d="M610 280Q550 340 490 420L530 460Q600 405 670 350Z" fill="url(#skin)"/>
+ <path d="M755 300Q690 355 610 435L650 475Q730 420 810 360Z" fill="url(#skin)"/>
+ <path d="M500 420L540 445L520 478Q490 475 480 452Z" fill="#8d4d31"/>
+ <path d="M615 430L658 454L642 488Q610 482 595 460Z" fill="#8d4d31"/>
+ <!-- hands pressing -->
+ <path d="M500 470Q540 445 570 466L600 488Q610 502 594 513Q578 523 560 506L530 495Q505 500 492 487Z" fill="#9b5a3c"/>
+ <path d="M630 470Q660 450 685 472L710 492Q720 507 704 518Q688 528 670 511L642 498Q620 502 615 488Z" fill="#9b5a3c"/>
+ <path d="M570 485L580 515M680 490L688 518" stroke="#6b3c2b" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- first aid emblem -->
+<g transform="translate(930 95)" filter="url(#shadow)">
+ <circle cx="90" cy="90" r="78" fill="#fff"/>
+ <rect x="42" y="72" width="96" height="42" rx="12" fill="#d71945"/>
+ <rect x="69" y="45" width="42" height="96" rx="12" fill="#d71945"/>
+</g>
+<path d="M60 700H1140" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+</svg>
