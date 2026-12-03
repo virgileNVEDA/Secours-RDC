@@ -6,68 +6,144 @@
   const article = document.getElementById("lecture");
   if (!start || !pause || !stop || !status || !article) return;
 
-  const supported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const synth = window.speechSynthesis;
+  const supported = !!synth && "SpeechSynthesisUtterance" in window;
   if (!supported) {
     start.disabled = true;
-    status.textContent = "La lecture vocale n’est pas disponible sur ce navigateur.";
+    status.textContent = "La lecture vocale n’est pas prise en charge par ce navigateur.";
     return;
   }
 
-  let utterance = null;
+  let chunks = [];
+  let index = 0;
+  let current = null;
+  let runId = 0;
+  let isPaused = false;
+
   const reset = () => {
+    current = null;
+    chunks = [];
+    index = 0;
+    isPaused = false;
     start.textContent = "▶ Écouter la leçon";
     pause.disabled = true;
     stop.disabled = true;
     pause.textContent = "Pause";
   };
 
-  start.addEventListener("click", () => {
-    window.speechSynthesis.cancel();
-    const text = article.innerText
-      .replace(/\s+/g, " ")
-      .trim();
-    if (!text) {
-      status.textContent = "Aucun texte à lire.";
+  // Android Chrome peut interrompre les longues synthèses : lire de courts segments.
+  const splitText = (value) => {
+    const clean = value.replace(/\\s+/g, " ").trim();
+    const sentences = clean.match(/[^.!?;]+[.!?;]*/g) || [clean];
+    const result = [];
+    let buffer = "";
+    for (const sentence of sentences) {
+      let rest = sentence.trim();
+      while (rest.length > 190) {
+        const cut = rest.lastIndexOf(" ", 190);
+        const point = cut > 70 ? cut : 190;
+        const part = rest.slice(0, point).trim();
+        if (part) result.push(part);
+        rest = rest.slice(point).trim();
+      }
+      if (!rest) continue;
+      if ((buffer + " " + rest).trim().length > 190) {
+        if (buffer) result.push(buffer);
+        buffer = rest;
+      } else {
+        buffer = (buffer + " " + rest).trim();
+      }
+    }
+    if (buffer) result.push(buffer);
+    return result;
+  };
+
+  const speakNext = (token) => {
+    if (token !== runId || isPaused) return;
+    if (index >= chunks.length) {
+      reset();
+      status.textContent = "Lecture terminée.";
       return;
     }
-    utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "fr-FR";
-    utterance.rate = 0.95;
-    const voices = window.speechSynthesis.getVoices();
-    const frenchVoice = voices.find((voice) => /^fr([_-]|$)/i.test(voice.lang));
-    if (frenchVoice) utterance.voice = frenchVoice;
-    utterance.onstart = () => {
+    const part = chunks[index++];
+    current = new SpeechSynthesisUtterance(part);
+    current.lang = "fr-FR";
+    current.rate = 0.9;
+    current.pitch = 1;
+    const voices = synth.getVoices();
+    const voice = voices.find(v => /^fr[-_]FR$/i.test(v.lang))
+      || voices.find(v => /^fr([_-]|$)/i.test(v.lang));
+    if (voice) current.voice = voice;
+
+    current.onstart = () => {
+      if (token !== runId) return;
       start.textContent = "Lecture en cours…";
       pause.disabled = false;
       stop.disabled = false;
-      status.textContent = "Lecture audio en français.";
+      status.textContent = "Lecture en français : partie " + index + " sur " + chunks.length + ".";
     };
-    utterance.onend = () => {
+    current.onend = () => {
+      if (token !== runId) return;
+      current = null;
+      window.setTimeout(() => speakNext(token), 120);
+    };
+    current.onerror = (event) => {
+      if (token !== runId) return;
+      const reason = event && event.error ? event.error : "inconnue";
+      // Certains moteurs signalent "interrupted" lors du passage entre segments.
+      if (reason === "interrupted" && index < chunks.length && !isPaused) {
+        current = null;
+        window.setTimeout(() => speakNext(token), 250);
+        return;
+      }
       reset();
-      status.textContent = "Lecture terminée.";
+      status.textContent = "Erreur de lecture vocale (" + reason + "). Réessayez en gardant cette page ouverte.";
     };
-    utterance.onerror = () => {
-      reset();
-      status.textContent = "La lecture vocale a été interrompue.";
-    };
-    window.speechSynthesis.speak(utterance);
+    synth.speak(current);
+  };
+
+  start.addEventListener("click", () => {
+    runId += 1;
+    const token = runId;
+    synth.cancel();
+    const text = article.innerText || article.textContent || "";
+    chunks = splitText(text);
+    index = 0;
+    isPaused = false;
+    if (!chunks.length) {
+      status.textContent = "Aucun texte à lire.";
+      return;
+    }
+    pause.disabled = true;
+    stop.disabled = false;
+    status.textContent = "Préparation de la lecture…";
+    // Laisser Android vider la file après cancel() avant le premier segment.
+    window.setTimeout(() => speakNext(token), 250);
   });
 
   pause.addEventListener("click", () => {
-    if (window.speechSynthesis.paused) {
-      window.speechSynthesis.resume();
+    if (synth.paused || isPaused) {
+      isPaused = false;
+      synth.resume();
       pause.textContent = "Pause";
+      status.textContent = "Reprise de la lecture.";
     } else {
-      window.speechSynthesis.pause();
+      isPaused = true;
+      synth.pause();
       pause.textContent = "Reprendre";
+      status.textContent = "Lecture en pause.";
     }
   });
 
   stop.addEventListener("click", () => {
-    window.speechSynthesis.cancel();
+    runId += 1;
+    synth.cancel();
     reset();
     status.textContent = "Lecture arrêtée.";
   });
 
-  window.addEventListener("pagehide", () => window.speechSynthesis.cancel());
+  window.addEventListener("pagehide", () => {
+    runId += 1;
+    synth.cancel();
+  });
 })();
