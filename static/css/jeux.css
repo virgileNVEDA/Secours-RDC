@@ -54,3 +54,24 @@
 @media(prefers-reduced-motion:reduce) {
   .game-visual span { animation:none; }
 }
+
+.game-card {
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.game-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 16px 34px #17365d18;
+}
+.game-card .tile-icon {
+  animation:game-tile-bob 3.2s ease-in-out infinite;
+}
+.game-card:nth-child(2) .tile-icon { animation-delay:.35s; }
+.game-card:nth-child(3) .tile-icon { animation-delay:.7s; }
+@keyframes game-tile-bob {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-5px) scale(1.04); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .game-card,.game-card .tile-icon { transition:none; animation:none; }
+  .game-card:hover { transform:none; }
+}
