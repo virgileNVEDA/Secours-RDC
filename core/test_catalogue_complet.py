@@ -133,7 +133,7 @@ class RessourcePedagogiqueAccessTests(TestCase):
         )
         self.factory = RequestFactory()
 
-    @patch("core.formation_views.mode_demo", return_value=False)
+    @patch("core.formation_views.contenu_visible", return_value=False)
     @patch("core.formation_views.fichier_present", return_value=True)
     def test_une_ressource_de_brouillon_reste_inaccessible_au_public(self, _fichier, _demo):
         request = self.factory.get(reverse("formation_ressource", args=[self.ressource.pk]))
@@ -143,7 +143,7 @@ class RessourcePedagogiqueAccessTests(TestCase):
         with self.assertRaises(Http404):
             ressource(request, self.ressource.pk)
 
-    @patch("core.formation_views.mode_demo", return_value=False)
+    @patch("core.formation_views.contenu_visible", return_value=False)
     @patch("core.formation_views.fichier_present", return_value=True)
     @patch("core.formation_views.reponse_media", return_value=HttpResponse("support"))
     def test_une_ressource_publiee_est_diffusable(self, _media, _fichier, _demo):
