@@ -8,6 +8,7 @@ from .models import PartieJeu, ScenarioJeu, NiveauFormation
 from .services.formation import identite
 from .services.demo import contenu_visible
 from .services.jeux import banque, demarrer, agir, FINALES, temps_restant, sources_valides, scenario_public
+from .services.content_i18n import langue_active, appliquer_traduction_complete
 
 
 def peut_previsualiser(request, scenario):
@@ -20,6 +21,10 @@ def jeu(request):
     demo=contenu_visible(request)
     questions=banque(demo=demo)
     themes={q.etape_id:q.etape for q in questions}
+    langue=langue_active(request)
+    for theme in themes.values():
+        appliquer_traduction_complete(theme.niveau, langue, ('titre', 'description'))
+        appliquer_traduction_complete(theme, langue, ('titre', 'contenu', 'objectifs', 'points_cles'))
     candidats=ScenarioJeu.objects.all() if demo else ScenarioJeu.objects.filter(statut='publie',demonstration=False)
     scenarios=[s for s in candidats.select_related('formation') if scenario_public(s, demo=demo)]
     parties=PartieJeu.objects.filter(session_id=identite(request),apercu=False).order_by('-cree_le')[:8]
@@ -32,6 +37,7 @@ def jeu(request):
 def lancement(request, mode, pk=None, apercu=False):
     if mode not in ['chrono','quiz','scenario']:
         raise Http404
+    langue=langue_active(request)
     scenario=None
     theme=None
     if mode=='scenario':
@@ -44,6 +50,9 @@ def lancement(request, mode, pk=None, apercu=False):
         if mode=='quiz':
             questions=[q for q in questions if q.etape_id==pk]
             theme=questions[0].etape if questions else None
+            if theme:
+                appliquer_traduction_complete(theme.niveau, langue, ('titre', 'description'))
+                appliquer_traduction_complete(theme, langue, ('titre', 'contenu', 'objectifs', 'points_cles'))
         if not questions:
             raise Http404
         titre='60 secondes pour sauver une vie' if mode=='chrono' else theme.titre
@@ -51,7 +60,7 @@ def lancement(request, mode, pk=None, apercu=False):
     if request.method=='POST':
         try:
             jeton=uuid.UUID(request.POST.get('jeton',''))
-            partie=demarrer(identite(request),jeton,mode,etape_id=pk,scenario=scenario,apercu=apercu,demo=contenu_visible(request))
+            partie=demarrer(identite(request),jeton,mode,etape_id=pk,scenario=scenario,apercu=apercu,demo=contenu_visible(request),langue=langue)
             return redirect('partie_jeu',pk=partie.pk)
         except (ValidationError,ValueError,TypeError) as exc:
             erreur=' '.join(exc.messages) if isinstance(exc,ValidationError) else 'Identifiant de lancement invalide.'
