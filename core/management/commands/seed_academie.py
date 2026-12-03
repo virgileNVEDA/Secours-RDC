@@ -203,13 +203,11 @@ class Command(BaseCommand):
                     etapes_creees += 1
                 etape.titre = data["titre"]
                 etape.type_etape = "lecon"
-                etape.objectifs = "
-".join(data["objectifs"])
+                etape.objectifs = "\n".join(data["objectifs"])
                 etape.contenu = construire_contenu_pedagogique(
                     niveau, data["titre"], data["objectifs"], data["sections"], data["points"]
                 )
-                etape.points_cles = "
-".join(data["points"])
+                etape.points_cles = "\n".join(data["points"])
                 etape.sources = "Référentiel pédagogique introductif Secours RDC. Relecture spécialisée requise avant publication."
                 etape.save()
                 for ordre, (titre, texte) in enumerate(data["sections"], start=1):
