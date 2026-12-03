@@ -2,7 +2,7 @@
 {# MODIFICATION DE VIRGILE — lecteur de leçon et ressources complémentaires #}
 {# ======================================================================== #}
 {% extends 'base.html' %}
-{% load static %}
+{% load static interface_i18n %}
 
 {% block styles %}
 <link rel="stylesheet" href="{% static 'css/formation-premium.css' %}">
@@ -25,31 +25,31 @@
 
 <div class="reader-layout">
     <aside class="reader-outline" aria-label="Dans cette leçon">
-        <p class="eyebrow">Dans cette étape</p>
+        <p class="eyebrow">{% tr "Dans cette leçon" %}</p>
         <a href="#lecture">
-            {% if etape.type_etape == 'quiz' %}Évaluation{% else %}Objectifs et lecture{% endif %}
+            {% if etape.type_etape == 'quiz' %}Évaluation{% else %}{% tr "Objectifs et lecture" %}{% endif %}
         </a>
         {% for section in sections %}
             <a href="#section-{{ section.pk }}">
                 {{ forloop.counter }}. {{ section.titre }}
             </a>
         {% endfor %}
-        {% if ressources %}<a href="#ressources">Supports complémentaires</a>{% endif %}
+        {% if ressources %}<a href="#ressources">{% tr "Supports complémentaires" %}</a>{% endif %}
         {% if points_cles %}<a href="#retenir">À retenir</a>{% endif %}
         <a href="{% if apercu %}{% url 'apercu_niveau' etape.niveau_id %}{% else %}{% url 'niveau' etape.niveau_id %}{% endif %}">
-            Programme et progression
+            {% tr "Programme et progression" %}
         </a>
     </aside>
 
     {% if langue_active != 'fr' and not etape.traduction_complete %}
-        <p class="notice">La traduction complète de cette leçon n’est pas encore validée dans {{ nom_langue_active }}. Le contenu reste en français pour éviter une traduction partielle ou imprécise.</p>
+        <p class="notice">{% tr "La traduction complète n’est pas encore disponible." %} {{ nom_langue_active }} — contenu conservé en français.</p>
     {% endif %}
     {% if etape.type_etape == 'lecon' %}
         <div class="button-row lesson-audio-controls" aria-label="Écoute et téléchargement de la leçon">
-            <button class="button" type="button" id="lesson-speak">▶ Écouter la leçon</button>
-            <button class="button secondary" type="button" id="lesson-pause" disabled>Pause</button>
-            <button class="button secondary" type="button" id="lesson-stop" disabled>Arrêter</button>
-            <a class="button secondary" href="{% url 'pdf_lecon' etape.pk %}">Télécharger la fiche PDF</a>
+            <button class="button" type="button" id="lesson-speak">▶ {% tr "Écouter la leçon" %}</button>
+            <button class="button secondary" type="button" id="lesson-pause" disabled>{% tr "Pause" %}</button>
+            <button class="button secondary" type="button" id="lesson-stop" disabled>{% tr "Arrêter" %}</button>
+            <a class="button secondary" href="{% url 'pdf_lecon' etape.pk %}">{% tr "Télécharger la fiche PDF" %}</a>
             <span id="lesson-audio-status" class="help-text" role="status" aria-live="polite"></span>
         </div>
     {% endif %}
@@ -62,7 +62,7 @@
 
         {% if objectifs %}
             <section class="learning-objectives">
-                <h2>Ce que vous allez apprendre</h2>
+                <h2>{% tr "Ce que vous allez apprendre" %}</h2>
                 <ul>
                     {% for objectif in objectifs %}
                         {% if objectif %}<li>{{ objectif }}</li>{% endif %}
@@ -104,7 +104,7 @@
 
             {% if video_url %}
                 <section class="lesson-section" data-media-container>
-                    <h2>Voir la démonstration vidéo</h2>
+                    <h2>{% tr "Voir la démonstration vidéo" %}</h2>
                     <p>{{ etape.video_description }}</p>
                     <video
                         controls
@@ -121,7 +121,7 @@
 
             {% if etape.video_transcription %}
                 <details>
-                    <summary>Lire la transcription de la vidéo</summary>
+                    <summary>{% tr "Lire la transcription de la vidéo" %}</summary>
                     {{ etape.video_transcription|linebreaks }}
                 </details>
             {% endif %}
@@ -129,8 +129,8 @@
             {# MODIFICATION DE VIRGILE — affichage des ressources de la leçon. #}
             {% if ressources %}
                 <section id="ressources" class="resource-library" aria-labelledby="ressources-title">
-                    <p class="eyebrow">Supports complémentaires</p>
-                    <h2 id="ressources-title">Ressources de cette leçon</h2>
+                    <p class="eyebrow">{% tr "Supports complémentaires" %}</p>
+                    <h2 id="ressources-title">{% tr "Ressources de cette leçon" %}</h2>
 
                     <div class="resource-grid">
                         {% for ressource in ressources %}
@@ -161,7 +161,7 @@
                                         </video>
                                     {% elif ressource.type_ressource == 'image' and ressource.fichier and ressource.media_url %}
                                         <a href="{{ ressource.media_url }}" target="_blank" rel="noopener">
-                                            Afficher l’image
+                                            {% tr "Afficher l’image" %}
                                         </a>
                                     {% elif ressource.type_ressource == 'lien' %}
                                         <a href="{{ ressource.media_url }}" target="_blank" rel="noopener noreferrer">
@@ -183,7 +183,7 @@
 
             {% if points_cles %}
                 <section id="retenir" class="key-points">
-                    <h2>L’essentiel à retenir</h2>
+                    <h2>{% tr "L’essentiel à retenir" %}</h2>
                     <ul>
                         {% for point in points_cles %}
                             {% if point %}<li>{{ point }}</li>{% endif %}
@@ -195,7 +195,7 @@
             {% if not apercu %}
                 <form method="post">
                     {% csrf_token %}
-                    <button class="button" type="submit">J’ai terminé cette leçon →</button>
+                    <button class="button" type="submit">{% tr "J’ai terminé cette leçon" %}</button>
                 </form>
                 <p class="help-text">
                     Ce bouton enregistre votre achèvement et vous mène à la prochaine étape disponible.
@@ -230,14 +230,14 @@
                     <p>Questions en préparation.</p>
                 {% endfor %}
                 {% if not apercu %}
-                    <button class="button" type="submit">Corriger mes réponses</button>
+                    <button class="button" type="submit">{% tr "Corriger mes réponses" %}</button>
                 {% endif %}
             </form>
         {% endif %}
 
         {% if etape.sources %}
             <details class="source-notes">
-                <summary>Sources et statut du contenu</summary>
+                <summary>{% tr "Sources et statut du contenu" %}</summary>
                 <p>
                     Contenu {{ etape.get_statut_display|lower }}. Une approbation interne
                     ne constitue aucun agrément officiel.
@@ -250,7 +250,7 @@
 
 <nav class="button-row reader-navigation" aria-label="Navigation du parcours">
     {% if precedente.ouverte or precedente.achevee %}
-        <a class="button secondary" href="{% url 'etape' precedente.pk %}">← Étape précédente</a>
+        <a class="button secondary" href="{% url 'etape' precedente.pk %}">← {% tr "Étape précédente" %}</a>
     {% endif %}
 
     <a class="button secondary" href="{% if apercu %}{% url 'apercu_niveau' etape.niveau_id %}{% else %}{% url 'niveau' etape.niveau_id %}{% endif %}">
@@ -259,12 +259,12 @@
 
     {% if evaluation.ouverte or evaluation.achevee %}
         {% if evaluation.pk != etape.pk %}
-            <a class="button secondary" href="{% url 'etape' evaluation.pk %}">Accéder au quiz</a>
+            <a class="button secondary" href="{% url 'etape' evaluation.pk %}">{% tr "Accéder au quiz" %}</a>
         {% endif %}
     {% endif %}
 
     {% if suivante.ouverte or suivante.achevee %}
-        <a class="button" href="{% url 'etape' suivante.pk %}">Étape suivante →</a>
+        <a class="button" href="{% url 'etape' suivante.pk %}">{% tr "Étape suivante" %}</a>
     {% endif %}
 </nav>
 {% endblock %}
