@@ -76,6 +76,11 @@
     const voice = voices.find(v => v.lang.toLowerCase() === wanted)
       || voices.find(v => v.lang.toLowerCase().startsWith(base + "-") || v.lang.toLowerCase().startsWith(base + "_"));
     if (voice) current.voice = voice;
+    else if (base !== "fr") {
+      reset();
+      status.textContent = "Aucune voix " + wanted + " n’est installée sur cet appareil. Le texte reste disponible ; installez une voix compatible pour l’écouter.";
+      return;
+    }
 
     current.onstart = () => {
       if (token !== runId) return;
