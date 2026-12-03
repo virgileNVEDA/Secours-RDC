@@ -113,7 +113,6 @@ CONTENUS_SPECIALISES = {
         ("Prendre soin des intervenants",
          "Après une situation difficile, un témoin peut ressentir du stress, de la peur ou de la culpabilité. Il peut chercher un soutien auprès d'une personne de confiance ou d'un professionnel. Les exercices doivent prévoir un débriefing respectueux et ne jamais humilier les participants.")
     ],
-    ,
     "Prévenir les collisions": [
         ("Comprendre les facteurs de collision",
          "La vitesse inadaptée, la fatigue, la distraction, l'alcool, le non-respect des priorités et l'état des véhicules ou de la chaussée augmentent le risque d'accident. Les piétons, cyclistes, motocyclistes et passagers ne disposent pas tous du même niveau de protection."),
