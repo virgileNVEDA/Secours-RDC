@@ -41,6 +41,20 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
         self.assertIn("ACTIVITÉ D'APPRENTISSAGE", contenu)
         self.assertIn("QUESTIONS DE RÉFLEXION", contenu)
 
+    def test_integre_un_approfondissement_propre_au_titre_de_la_lecon(self):
+        contenu = construire_contenu_pedagogique(
+            self.niveau,
+            "Prévention des accidents domestiques",
+            ["Identifier les risques"],
+            [("Chutes", "Garder les passages dégagés.")],
+            ["Prévenir vaut mieux que subir."],
+        )
+
+        self.assertIn("APPROFONDISSEMENTS SPÉCIALISÉS", contenu)
+        self.assertIn("Organiser le logement pour prévenir les chutes", contenu)
+        self.assertIn("produit dans une bouteille d'eau ou de boisson", contenu)
+        self.assertIn("Exercice d'observation", contenu)
+
     def test_les_lecons_de_secours_portent_une_note_de_securite_renforcee(self):
         niveau_secours = SimpleNamespace(
             titre="Premiers secours",
