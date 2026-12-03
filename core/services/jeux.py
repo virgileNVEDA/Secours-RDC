@@ -130,6 +130,7 @@ def demarrer(session_id, jeton, mode, etape_id=None, scenario=None, apercu=False
         if mode=='chrono':
             questions=random.SystemRandom().sample(questions,min(6,len(questions)))
         instantane={'questions':[question_snapshot(q, langue=langue) for q in questions], 'langue': langue}
+        instantane['traduction_disponible'] = langue == 'fr' or all(q.get('traduction_disponible', False) for q in instantane['questions'])
         noeud=''
     instantane['demo_mode'] = demo
     partie, _=PartieJeu.objects.get_or_create(pk=jeton,defaults={
