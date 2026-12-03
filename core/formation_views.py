@@ -3,10 +3,12 @@ from django.views.decorators.http import require_http_methods, require_GET
 from core.models import NiveauFormation, EtapeNiveau
 from core.services.formation import catalogue, catalogue_navigation, corriger, enregistrer
 from core.services.formation import fichier_present
-from django.http import Http404, FileResponse
+from django.http import Http404, FileResponse, HttpResponse
 from django.urls import reverse
 from core.models import SectionLecon, RessourcePedagogique
 from django.views.decorators.cache import never_cache
+from django.utils.text import slugify
+from xml.sax.saxutils import escape
 from core.services.demo import contenu_visible
 
 
@@ -89,6 +91,104 @@ def etape(request, pk):
         prochaine = next((e for n in apres['niveaux'] for e in n.cartes if e.ouverte and not e.achevee), None)
         return redirect('etape', pk=prochaine.pk) if prochaine else redirect('niveau', pk=actuelle.niveau_id)
     return render(request, "formation/etape.html", contexte)
+
+
+@require_GET
+@never_cache
+def pdf_lecon(request, pk):
+    """Génère une fiche PDF imprimable à partir d'une leçon accessible."""
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable
+
+    filtres = {} if contenu_visible(request) else {'statut': 'publie', 'niveau__statut': 'publie'}
+    objet = get_object_or_404(
+        EtapeNiveau.objects.select_related('niveau').prefetch_related('sections'),
+        pk=pk, type_etape='lecon', **filtres
+    )
+
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = (
+        f'attachment; filename="secours-rdc-lecon-{slugify(objet.titre) or objet.pk}.pdf"'
+    )
+
+    font_dir = __import__('os').path.join(__import__('os').path.dirname(__import__('reportlab').__file__), 'fonts')
+    regular_font = __import__('os').path.join(font_dir, 'Vera.ttf')
+    bold_font = __import__('os').path.join(font_dir, 'VeraBd.ttf')
+    if __import__('os').path.exists(regular_font):
+        pdfmetrics.registerFont(TTFont('SecoursVera', regular_font))
+        pdfmetrics.registerFont(TTFont('SecoursVera-Bold', bold_font))
+        font_name, bold_name = 'SecoursVera', 'SecoursVera-Bold'
+    else:
+        font_name, bold_name = 'Helvetica', 'Helvetica-Bold'
+
+    styles = getSampleStyleSheet()
+    styles.add(ParagraphStyle(
+        name='SecoursTitle', parent=styles['Title'], fontName=bold_name,
+        fontSize=19, leading=24, alignment=TA_CENTER, textColor=colors.HexColor('#073b80'),
+        spaceAfter=8*mm
+    ))
+    styles.add(ParagraphStyle(
+        name='SecoursHeading', parent=styles['Heading2'], fontName=bold_name,
+        fontSize=12, leading=16, textColor=colors.HexColor('#073b80'),
+        spaceBefore=5*mm, spaceAfter=2*mm
+    ))
+    styles.add(ParagraphStyle(
+        name='SecoursBody', parent=styles['BodyText'], fontName=font_name,
+        fontSize=9.5, leading=14, spaceAfter=2.5*mm
+    ))
+    styles.add(ParagraphStyle(
+        name='SecoursSmall', parent=styles['BodyText'], fontName=font_name,
+        fontSize=8, leading=11, textColor=colors.HexColor('#555555')
+    ))
+
+    def para(value, style='SecoursBody'):
+        return Paragraph(escape(str(value or '')).replace('\\n', '<br/>'), styles[style])
+
+    story = [
+        para('SECOURS RDC · FICHE PÉDAGOGIQUE', 'SecoursSmall'),
+        Spacer(1, 2*mm),
+        para(objet.titre, 'SecoursTitle'),
+        para(f'Parcours {objet.niveau.numero} — {objet.niveau.titre}', 'SecoursBody'),
+        para(objet.niveau.description, 'SecoursBody'),
+        HRFlowable(width='100%', thickness=0.7, color=colors.HexColor('#d6dfeb')),
+    ]
+    objectifs = [x.strip() for x in objet.objectifs.splitlines() if x.strip()]
+    if objectifs:
+        story.append(para('Objectifs d’apprentissage', 'SecoursHeading'))
+        story.extend(para('• ' + item) for item in objectifs)
+    if objet.contenu.strip():
+        story.append(para('Présentation', 'SecoursHeading'))
+        story.append(para(objet.contenu))
+    for index, section in enumerate(objet.sections.all(), start=1):
+        story.append(para(f'{index}. {section.titre}', 'SecoursHeading'))
+        story.append(para(section.texte))
+    points = [x.strip() for x in objet.points_cles.splitlines() if x.strip()]
+    if points:
+        story.append(para('À retenir', 'SecoursHeading'))
+        story.extend(para('• ' + item) for item in points)
+    story.extend([
+        Spacer(1, 5*mm),
+        HRFlowable(width='100%', thickness=0.5, color=colors.HexColor('#d6dfeb')),
+        para(
+            'Document pédagogique de sensibilisation. Il ne remplace pas une formation pratique, '
+            'un avis médical ni les instructions des services d’urgence. Les contenus de premiers '
+            'secours doivent être validés localement par des professionnels compétents avant publication.',
+            'SecoursSmall'
+        )
+    ])
+    document = SimpleDocTemplate(
+        response, pagesize=A4, rightMargin=18*mm, leftMargin=18*mm,
+        topMargin=16*mm, bottomMargin=16*mm,
+        title=objet.titre, author='Secours RDC'
+    )
+    document.build(story)
+    return response
 
 
 @require_GET
