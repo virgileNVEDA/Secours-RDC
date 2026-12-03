@@ -221,7 +221,7 @@ class EditorialTests(TestCase):
                 self.publier(self.niveau)
                 response = self.client.get(url)
                 self.assertEqual(response.status_code,200)
-                response.close()
+
                 self.niveau.illustration.storage.delete(self.niveau.illustration.name)
                 self.assertEqual(self.client.get(url).status_code,404)
                 self.assertContains(self.client.get('/formation/'),'Illustration à venir')
