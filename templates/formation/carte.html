@@ -30,7 +30,9 @@
 
     <h3>{{ niveau.titre }}</h3>
 
-    {% if demo_mode %}
+    {% if catalogue_preview %}
+        <p class="badge">Aperçu pédagogique · contenu à valider</p>
+    {% elif demo_mode %}
         <p class="badge">{{ niveau.get_statut_display }}</p>
     {% endif %}
 
