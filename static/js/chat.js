@@ -603,8 +603,8 @@ function speakResponse(text) {
     );
 
 
-  utterance.lang =
-    "fr-FR";
+  const languageRoot = document.querySelector(".interactive-page");
+  utterance.lang = languageRoot?.dataset.voiceLocale || "fr-FR";
 
 
   utterance.rate =
