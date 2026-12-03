@@ -60,11 +60,11 @@
     </div>
 </section>
 
-<p class="notice">
-    Les formations suivent un parcours progressif. Les contenus en préparation
-    ne sont pas accessibles au public. Une approbation interne ne constitue pas
-    un agrément officiel ni une validation médicale.
-</p>
+{% if catalogue_preview %}
+<p class="notice" role="status"><strong>APERÇU PÉDAGOGIQUE — VERSION À VALIDER</strong><br>Les parcours et évaluations sont visibles pour permettre de tester la plateforme. Les contenus de premiers secours ne sont pas encore validés par des professionnels de santé et ne constituent ni une formation certifiée ni des consignes d'intervention. En situation réelle, contactez les services d'urgence ou une structure de santé et suivez leurs instructions.</p>
+{% else %}
+<p class="notice">Les formations suivent un parcours progressif. Les contenus en préparation ne sont pas accessibles au public. Une approbation interne ne constitue pas un agrément officiel ni une validation médicale.</p>
+{% endif %}
 
 {# MODIFICATION DE VIRGILE — recherche textuelle et filtres du catalogue. #}
 <div class="catalog-tools" role="search" aria-label="Filtrer les formations">
