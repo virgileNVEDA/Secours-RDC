@@ -74,6 +74,27 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
                 self.assertIn("APPROFONDISSEMENTS SPÉCIALISÉS", contenu)
                 self.assertIn(sous_partie, contenu)
 
+    def test_integre_les_fiches_sante_communautaire_et_evacuation(self):
+        cas = [
+            ("Chutes et fragilité", "Repérer les facteurs de chute"),
+            ("Dignité et accompagnement", "Respecter les choix"),
+            ("Repérer les changements inhabituels", "Observer l'évolution"),
+            ("Signes d'alerte pendant la grossesse", "Reconnaître les signaux préoccupants"),
+            ("Urgences autour de l'accouchement", "Identifier une situation urgente"),
+            ("Après l'accouchement", "Surveiller les signes d'alerte"),
+            ("Comprendre la transmission", "Distinguer transmission et contamination"),
+            ("Alerte et évacuation", "Reconnaître les critères d'évacuation"),
+            ("Limites de l'extinction", "Évaluer le danger à distance"),
+            ("Aider et transmettre", "Définir ce que l'on peut faire"),
+            ("Réagir pendant et après", "Pendant l'événement"),
+            ("Protéger les publics", "Identifier les besoins spécifiques"),
+        ]
+        for titre, sous_partie in cas:
+            with self.subTest(titre=titre):
+                contenu = construire_contenu_pedagogique(self.niveau, titre, [], [], [])
+                self.assertIn("APPROFONDISSEMENTS SPÉCIALISÉS", contenu)
+                self.assertIn(sous_partie, contenu)
+
     def test_les_lecons_de_secours_portent_une_note_de_securite_renforcee(self):
         niveau_secours = SimpleNamespace(
             titre="Premiers secours",
