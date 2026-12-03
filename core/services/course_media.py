@@ -90,6 +90,13 @@ VISUELS = {
         "source": "https://commons.wikimedia.org/wiki/File:CPR,_First_Aid_and_AED.jpg",
         "licence": "CC BY-SA 4.0",
     },
+    13: {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Higien_at_school.jpg?width=1280",
+        "alt": "Élèves d'une école se lavant les mains avant et après les repas",
+        "credit": "C. f. da Silva Costa — Namibie, 30 janvier 2019",
+        "source": "https://commons.wikimedia.org/wiki/File:Higien_at_school.jpg",
+        "licence": "CC BY-SA 4.0",
+    },
     14: {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fire_extinguisher_training_%289311583046%29.jpg?width=1280",
         "alt": "Exercice encadré de formation à l'utilisation d'un extincteur",
