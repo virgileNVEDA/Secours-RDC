@@ -29,7 +29,24 @@ def contexte_lecteur(etape, langue="fr"):
     questions = list(etape.questions.all())
     for question in questions:
         appliquer_traduction_complete(question, langue, ("question", "options", "explication"))
-    traduction_complete = (langue == "fr" or (etape._traduction_disponible and etape.niveau._traduction_disponible and all(getattr(section, "_traduction_disponible", False) for section in sections)))
+    traduction_complete = (langue == "fr" or (etape._traduction_disponible and etape.niveau._traduction_disponible and all(getattr(section, "_traduction_disponible", False) for section in sections) and all(getattr(question, "_traduction_disponible", False) for question in questions)))
+    if langue != "fr" and not traduction_complete:
+        source = EtapeNiveau.objects.select_related("niveau").get(pk=etape.pk)
+        etape.titre, etape.contenu = source.titre, source.contenu
+        etape.objectifs, etape.points_cles = source.objectifs, source.points_cles
+        etape.niveau.titre, etape.niveau.description = source.niveau.titre, source.niveau.description
+        sections_source = {s.pk: s for s in source.sections.all()}
+        for section in sections:
+            original = sections_source.get(section.pk)
+            if original:
+                section.titre, section.texte = original.titre, original.texte
+                section.legende = original.legende
+        questions_source = {q.pk: q for q in source.questions.all()}
+        for question in questions:
+            original = questions_source.get(question.pk)
+            if original:
+                question.question, question.options = original.question, original.options
+                question.explication = original.explication
     etape.audio_locale = langue_voix(langue) if traduction_complete and langue != "fr" else "fr-FR"
     etape.traduction_complete = traduction_complete
     for section in sections:
