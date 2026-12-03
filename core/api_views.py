@@ -5,6 +5,7 @@ from .ollama_service import generer_reponse, transcrire_audio, decrire_image
 from .services.guides import _trouver_guides
 from .services.geographie import _proches_structures
 from .forms import ChallengeForm
+from .services.content_i18n import langue_active
 
 SYSTEM_PROMPT = (
     "Tu es Secours RDC, un assistant de premiers secours pour la Republique "
@@ -24,6 +25,8 @@ SYSTEM_PROMPT = (
 # ---------- API principale : /api/ask/ ----------
 @require_POST
 def api_ask(request):
+    langue = langue_active(request)
+    noms_langues = {"fr": "français", "ln": "lingala", "sw": "kiswahili", "kg": "kikongo", "lua": "tshiluba"}
     texte = (request.POST.get("text") or "").strip()
     image = request.FILES.get("image")
     audio = request.FILES.get("audio")
@@ -53,7 +56,7 @@ def api_ask(request):
     # 1) Voix -> texte
     if audio:
         try:
-            transcrit = transcrire_audio(msg.audio)
+            transcrit = transcrire_audio(msg.audio, langue=langue)
             if transcrit:
                 texte = (texte + " " + transcrit).strip()
                 msg.texte = texte
@@ -67,7 +70,7 @@ def api_ask(request):
     description_image = ""
     if not texte:
         return JsonResponse({"error": "Décrivez la situation par écrit pour rechercher un guide."}, status=400)
-    cat, guides = _trouver_guides(texte)
+    cat, guides = _trouver_guides(texte, langue=langue)
 
     if guides:
         g = guides[0]
@@ -82,7 +85,9 @@ def api_ask(request):
                     "Guide de reference (%s - source : %s) :\n%s"
                     % (texte, description_image, g.titre, g.source_reference, etapes))
         try:
-            reponse = generer_reponse(contexte, SYSTEM_PROMPT)
+            langue_guide = g.langue.code if g.langue else "fr"
+            prompt_langue = SYSTEM_PROMPT + (" Réponds exclusivement en " + noms_langues.get(langue, "français") + "." if langue_guide == langue else " Le guide est uniquement disponible en français : ne prétends pas avoir traduit les consignes. Réponds en français simple.")
+            reponse = generer_reponse(contexte, prompt_langue)
             if not reponse:
                 raise ValueError("Réponse IA vide")
             reponse = "Guide du prototype, revue médicale à réaliser.\n" + reponse
@@ -105,7 +110,7 @@ def api_ask(request):
     msg.type_message = type_msg
     msg.save()
 
-    return JsonResponse({"advice": reponse, "categorie": cat.nom if cat else None})
+    return JsonResponse({"advice": reponse, "categorie": cat.nom if cat else None, "langue": langue})
 
 
 # ---------- API jeu ----------
