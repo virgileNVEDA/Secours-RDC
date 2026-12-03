@@ -6,7 +6,8 @@ de santé et de sécurité avant publication. Exécuter : python manage.py seed_
 """
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from core.services.lesson_builder import construire_contenu_pedagogique\nfrom core.models import NiveauFormation, EtapeNiveau, SectionLecon, QuestionQuiz
+from core.services.lesson_builder import construire_contenu_pedagogique
+from core.models import NiveauFormation, EtapeNiveau, SectionLecon, QuestionQuiz
 
 # Chaque parcours comporte trois leçons structurées et une évaluation.
 # Les domaines restent compatibles avec les choix du modèle existant.
@@ -397,8 +398,11 @@ class Command(BaseCommand):
                     created_steps += 1
                 step.titre, step.type_etape = title, "lecon"
                 step.objectifs = objective
-                step.contenu = construire_contenu_pedagogique(\n                    level, title, [objective], sections, points\n                )
-                step.points_cles = "\n".join(points)
+                step.contenu = construire_contenu_pedagogique(
+                    level, title, [objective], sections, points
+                )
+                step.points_cles = "
+".join(points)
                 step.sources = "Base pédagogique introductive Secours RDC ; validation spécialisée requise."
                 step.save()
                 for order, (heading, body) in enumerate(sections, 1):
