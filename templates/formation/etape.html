@@ -41,6 +41,15 @@
         </a>
     </aside>
 
+    {% if etape.type_etape == 'lecon' %}
+        <div class="button-row lesson-audio-controls" aria-label="Écoute et téléchargement de la leçon">
+            <button class="button" type="button" id="lesson-speak">▶ Écouter la leçon</button>
+            <button class="button secondary" type="button" id="lesson-pause" disabled>Pause</button>
+            <button class="button secondary" type="button" id="lesson-stop" disabled>Arrêter</button>
+            <a class="button secondary" href="{% url 'pdf_lecon' etape.pk %}">Télécharger la fiche PDF</a>
+            <span id="lesson-audio-status" class="help-text" role="status" aria-live="polite"></span>
+        </div>
+    {% endif %}
     <article id="lecture" class="card lesson">
         <p class="eyebrow">
             Étape {{ etape.numero }} · {{ etape.get_type_etape_display }}
@@ -259,4 +268,5 @@
 
 {% block scripts %}
 <script src="{% static 'js/formation.js' %}" defer></script>
+<script src="{% static 'js/lesson-audio.js' %}" defer></script>
 {% endblock %}
