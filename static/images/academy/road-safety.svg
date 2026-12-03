@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+<title id="t">Prévention des accidents de circulation</title><desc id="d">Illustration originale d'une route africaine, d'un véhicule et d'un panneau de danger, dans un paysage vert.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c9e5ff"/><stop offset="1" stop-color="#f5f9ff"/></linearGradient><linearGradient id="road" x2="0" y2="1"><stop stop-color="#53677d"/><stop offset="1" stop-color="#25384f"/></linearGradient><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#102f54" flood-opacity=".2"/></filter></defs>
+<rect width="900" height="620" rx="30" fill="url(#sky)"/><circle cx="740" cy="110" r="68" fill="#fff" opacity=".65"/>
+<path d="M0 320Q130 250 270 315T560 300T900 280V620H0Z" fill="#8cc69b"/><path d="M0 390Q150 320 300 390T620 370T900 350V620H0Z" fill="#4c9b70"/>
+<path d="M280 620L430 315H580L780 620Z" fill="url(#road)"/><path d="M510 365L530 365L550 430H520Z M555 465L575 465L605 550H580Z" fill="#fff" opacity=".9"/>
+<g filter="url(#s)" transform="translate(400 310)"><path d="M0 75l30-70q10-22 34-22h112q24 0 35 23l28 69 15 20v70H-15V95Z" fill="#d91d45"/><path d="M66 2h111l22 61H44Z" fill="#d8efff"/><rect x="5" y="78" width="240" height="48" rx="13" fill="#f4f7fb"/><circle cx="42" cy="165" r="27" fill="#1e2b3d"/><circle cx="202" cy="165" r="27" fill="#1e2b3d"/><circle cx="42" cy="165" r="12" fill="#cbd6e2"/><circle cx="202" cy="165" r="12" fill="#cbd6e2"/></g>
+<g filter="url(#s)" transform="translate(105 160)"><path d="M0 0h150l-75 130Z" fill="#fff" stroke="#d51a43" stroke-width="17" stroke-linejoin="round"/><path d="M75 38v44" stroke="#d51a43" stroke-width="13" stroke-linecap="round"/><circle cx="75" cy="101" r="7" fill="#d51a43"/></g>
+<g fill="#27754e" opacity=".8"><circle cx="65" cy="350" r="65"/><circle cx="130" cy="330" r="48"/><circle cx="800" cy="320" r="72"/></g>
+</svg>
