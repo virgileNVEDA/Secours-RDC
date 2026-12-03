@@ -1,14 +1,14 @@
 {% extends "base.html" %}{% load static %}
-{% block title %}Urgence SOS · Secours RDC{% endblock %}
+{% block title %}Urgence SOS · Secours Afrique{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{% static 'css/chat.css' %}">{% endblock %}
-{% block content %}<div class="interactive-page"><p class="notice">Guides du prototype : revue médicale humaine à réaliser. Cet espace ne déclenche aucun appel aux secours. L’annuaire est indicatif et non vérifié localement.</p><!-- EN-TÊTE -->
+{% block content %}<div class="interactive-page" data-interface-language="{{ langue_active|default:'fr' }}" data-voice-locale="{{ langue_voix|default:'fr-FR' }}"><p class="notice">Guides du prototype : revue médicale humaine à réaliser. Cet espace ne déclenche aucun appel aux secours. L’annuaire est indicatif et non vérifié localement.</p><!-- EN-TÊTE -->
 
 <div class="header">
 
-  <h1>🆘 Assistant Secours RDC</h1>
+  <h1>🆘 Assistant Secours Afrique</h1>
 
   <p>
-    Décrivez la situation par écrit. La voix est optionnelle ; une photo seule ne suffit pas à choisir un guide.
+    Décrivez la situation par écrit. Les réponses suivent la langue choisie lorsqu’un guide traduit et validé est disponible.
   </p>
 
 </div>
