@@ -49,6 +49,11 @@ TRADUCTIONS = {
         "Accéder au quiz": "Kende na momekano",
         "La traduction complète n’est pas encore disponible.": "Libongoli mobimba ezali naino te.",
         "Les contenus pédagogiques s’affichent dans la langue choisie lorsqu’une traduction complète est validée ; sinon, ils restent en français.": "Mateya ebongisami ekobongolami na lokota oponi kaka soki libongoli mobimba endimami; soki te, etikali na Lifalanse.",
+        "FICHE PÉDAGOGIQUE": "MUKANDA YA MATEYA",
+        "Objectifs d’apprentissage": "Mikano ya boyekoli",
+        "Présentation": "Maloba ya ebandeli",
+        "À retenir": "Makambo ya kobosana te",
+        "Parcours": "Nzela ya boyekoli",
     },
     "sw": {
         "Apprendre aujourd’hui. Savoir réagir demain.": "Jifunze leo. Jua jinsi ya kuchukua hatua kesho.",
@@ -87,6 +92,11 @@ TRADUCTIONS = {
         "Accéder au quiz": "Fungua jaribio",
         "La traduction complète n’est pas encore disponible.": "Tafsiri kamili bado haipatikani.",
         "Les contenus pédagogiques s’affichent dans la langue choisie lorsqu’une traduction complète est validée ; sinon, ils restent en français.": "Maudhui ya masomo yataonyeshwa kwa lugha uliyochagua tu ikiwa tafsiri kamili imehakikiwa; vinginevyo yatabaki kwa Kifaransa.",
+        "FICHE PÉDAGOGIQUE": "KARATASI YA SOMO",
+        "Objectifs d’apprentissage": "Malengo ya kujifunza",
+        "Présentation": "Utangulizi",
+        "À retenir": "Mambo ya kukumbuka",
+        "Parcours": "Njia ya mafunzo",
     },
     "kg": {
         "Apprendre aujourd’hui. Savoir réagir demain.": "Longuka bubu. Zaba kusala mbote mbasi.",
@@ -125,6 +135,11 @@ TRADUCTIONS = {
         "Accéder au quiz": "Kota na meka",
         "La traduction complète n’est pas encore disponible.": "Balulwilu yonso kele ntete ve.",
         "Les contenus pédagogiques s’affichent dans la langue choisie lorsqu’une traduction complète est validée ; sinon, ils restent en français.": "Malongi ta monana na ndinga nge me sola kaka kana balulwilu yonso me ndimama; kana ve, yo ta bikala na Français.",
+        "FICHE PÉDAGOGIQUE": "MUKANDA WA MALONGI",
+        "Objectifs d’apprentissage": "Mambu ya kulonguka",
+        "Présentation": "Mbandukulu",
+        "À retenir": "Mambu ya kuyibuka",
+        "Parcours": "Nzila ya dilongi",
     },
     "lua": {
         "Apprendre aujourd’hui. Savoir réagir demain.": "Longa lelu. Zaba bua kusala lobi.",
@@ -163,6 +178,11 @@ TRADUCTIONS = {
         "Accéder au quiz": "Kota mu mekeshayi",
         "La traduction complète n’est pas encore disponible.": "Balulwilu buonso kabuena bupepa.",
         "Les contenus pédagogiques s’affichent dans la langue choisie lorsqu’une traduction complète est validée ; sinon, ils restent en français.": "Dilongesha didimonangana mu tshiena udi usungula pabuipi ne balulwilu buonso buakuidibwa; kana kabuena, didishala mu Français.",
+        "FICHE PÉDAGOGIQUE": "MUKANDA WA DILONGESHA",
+        "Objectifs d’apprentissage": "Malu a kulonga",
+        "Présentation": "Mbandu",
+        "À retenir": "Malu a kukeba",
+        "Parcours": "Nzila wa dilongesha",
     },
 }
 
