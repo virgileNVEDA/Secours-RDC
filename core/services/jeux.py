@@ -167,7 +167,7 @@ def agir(pk, action, numero=None, choix=None, demo=False):
                 raise ValidationError('Choisissez une proposition affichée.')
             correct=choix==q['bonne_reponse']
             correction={'question':q['question'],'choisi':q['options'][choix],
-                        'attendu':q['options'][q['bonne_reponse']],'explication':q['explication']}
+                        'attendu':q['options'][q['bonne_reponse']],'explication':q['explication'],'traduction_disponible':q.get('traduction_disponible',False)}
         ReponseJeu.objects.create(partie=partie,numero=partie.position,choix=choix,correct=correct,correction=correction)
         partie.reste_ms=temps_restant(partie,maintenant)
         partie.echeance=None
