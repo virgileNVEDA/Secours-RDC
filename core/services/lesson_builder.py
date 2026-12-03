@@ -1,9 +1,9 @@
 """Construction d'un support pédagogique structuré à partir des données éditoriales du catalogue.
 
-Ce générateur enrichit les brouillons avec une introduction, une démarche d'analyse,
-une situation d'apprentissage, une activité et une synthèse. Il ne certifie aucun geste.
+Le générateur combine les données du parcours avec des approfondissements spécialisés
+lorsqu'ils existent. Il ne certifie aucun geste et conserve les contenus en brouillon.
 """
-from textwrap import dedent
+from core.services.lesson_specialized import approfondissement_pour
 
 
 def construire_contenu_pedagogique(niveau, titre, objectifs, sections, points):
@@ -13,10 +13,10 @@ def construire_contenu_pedagogique(niveau, titre, objectifs, sections, points):
     domaine_secours = getattr(niveau, "domaine", "") == "secours"
 
     lignes = [
-        f"PRÉSENTATION DE LA LEÇON",
+        "PRÉSENTATION DE LA LEÇON",
         f"Cette leçon « {titre} » s'inscrit dans le parcours « {niveau.titre} ». "
-        f"Elle aide l'apprenant à comprendre le sujet, à repérer les informations importantes "
-        f"et à adopter une attitude prudente dans son environnement.",
+        "Elle aide l'apprenant à comprendre le sujet, à repérer les informations importantes "
+        "et à adopter une attitude prudente dans son environnement.",
         "",
         "POURQUOI ÉTUDIER CE SUJET ?",
         f"{niveau.description} L'objectif n'est pas d'improviser ni de se substituer à un "
@@ -26,7 +26,14 @@ def construire_contenu_pedagogique(niveau, titre, objectifs, sections, points):
         "OBJECTIFS D'APPRENTISSAGE",
     ]
     lignes.extend([f"• {x}" for x in objectifs] or ["• Comprendre les notions essentielles présentées dans cette leçon."])
-    lignes += ["", "DÉROULEMENT ET REPÈRES DE COMPRÉHENSION"]
+
+    approfondissements = approfondissement_pour(titre)
+    if approfondissements:
+        lignes += ["", "APPROFONDISSEMENTS SPÉCIALISÉS"]
+        for index, (heading, body) in enumerate(approfondissements, 1):
+            lignes += [f"{index}. {heading}", body, ""]
+
+    lignes += ["DÉROULEMENT ET REPÈRES DE COMPRÉHENSION"]
     for i, (heading, body) in enumerate(sections, 1):
         lignes += [
             f"{i}. {heading}",
