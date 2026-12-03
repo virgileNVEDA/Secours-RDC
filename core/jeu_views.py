@@ -83,7 +83,7 @@ def partie(request, pk):
         except (ValueError,ValidationError) as exc:
             erreur=' '.join(exc.messages) if isinstance(exc,ValidationError) else 'Choix invalide.'
     valide=sources_valides(p,demo=contenu_visible(request))
-    contexte={'partie':p,'erreur':erreur,'apercu':p.apercu,'sources_valides':valide,'langue_partie':p.instantane.get('langue','fr')}
+    contexte={'partie':p,'erreur':erreur,'apercu':p.apercu,'sources_valides':valide,'langue_partie':p.instantane.get('langue','fr'),'traduction_disponible':p.instantane.get('traduction_disponible',False)}
     if p.statut in FINALES:
         reponses=list(p.reponses.all())
         contexte.update(reponses=reponses if valide else [],bonnes=sum(r.correct for r in reponses),
