@@ -356,3 +356,53 @@
     outline: 3px solid #8bbcff;
     outline-offset: 2px;
 }
+
+
+/* Photographies documentaires : mouvement discret et respect des préférences */
+.formation-card .course-image,
+.course-hero-figure .course-image {
+    display: block;
+    object-fit: cover;
+    transform-origin: center;
+    animation: course-photo-float 18s ease-in-out infinite alternate;
+}
+.formation-card:hover .course-image {
+    transform: scale(1.035);
+}
+.image-credit {
+    margin: 7px 20px 0;
+    color: #66758a;
+    font-size: .68rem;
+    line-height: 1.45;
+}
+.image-credit a {
+    color: #245b96;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.course-hero-figure {
+    margin: 22px 0;
+    overflow: hidden;
+    border-radius: 18px;
+}
+.course-hero-figure .course-image {
+    width: 100%;
+    max-height: 420px;
+    border-radius: 18px;
+}
+.course-hero-figure .image-credit {
+    margin: 8px 2px 0;
+}
+@keyframes course-photo-float {
+    from { transform: scale(1); }
+    to { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .formation-card .course-image,
+    .course-hero-figure .course-image {
+        animation: none;
+    }
+    .formation-card:hover .course-image {
+        transform: none;
+    }
+}
