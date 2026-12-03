@@ -217,7 +217,6 @@ class EditorialTests(TestCase):
                 response = self.client.get(url)
                 self.assertEqual(response.status_code,200)
                 self.assertEqual(response['Cache-Control'],'private, no-store')
-                response.close()
                 self.client.logout()
                 self.publier(self.niveau)
                 response = self.client.get(url)
