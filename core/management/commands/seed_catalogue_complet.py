@@ -401,8 +401,7 @@ class Command(BaseCommand):
                 step.contenu = construire_contenu_pedagogique(
                     level, title, [objective], sections, points
                 )
-                step.points_cles = "
-".join(points)
+                step.points_cles = "\n".join(points)
                 step.sources = "Base pédagogique introductive Secours RDC ; validation spécialisée requise."
                 step.save()
                 for order, (heading, body) in enumerate(sections, 1):
