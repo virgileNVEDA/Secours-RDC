@@ -7,10 +7,17 @@
 <div class="home-hero-copy"><span class="home-kicker"><span class="home-kicker-dot"></span> APPRENDRE · PRÉVENIR · AGIR</span>
 <h1>Les bons gestes<br><em>sauvent des vies.</em></h1>
 <p>Apprenez les premiers secours, préparez-vous aux situations d’urgence et partagez les bons réflexes avec votre communauté.</p>
-<div class="home-hero-actions"><a class="home-primary-action" href="{% url 'formation' %}"><span>▶</span> Découvrir les formations</a><a class="home-secondary-action" href="{% url 'chat' %}">Urgence SOS <span>→</span></a></div>
+<div class="home-hero-actions"><a class="home-primary-action" href="{% url 'chat' %}"><span>✚</span> Accéder à Urgence SOS</a></div>
 <div class="home-trust-line"><span>✚</span> Des repères utiles pour tous, en République démocratique du Congo</div></div>
 <div class="home-hero-art" role="img" aria-label="Illustration de solidarité et de premiers secours"><div class="home-art-glow"></div><img src="{% static 'images/academy/first-aid.svg' %}" alt="" fetchpriority="high"><div class="home-art-note"><span class="home-art-note-icon">♥</span><span><strong>La prévention commence ici</strong><small>Un geste appris peut faire la différence.</small></span></div></div>
 <div class="home-hero-orbit orbit-one"></div><div class="home-hero-orbit orbit-two"></div></section>
+<section class="home-featured" aria-labelledby="home-featured-title">
+<div class="home-featured-heading"><h2 id="home-featured-title">À la une</h2><span>Le bon réflexe du jour</span></div>
+<a class="home-featured-story" href="{% url 'chat' %}">
+<div class="home-featured-visual" aria-hidden="true"><span>⚠</span></div>
+<div class="home-featured-copy"><span class="home-featured-tag">PRÉVENTION · SÉCURITÉ ROUTIÈRE</span><h3>Sur la route, restons prudents et attentifs.</h3><p>Repérez les dangers, respectez les règles de circulation et protégez les usagers les plus vulnérables.</p><strong>Voir les conseils de prévention <span>→</span></strong></div>
+</a>
+</section>
 <section class="home-shortcuts" aria-label="Accès rapides">
 <a class="home-shortcut shortcut-sos" href="{% url 'chat' %}"><span class="shortcut-icon">✚</span><span><strong>Urgence SOS</strong><small>Assistant d’orientation</small></span><b>→</b></a>
 <a class="home-shortcut shortcut-training" href="{% url 'formation' %}"><span class="shortcut-icon">▤</span><span><strong>Formation</strong><small>Apprendre à son rythme</small></span><b>→</b></a>
