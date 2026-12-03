@@ -152,7 +152,6 @@ class DemoTests(TestCase):
             url = reverse('formation_image', args=['niveau', self.niveau.pk])
             reponse = self.client.get(url)
             self.assertEqual(reponse.status_code, 200)
-            reponse.close()
             with override_settings(SECOURS_DEMO_MODE=False):
                 self.assertEqual(self.client.get(url).status_code, 404)
 
