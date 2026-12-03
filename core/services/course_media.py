@@ -32,7 +32,7 @@ VISUELS = {
         "alt": "Apprentissage du bandage d'une main lors d'une formation aux premiers secours",
         "credit": "USFWS Mountain Prairie — Learning First Aid (2010)",
         "source": "https://commons.wikimedia.org/wiki/File:Learning_First_Aid_(4976590939).jpg",
-        "licence": "Vérifier les conditions de réutilisation sur la source",
+        "licence": "CC BY 2.0 / domaine public USFWS",
     },
     5: {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/CPR%2C_First_Aid_and_AED.jpg?width=1280",
@@ -67,7 +67,7 @@ VISUELS = {
         "alt": "Apprentissage pratique du bandage d'une blessure à la main",
         "credit": "USFWS Mountain Prairie — 24 juin 2010",
         "source": "https://commons.wikimedia.org/wiki/File:Learning_First_Aid_(4976590939).jpg",
-        "licence": "Vérifier les conditions de réutilisation sur la source",
+        "licence": "CC BY 2.0 / domaine public USFWS",
     },
     10: {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_training_in_the_Community.jpg?width=1280",
@@ -90,13 +90,6 @@ VISUELS = {
         "source": "https://commons.wikimedia.org/wiki/File:CPR,_First_Aid_and_AED.jpg",
         "licence": "CC BY-SA 4.0",
     },
-    13: {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_training_in_the_Community.jpg?width=1280",
-        "alt": "Action communautaire de sensibilisation et de prévention",
-        "credit": "Justus Odundo — Kenya, 15 avril 2021",
-        "source": "https://commons.wikimedia.org/wiki/File:First_Aid_training_in_the_Community.jpg",
-        "licence": "CC BY-SA 4.0",
-    },
     14: {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fire_extinguisher_training_%289311583046%29.jpg?width=1280",
         "alt": "Exercice encadré de formation à l'utilisation d'un extincteur",
@@ -105,17 +98,10 @@ VISUELS = {
         "licence": "CC BY 2.0",
     },
     15: {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_training_in_the_Community.jpg?width=1280",
-        "alt": "Formation communautaire aux premiers secours et à l'alerte",
-        "credit": "Justus Odundo — Kenya, 15 avril 2021",
-        "source": "https://commons.wikimedia.org/wiki/File:First_Aid_training_in_the_Community.jpg",
-        "licence": "CC BY-SA 4.0",
-    },
-    16: {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_training_in_the_Community.jpg?width=1280",
-        "alt": "Formation communautaire à la préparation et aux premiers secours",
-        "credit": "Justus Odundo — Kenya, 15 avril 2021",
-        "source": "https://commons.wikimedia.org/wiki/File:First_Aid_training_in_the_Community.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Teaching_children_how_to_cross_the_road_safely.jpg?width=1280",
+        "alt": "Une mère montre à ses enfants comment traverser la route en sécurité au Kenya",
+        "credit": "Samuel Nyabochwa — Birongo, Kenya, 24 septembre 2017",
+        "source": "https://commons.wikimedia.org/wiki/File:Teaching_children_how_to_cross_the_road_safely.jpg",
         "licence": "CC BY-SA 4.0",
     },
     17: {
