@@ -6,7 +6,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 from django.views.decorators.cache import never_cache
 from .models import PartieJeu, ScenarioJeu, NiveauFormation
 from .services.formation import identite
-from .services.demo import mode_demo
+from .services.demo import contenu_visible
 from .services.jeux import banque, demarrer, agir, FINALES, temps_restant, sources_valides, scenario_public
 
 
@@ -17,7 +17,7 @@ def peut_previsualiser(request, scenario):
 @require_GET
 @never_cache
 def jeu(request):
-    demo=mode_demo(request)
+    demo=contenu_visible(request)
     questions=banque(demo=demo)
     themes={q.etape_id:q.etape for q in questions}
     candidats=ScenarioJeu.objects.all() if demo else ScenarioJeu.objects.filter(statut='publie',demonstration=False)
