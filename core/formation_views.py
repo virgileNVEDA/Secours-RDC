@@ -60,7 +60,7 @@ def niveau(request, pk):
 
 @require_http_methods(["GET", "POST"])
 def etape(request, pk):
-    filtres = {} if mode_demo(request) else {'statut': 'publie', 'niveau__statut': 'publie'}
+    filtres = {} if contenu_visible(request) else {'statut': 'publie', 'niveau__statut': 'publie'}
     objet = get_object_or_404(EtapeNiveau.objects.select_related('niveau'), pk=pk, **filtres)
     contexte = catalogue(request, demonstration=objet.niveau.demonstration)
     etapes = [e for n in contexte["niveaux"] for e in n.cartes]
@@ -118,11 +118,11 @@ def apercu_etape(request, pk):
 def illustration(request, type_objet, pk):
     if type_objet == 'niveau':
         objet = get_object_or_404(NiveauFormation, pk=pk)
-        autorise = mode_demo(request) or objet.statut == 'publie' or peut_previsualiser(request, objet)
+        autorise = contenu_visible(request) or objet.statut == 'publie' or peut_previsualiser(request, objet)
     elif type_objet == 'section':
         objet = get_object_or_404(SectionLecon.objects.select_related('etape__niveau'), pk=pk)
         parent = objet.etape
-        autorise = mode_demo(request) or (parent.statut == 'publie' and parent.niveau.statut == 'publie') or peut_previsualiser(request, parent)
+        autorise = contenu_visible(request) or (parent.statut == 'publie' and parent.niveau.statut == 'publie') or peut_previsualiser(request, parent)
     else:
         raise Http404
     if not autorise or not fichier_present(objet.illustration):
@@ -133,7 +133,7 @@ def illustration(request, type_objet, pk):
 @require_GET
 def video(request, pk):
     objet = get_object_or_404(EtapeNiveau.objects.select_related('niveau'), pk=pk)
-    if not (mode_demo(request) or (objet.statut == 'publie' and objet.niveau.statut == 'publie') or peut_previsualiser(request, objet)) or not fichier_present(objet.video):
+    if not (contenu_visible(request) or (objet.statut == 'publie' and objet.niveau.statut == 'publie') or peut_previsualiser(request, objet)) or not fichier_present(objet.video):
         raise Http404
     return reponse_media(objet.video)
 
@@ -178,7 +178,7 @@ def ressource(request, pk):
         and etape_obj.niveau.statut == "publie"
     )
     autorise = (
-        mode_demo(request)
+        contenu_visible(request)
         or contenu_publie
         or peut_previsualiser(request, etape_obj)
     )
