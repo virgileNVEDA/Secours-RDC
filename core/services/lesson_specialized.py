@@ -212,9 +212,7 @@ CONTENUS_SPECIALISES = {
          "Ne forcez pas une personne à raconter l'événement, à participer à un exercice ou à accepter une aide non souhaitée. Proposez des choix simples et respectez sa dignité."),
         ("Savoir orienter",
          "Si la détresse persiste, s'aggrave ou empêche les activités habituelles, encouragez une consultation auprès d'un professionnel de santé mentale ou d'une structure compétente. En cas de danger immédiat, demandez une aide urgente.")
-    ]
-
-
+    ],
     "Chutes et fragilité": [
         ("Repérer les facteurs de chute",
          "Un éclairage insuffisant, des tapis instables, des passages encombrés, des chaussures inadaptées et certains obstacles augmentent le risque de chute. Les facteurs personnels et l'environnement doivent être considérés ensemble."),
