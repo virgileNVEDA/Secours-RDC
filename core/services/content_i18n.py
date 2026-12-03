@@ -56,3 +56,15 @@ def traduire_objets(objets, langue):
 
 def langue_voix(langue):
     return LANGUES_VOIX.get(langue, "fr-FR")
+
+
+def contexte_langue(request):
+    code = langue_active(request)
+    return {
+        "langue_active": code,
+        "langue_voix": langue_voix(code),
+        "nom_langue_active": dict([
+            ("fr", "Français"), ("ln", "Lingala"), ("sw", "Kiswahili"),
+            ("kg", "Kikongo"), ("lua", "Tshiluba"),
+        ]).get(code, "Français"),
+    }
