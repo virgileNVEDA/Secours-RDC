@@ -40,7 +40,7 @@ def decrire_image(chemin_image,
     })
 
 
-def transcrire_audio(fichier):
+def transcrire_audio(fichier, langue='fr'):
     """Audio -> texte avec faster-whisper (optionnel)."""
     try:
         from faster_whisper import WhisperModel
@@ -54,7 +54,10 @@ def transcrire_audio(fichier):
                 tmp.write(chunk)
             tmp_path = tmp.name
         model = WhisperModel("small", device="cpu", compute_type="int8")
-        segments, _ = model.transcribe(tmp_path, language="fr")
+        langues_whisper = {"fr": "fr", "sw": "sw"}
+        code = langues_whisper.get(langue)
+        options = {"language": code} if code else {}
+        segments, _ = model.transcribe(tmp_path, **options)
         return " ".join(s.text for s in segments).strip()
     finally:
         if tmp_path and os.path.exists(tmp_path):
