@@ -33,6 +33,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="traductioncontenu",
-            index=models.Index(fields=["content_type", "object_id", "langue", "statut"], name="core_traduc_content_4c8a7f_idx"),
+            index=models.Index(fields=["content_type", "object_id", "langue", "statut"], name="core_traduc_content_9a0548_idx"),
         ),
     ]
