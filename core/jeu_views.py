@@ -36,11 +36,11 @@ def lancement(request, mode, pk=None, apercu=False):
     theme=None
     if mode=='scenario':
         scenario=get_object_or_404(ScenarioJeu,pk=pk)
-        if not (peut_previsualiser(request,scenario) if apercu else scenario_public(scenario, demo=mode_demo(request))):
+        if not (peut_previsualiser(request,scenario) if apercu else scenario_public(scenario, demo=contenu_visible(request))):
             raise Http404
         titre=scenario.titre
     else:
-        questions=banque(demo=mode_demo(request))
+        questions=banque(demo=contenu_visible(request))
         if mode=='quiz':
             questions=[q for q in questions if q.etape_id==pk]
             theme=questions[0].etape if questions else None
@@ -51,7 +51,7 @@ def lancement(request, mode, pk=None, apercu=False):
     if request.method=='POST':
         try:
             jeton=uuid.UUID(request.POST.get('jeton',''))
-            partie=demarrer(identite(request),jeton,mode,etape_id=pk,scenario=scenario,apercu=apercu,demo=mode_demo(request))
+            partie=demarrer(identite(request),jeton,mode,etape_id=pk,scenario=scenario,apercu=apercu,demo=contenu_visible(request))
             return redirect('partie_jeu',pk=partie.pk)
         except (ValidationError,ValueError,TypeError) as exc:
             erreur=' '.join(exc.messages) if isinstance(exc,ValidationError) else 'Identifiant de lancement invalide.'
@@ -69,11 +69,11 @@ def partie(request, pk):
         try:
             numero=int(request.POST.get('numero','-1'))
             choix=int(request.POST.get('choix','-1'))
-            agir(p.pk,request.POST.get('action',''),numero,choix,demo=mode_demo(request))
+            agir(p.pk,request.POST.get('action',''),numero,choix,demo=contenu_visible(request))
             return redirect('partie_jeu',pk=p.pk)
         except (ValueError,ValidationError) as exc:
             erreur=' '.join(exc.messages) if isinstance(exc,ValidationError) else 'Choix invalide.'
-    valide=sources_valides(p,demo=mode_demo(request))
+    valide=sources_valides(p,demo=contenu_visible(request))
     contexte={'partie':p,'erreur':erreur,'apercu':p.apercu,'sources_valides':valide}
     if p.statut in FINALES:
         reponses=list(p.reponses.all())
@@ -85,7 +85,7 @@ def partie(request, pk):
             ids={q['formation_id'] for q in p.instantane.get('questions',[])}
             if p.scenario_id and p.scenario.formation_id:
                 ids.add(p.scenario.formation_id)
-            filtres = {} if mode_demo(request) else {'statut': 'publie'}
+            filtres = {} if contenu_visible(request) else {'statut': 'publie'}
             contexte['formations']=NiveauFormation.objects.filter(pk__in=ids,**filtres)
             if p.mode=='scenario':
                 contexte['bilan_scenario']=p.instantane['graphe']['noeuds'][p.noeud_courant]['bilan']
