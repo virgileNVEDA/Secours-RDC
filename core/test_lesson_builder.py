@@ -55,6 +55,25 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
         self.assertIn("produit dans une bouteille d'eau ou de boisson", contenu)
         self.assertIn("Exercice d'observation", contenu)
 
+    def test_integre_les_lecons_de_prevention_communautaire_et_routiere(self):
+        cas = [
+            ("Prévenir les collisions", "Adoptez une conduite prévisible"),
+            ("Sécuriser une scène routière", "Ne pas devenir une seconde victime"),
+            ("Identifier les risques locaux", "Construire une carte simple des risques"),
+            ("Préparer un plan familial", "Choisir des points de rendez-vous"),
+            ("Repérer les dangers d'un établissement", "Tenir un registre de prévention"),
+            ("Organiser les rôles", "Définir une coordination simple"),
+            ("Protection et information communautaire", "Diffuser des messages fiables"),
+            ("Écoute et soutien de base", "Écouter sans forcer le récit"),
+            ("Hygiène des mains et environnement", "Comprendre les moments importants"),
+            ("Comprendre les réactions au stress", "Reconnaître des réactions possibles"),
+        ]
+        for titre, sous_partie in cas:
+            with self.subTest(titre=titre):
+                contenu = construire_contenu_pedagogique(self.niveau, titre, [], [], [])
+                self.assertIn("APPROFONDISSEMENTS SPÉCIALISÉS", contenu)
+                self.assertIn(sous_partie, contenu)
+
     def test_les_lecons_de_secours_portent_une_note_de_securite_renforcee(self):
         niveau_secours = SimpleNamespace(
             titre="Premiers secours",
