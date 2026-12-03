@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.contrib.contenttypes.models import ContentType
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.exceptions import ValidationError
 from .content_storage import pedagogical_storage
@@ -437,3 +438,33 @@ class RessourcePedagogique(models.Model):
 
     def __str__(self):
         return f"{self.titre} — {self.etape}"
+
+
+class TraductionContenu(models.Model):
+    """Traduction éditoriale d'un objet : seuls les contenus validés sont servis au public."""
+    LANGUES = [
+        ("ln", "Lingala"), ("sw", "Kiswahili"),
+        ("kg", "Kikongo"), ("lua", "Tshiluba"),
+    ]
+    STATUTS = [
+        ("brouillon", "Brouillon"), ("revue", "En revue"),
+        ("validee", "Validée linguistiquement"),
+    ]
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveBigIntegerField()
+    langue = models.CharField(max_length=5, choices=LANGUES)
+    champs = models.JSONField(default=dict, help_text="Objet JSON : titre, contenu, objectifs, points_cles, texte, question, options, explication, etc.")
+    statut = models.CharField(max_length=12, choices=STATUTS, default="brouillon")
+    note_revue = models.TextField(blank=True)
+    modifie_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("content_type", "object_id", "langue"), name="traduction_unique_objet_langue")
+        ]
+        indexes = [models.Index(fields=("content_type", "object_id", "langue", "statut"))]
+        verbose_name = "traduction de contenu"
+        verbose_name_plural = "Traductions de contenus"
+
+    def __str__(self):
+        return f"{self.content_type} #{self.object_id} — {self.langue} ({self.statut})"
