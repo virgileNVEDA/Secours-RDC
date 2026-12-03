@@ -35,6 +35,6 @@ class DemoCacheMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if mode_demo(request):
+        if contenu_visible(request):
             response['Cache-Control'] = 'private, no-store'
         return response
