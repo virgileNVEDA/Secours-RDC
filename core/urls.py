@@ -14,6 +14,7 @@ urlpatterns = [
     path("formation/media/fichier/<path:name>", formation_views.fichier_prive, name="formation_fichier"),
     path("formation/niveau/<int:pk>/", formation_views.niveau, name="niveau"),
     path("formation/etape/<int:pk>/", formation_views.etape, name="etape"),
+    path("formation/etape/<int:pk>/pdf/", formation_views.pdf_lecon, name="pdf_lecon"),
     path("chat/", views.chat, name="chat"),
     path("salubrite/", views.salubrite, name="salubrite"),
     path("jeu/", jeu_views.jeu, name="jeu"),
