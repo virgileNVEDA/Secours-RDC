@@ -258,3 +258,17 @@ class RessourcePedagogiqueAdmin(admin.ModelAdmin):
     autocomplete_fields = ("etape",)
     list_select_related = ("etape", "etape__niveau")
     ordering = ("etape__niveau__numero", "etape__numero", "ordre")
+
+
+@admin.register(models.TraductionContenu)
+class TraductionContenuAdmin(admin.ModelAdmin):
+    list_display = ("content_type", "object_id", "langue", "statut", "modifie_le")
+    list_filter = ("langue", "statut", "content_type")
+    search_fields = ("note_revue",)
+    readonly_fields = ("modifie_le",)
+    ordering = ("content_type", "object_id", "langue")
+    fieldsets = (
+        ("Cible de la traduction", {"fields": ("content_type", "object_id", "langue")}),
+        ("Contenu traduit", {"fields": ("champs",), "description": "JSON des champs traduits. Seules les traductions au statut « Validée linguistiquement » sont visibles par les utilisateurs."}),
+        ("Relecture", {"fields": ("statut", "note_revue", "modifie_le")}),
+    )
