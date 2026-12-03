@@ -57,7 +57,7 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
 
     def test_integre_les_lecons_de_prevention_communautaire_et_routiere(self):
         cas = [
-            ("Prévenir les collisions", "Adoptez une conduite prévisible"),
+            ("Prévenir les collisions", "Adopter une conduite prévisible"),
             ("Sécuriser une scène routière", "Ne pas devenir une seconde victime"),
             ("Identifier les risques locaux", "Construire une carte simple des risques"),
             ("Préparer un plan familial", "Choisir des points de rendez-vous"),
