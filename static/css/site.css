@@ -49,3 +49,47 @@ summary { cursor:pointer; min-height:44px; padding:8px 0; font-weight:650; }
 .language-picker button{border:0;border-radius:8px;padding:8px 11px;background:#ffc934;color:#17375e;font-weight:800;cursor:pointer}
 .language-notice{max-width:1200px;margin:0 auto;padding:0 24px 10px;color:#e3edff;font-size:.72rem}
 @media(max-width:767px){.header-inner{gap:10px}.language-picker{width:100%;justify-content:flex-start;padding-left:58px}.language-notice{padding:0 16px 10px;font-size:.68rem}}
+
+
+/* Lisibilité des avertissements dans les bannières foncées. */
+.page-banner .notice,
+.hero .notice,
+.formation-hero .notice {
+    background: #fff4cf;
+    color: #392900;
+    border-left: 5px solid #b77900;
+}
+.page-banner .notice strong,
+.hero .notice strong,
+.formation-hero .notice strong {
+    color: #392900;
+}
+.lesson-audio-controls {
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+}
+.lesson-audio-controls .button {
+    min-height: 52px;
+}
+#lesson-audio-status {
+    flex: 1 1 100%;
+    color: #334b66;
+    font-weight: 600;
+}
+@media (max-width: 767px) {
+    .lesson-audio-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lesson-audio-controls .button {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 10px;
+        overflow-wrap: anywhere;
+    }
+    #lesson-audio-status {
+        grid-column: 1 / -1;
+        padding: 8px 2px;
+    }
+}
