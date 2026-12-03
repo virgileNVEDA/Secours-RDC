@@ -47,3 +47,121 @@
 /* Toutes les illustrations de l'accueil sont servies localement par Django. */
 .home-hero-art>img{content:url("../images/academy/first-aid.svg")}
 .home-community-card>img{content:url("../images/academy/community.svg")}
+
+
+/* Accueil inspiré de la maquette mobile : une actualité claire et des accès directs. */
+.home-hero-actions {
+    margin-top: 24px;
+}
+.home-hero-actions .home-primary-action {
+    min-width: 190px;
+}
+.home-featured {
+    margin: 22px 0 24px;
+    padding: 18px;
+    border: 1px solid #e0e9f4;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px #073b800b;
+}
+.home-featured-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+.home-featured-heading h2 {
+    margin: 0;
+    color: #102f54;
+    font-size: 1.15rem;
+}
+.home-featured-heading>span {
+    color: #0b559e;
+    font-size: .75rem;
+    font-weight: 750;
+}
+.home-featured-story {
+    display: grid;
+    grid-template-columns: minmax(150px,.8fr) minmax(0,1.5fr);
+    gap: 18px;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+}
+.home-featured-visual {
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background:
+      radial-gradient(circle at 72% 22%,#ffffff3d 0 12%,transparent 13%),
+      linear-gradient(140deg,#eaf3ff,#c9def7 55%,#9dbfe8);
+    color: #d60935;
+}
+.home-featured-visual span {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 8px 22px #073b8020;
+    font-size: 2.6rem;
+}
+.home-featured-copy { min-width: 0; }
+.home-featured-tag {
+    color: #0a579c;
+    font-size: .65rem;
+    font-weight: 850;
+    letter-spacing: .08em;
+}
+.home-featured-copy h3 {
+    margin: 7px 0;
+    color: #102f54;
+    font-size: 1.15rem;
+}
+.home-featured-copy p {
+    margin: 0 0 10px;
+    color: #697d95;
+    font-size: .82rem;
+    line-height: 1.55;
+}
+.home-featured-copy strong {
+    color: #0753a1;
+    font-size: .78rem;
+}
+.home-featured-copy strong span { margin-left: 5px; }
+.home-shortcut {
+    border: 0;
+    color: #fff;
+    min-height: 94px;
+}
+.home-shortcut strong { color: #fff; font-size: .9rem; }
+.home-shortcut small { color: #ffffffdf; font-size: .68rem; }
+.home-shortcut>b { color: #ffffffd9; }
+.home-shortcut .shortcut-icon {
+    color: #fff;
+    background: #ffffff26;
+}
+.shortcut-sos { background: linear-gradient(145deg,#e51b45,#b80731); }
+.shortcut-training { background: linear-gradient(145deg,#1687dc,#0753a1); }
+.shortcut-games { background: linear-gradient(145deg,#35b95f,#138343); }
+.shortcut-progress { background: linear-gradient(145deg,#a94bd0,#6733a6); }
+.home-shortcut:hover { filter: brightness(1.04); }
+@media(max-width:640px) {
+    .home-hero-actions { display: flex; }
+    .home-hero-actions .home-primary-action { width: 100%; }
+    .home-featured { padding: 14px; margin: 16px 0 18px; }
+    .home-featured-story { grid-template-columns: 112px minmax(0,1fr); gap: 12px; }
+    .home-featured-visual { min-height: 128px; }
+    .home-featured-visual span { width: 58px; height: 58px; font-size: 2rem; }
+    .home-featured-copy h3 { font-size: .9rem; }
+    .home-featured-copy p { font-size: .7rem; }
+    .home-featured-copy strong { font-size: .68rem; }
+    .home-featured-tag { font-size: .54rem; }
+    .home-featured-heading h2 { font-size: 1rem; }
+    .home-featured-heading>span { font-size: .65rem; }
+    .home-shortcuts { margin-top: 16px; }
+    .home-shortcut { min-height: 84px; }
+}
