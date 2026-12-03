@@ -3,14 +3,14 @@ from django.db import transaction
 from django.utils import timezone
 from core.models import NiveauFormation, ProgressionUtilisateur
 from django.urls import reverse
-from .demo import mode_demo
+from .demo import contenu_visible
 
 
 def identite(request):
     if not request.session.session_key:
         request.session.create()
     # La session reste l'identité de référence ; le lien compte est prêt pour une fusion future.
-    return ('demo:' if mode_demo(request) else '') + request.session.session_key
+    return ('demo:' if contenu_visible(request) else '') + request.session.session_key
 
 
 def redigee(etape):
