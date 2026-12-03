@@ -7,7 +7,7 @@ from django.http import Http404, FileResponse
 from django.urls import reverse
 from core.models import SectionLecon, RessourcePedagogique
 from django.views.decorators.cache import never_cache
-from core.services.demo import mode_demo
+from core.services.demo import contenu_visible
 
 
 def peut_previsualiser(request, obj):
@@ -51,7 +51,7 @@ def demonstration(request):
 
 @require_GET
 def niveau(request, pk):
-    filtres = {} if mode_demo(request) else {'statut': 'publie'}
+    filtres = {} if contenu_visible(request) else {'statut': 'publie'}
     objet = get_object_or_404(NiveauFormation, pk=pk, **filtres)
     contexte = catalogue(request, demonstration=objet.demonstration)
     contexte["niveau"] = next(n for n in contexte["niveaux"] if n.pk == pk)
