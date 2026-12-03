@@ -19,10 +19,12 @@ def peut_previsualiser(request, obj):
 
 def contexte_lecteur(etape, langue="fr"):
     traduction_etape = obtenir_traduction(etape, langue)
+    traduction_niveau = obtenir_traduction(etape.niveau, langue)
+    appliquer_traduction(etape.niveau, langue)
     appliquer_traduction(etape, langue)
     sections = traduire_objets(list(etape.sections.all()), langue)
     questions = traduire_objets(list(etape.questions.all()), langue)
-    traduction_complete = (langue == "fr" or ("titre" in traduction_etape and all("titre" in obtenir_traduction(section, langue) and "texte" in obtenir_traduction(section, langue) for section in sections)))
+    traduction_complete = (langue == "fr" or (all(cle in traduction_etape for cle in ("titre", "contenu", "objectifs", "points_cles")) and ("titre" in traduction_niveau and "description" in traduction_niveau) and all("titre" in obtenir_traduction(section, langue) and "texte" in obtenir_traduction(section, langue) for section in sections)))
     etape.audio_locale = langue_voix(langue) if traduction_complete and langue != "fr" else "fr-FR"
     etape.traduction_complete = traduction_complete
     for section in sections:
