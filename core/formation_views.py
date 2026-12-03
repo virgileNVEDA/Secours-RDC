@@ -90,7 +90,7 @@ def etape(request, pk):
     contexte['evaluation'] = next((e for e in etapes if e.niveau_id == actuelle.niveau_id and e.type_etape == 'quiz' and e.prete), None)
     if request.method == "POST":
         if actuelle.type_etape == "quiz":
-            score, corrections = corriger(actuelle, request.POST)
+            score, corrections = corriger(actuelle, request.POST, langue=langue_active(request))
             reussi = score >= actuelle.niveau.seuil_reussite
             enregistrer(request, actuelle, score, reussi)
             # Correction rendue immédiatement : aucun GET d'achèvement.
