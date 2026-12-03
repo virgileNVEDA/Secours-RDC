@@ -332,9 +332,7 @@ CONTENUS_SPECIALISES = {
          "Désignez des personnes formées pour accompagner celles qui le souhaitent. Demandez leur accord et prévoyez une solution de remplacement si l'accompagnateur habituel est absent."),
         ("Éviter la discrimination",
          "L'aide doit être organisée selon les besoins et la sécurité, sans exclusion fondée sur l'âge, le handicap, la langue, l'origine ou la situation sociale.")
-    ]
-
-
+    ],
     "Comprendre les plaies": [
         ("Observer une plaie sans l'explorer", "Décrivez la localisation, l'aspect général et les circonstances sans introduire d'objet, sonder la profondeur ni retirer un corps étranger. Une apparence limitée ne permet pas toujours d'évaluer la gravité."),
         ("Réduire l'exposition au sang", "Évitez tout contact direct avec le sang et les liquides biologiques. Utilisez une protection adaptée disponible et appliquez les règles d'hygiène des mains. Signalez toute exposition accidentelle à un professionnel."),
