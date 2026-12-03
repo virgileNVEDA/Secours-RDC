@@ -56,6 +56,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "core.services.demo.contexte_demo",
+                "core.services.content_i18n.contexte_langue",
                 "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
