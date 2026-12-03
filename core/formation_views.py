@@ -10,14 +10,21 @@ from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
 from xml.sax.saxutils import escape
 from core.services.demo import contenu_visible
+from core.services.content_i18n import langue_active, appliquer_traduction, obtenir_traduction, traduire_objets, langue_voix
 
 
 def peut_previsualiser(request, obj):
     return request.user.is_active and request.user.is_staff and request.user.has_perm(f'core.view_{obj._meta.model_name}')
 
 
-def contexte_lecteur(etape):
-    sections = list(etape.sections.all())
+def contexte_lecteur(etape, langue="fr"):
+    traduction_etape = obtenir_traduction(etape, langue)
+    appliquer_traduction(etape, langue)
+    sections = traduire_objets(list(etape.sections.all()), langue)
+    questions = traduire_objets(list(etape.questions.all()), langue)
+    traduction_complete = (langue == "fr" or ("titre" in traduction_etape and all("titre" in obtenir_traduction(section, langue) and "texte" in obtenir_traduction(section, langue) for section in sections)))
+    etape.audio_locale = langue_voix(langue) if traduction_complete and langue != "fr" else "fr-FR"
+    etape.traduction_complete = traduction_complete
     for section in sections:
         section.illustration_url = reverse('formation_image', args=['section', section.pk]) if fichier_present(section.illustration) else ''
     # MODIFICATION DE VIRGILE — supports complémentaires de la leçon.
@@ -33,7 +40,7 @@ def contexte_lecteur(etape):
             ressource.media_url = ressource.url_externe
     return {'sections': sections, 'ressources': ressources, 'objectifs': etape.objectifs.splitlines(),
             'points_cles': etape.points_cles.splitlines(),
-            'video_url': reverse('formation_video', args=[etape.pk]) if fichier_present(etape.video) else ''}
+            'video_url': reverse('formation_video', args=[etape.pk]) if fichier_present(etape.video) else '', 'questions': questions}
 
 
 @require_GET
@@ -72,7 +79,7 @@ def etape(request, pk):
         return render(request, "formation/indisponible.html", {"etape": actuelle}, status=403)
     contexte.update(etape=actuelle, precedente=etapes[index-1] if index else None,
                     suivante=etapes[index+1] if index+1 < len(etapes) else None)
-    contexte.update(contexte_lecteur(actuelle))
+    contexte.update(contexte_lecteur(actuelle, langue_active(request)))
     contexte['evaluation'] = next((e for e in etapes if e.niveau_id == actuelle.niveau_id and e.type_etape == 'quiz' and e.prete), None)
     if request.method == "POST":
         if actuelle.type_etape == "quiz":
@@ -111,10 +118,14 @@ def pdf_lecon(request, pk):
         EtapeNiveau.objects.select_related('niveau').prefetch_related('sections'),
         pk=pk, type_etape='lecon', **filtres
     )
+    langue = langue_active(request)
+    appliquer_traduction(objet.niveau, langue)
+    appliquer_traduction(objet, langue)
+    sections_pdf = traduire_objets(list(objet.sections.all()), langue)
 
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = (
-        f'attachment; filename="secours-rdc-lecon-{slugify(objet.titre) or objet.pk}.pdf"'
+        f'attachment; filename="secours-afrique-lecon-{slugify(objet.titre) or objet.pk}.pdf"'
     )
 
     font_dir = __import__('os').path.join(__import__('os').path.dirname(__import__('reportlab').__file__), 'fonts')
@@ -151,7 +162,7 @@ def pdf_lecon(request, pk):
         return Paragraph(escape(str(value or '')).replace('\\n', '<br/>'), styles[style])
 
     story = [
-        para('SECOURS RDC · FICHE PÉDAGOGIQUE', 'SecoursSmall'),
+        para(f'SECOURS AFRIQUE · FICHE PÉDAGOGIQUE · {langue.upper()}', 'SecoursSmall'),
         Spacer(1, 2*mm),
         para(objet.titre, 'SecoursTitle'),
         para(f'Parcours {objet.niveau.numero} — {objet.niveau.titre}', 'SecoursBody'),
@@ -165,7 +176,7 @@ def pdf_lecon(request, pk):
     if objet.contenu.strip():
         story.append(para('Présentation', 'SecoursHeading'))
         story.append(para(objet.contenu))
-    for index, section in enumerate(objet.sections.all(), start=1):
+    for index, section in enumerate(sections_pdf, start=1):
         story.append(para(f'{index}. {section.titre}', 'SecoursHeading'))
         story.append(para(section.texte))
     points = [x.strip() for x in objet.points_cles.splitlines() if x.strip()]
@@ -185,7 +196,7 @@ def pdf_lecon(request, pk):
     document = SimpleDocTemplate(
         response, pagesize=A4, rightMargin=18*mm, leftMargin=18*mm,
         topMargin=16*mm, bottomMargin=16*mm,
-        title=objet.titre, author='Secours RDC'
+        title=objet.titre, author='Secours Afrique'
     )
     document.build(story)
     return response
@@ -210,7 +221,7 @@ def apercu_etape(request, pk):
     objet = get_object_or_404(EtapeNiveau, pk=pk)
     if not peut_previsualiser(request, objet):
         raise Http404
-    contexte = {'etape': objet, 'apercu': True, **contexte_lecteur(objet)}
+    contexte = {'etape': objet, 'apercu': True, **contexte_lecteur(objet, langue_active(request))}
     return render(request, 'formation/etape.html', contexte)
 
 
