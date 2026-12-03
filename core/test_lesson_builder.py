@@ -125,3 +125,34 @@ class ConstruireContenuPedagogiqueTests(SimpleTestCase):
 
         self.assertIn("règles de sécurité de votre établissement", contenu)
         self.assertIn("Comprendre les notions essentielles", contenu)
+
+    def test_integre_les_approfondissements_du_catalogue_complementaire(self):
+        titres = [
+            "Comprendre les plaies",
+            "Conduite devant un saignement",
+            "Surveillance et transmission",
+            "Reconnaître une brûlure",
+            "Premiers réflexes prudents",
+            "Quand demander une aide urgente",
+            "Reconnaître l'étouffement",
+            "Conduite encadrée",
+            "Prévention de l'étouffement",
+            "Reconnaître un arrêt cardiaque possible",
+            "RCP : apprentissage pratique",
+            "Défibrillateur automatisé externe",
+            "Reconnaître un AVC",
+            "Douleur thoracique et infarctus possible",
+            "Convulsions et troubles neurologiques",
+            "Reconnaître un traumatisme",
+            "Protéger sans déplacer inutilement",
+            "Transmission et suivi",
+            "Particularités de l'enfant",
+            "Urgences fréquentes",
+            "Prévention et environnement sûr",
+            "Prévenir les départs de feu",
+            "Orienter et protéger",
+        ]
+        for titre in titres:
+            with self.subTest(titre=titre):
+                contenu = construire_contenu_pedagogique(self.niveau, titre, [], [], [])
+                self.assertIn("APPROFONDISSEMENTS SPÉCIALISÉS", contenu)
