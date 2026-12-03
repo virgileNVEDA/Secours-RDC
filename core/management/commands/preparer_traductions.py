@@ -4,7 +4,7 @@ from django.contrib.contenttypes.models import ContentType
 
 from core.models import (
     TraductionContenu, NiveauFormation, EtapeNiveau, SectionLecon,
-    QuestionQuiz, ScenarioJeu, NoeudScenario, ChoixScenario, GuidePremiersSecours,
+    QuestionQuiz, ScenarioJeu, NoeudScenario, ChoixScenario, GuidePremiersSecours, CategorieUrgence,
 )
 
 
@@ -14,6 +14,7 @@ CIBLES = {
     SectionLecon: ("titre", "texte", "legende", "illustration_alt"),
     QuestionQuiz: ("question", "options", "explication"),
     GuidePremiersSecours: ("titre", "etapes", "signes_alerte"),
+    CategorieUrgence: ("nom", "mots_cles", "description"),
     ScenarioJeu: ("titre", "description"),
     NoeudScenario: ("titre", "contexte", "bilan"),
     ChoixScenario: ("texte", "consequence", "explication"),
