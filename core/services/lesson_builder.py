@@ -76,4 +76,4 @@ def construire_contenu_pedagogique(niveau, titre, objectifs, sections, points):
         ("Ce support est un document d'apprentissage introductif. Adaptez les exemples aux règles de "
          "sécurité de votre établissement et aux consignes des autorités compétentes.")
     ]
-    return "\\n".join(lignes)
+    return "\n".join(lignes)
