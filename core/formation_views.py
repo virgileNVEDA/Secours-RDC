@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
 from xml.sax.saxutils import escape
 from core.services.demo import contenu_visible
-from core.services.content_i18n import langue_active, appliquer_traduction, obtenir_traduction, traduire_objets, langue_voix
+from core.services.content_i18n import langue_active, appliquer_traduction_complete, obtenir_traduction, traduire_objets, langue_voix
 
 
 def peut_previsualiser(request, obj):
@@ -20,11 +20,15 @@ def peut_previsualiser(request, obj):
 def contexte_lecteur(etape, langue="fr"):
     traduction_etape = obtenir_traduction(etape, langue)
     traduction_niveau = obtenir_traduction(etape.niveau, langue)
-    appliquer_traduction(etape.niveau, langue)
-    appliquer_traduction(etape, langue)
-    sections = traduire_objets(list(etape.sections.all()), langue)
-    questions = traduire_objets(list(etape.questions.all()), langue)
-    traduction_complete = (langue == "fr" or (all(cle in traduction_etape for cle in ("titre", "contenu", "objectifs", "points_cles")) and ("titre" in traduction_niveau and "description" in traduction_niveau) and all("titre" in obtenir_traduction(section, langue) and "texte" in obtenir_traduction(section, langue) for section in sections)))
+    appliquer_traduction_complete(etape.niveau, langue, ("titre", "description"))
+    appliquer_traduction_complete(etape, langue, ("titre", "contenu", "objectifs", "points_cles"))
+    sections = list(etape.sections.all())
+    for section in sections:
+        appliquer_traduction_complete(section, langue, ("titre", "texte"))
+    questions = list(etape.questions.all())
+    for question in questions:
+        appliquer_traduction_complete(question, langue, ("question", "options", "explication"))
+    traduction_complete = (langue == "fr" or (etape._traduction_disponible and etape.niveau._traduction_disponible and all(getattr(section, "_traduction_disponible", False) for section in sections)))
     etape.audio_locale = langue_voix(langue) if traduction_complete and langue != "fr" else "fr-FR"
     etape.traduction_complete = traduction_complete
     for section in sections:
@@ -121,9 +125,11 @@ def pdf_lecon(request, pk):
         pk=pk, type_etape='lecon', **filtres
     )
     langue = langue_active(request)
-    appliquer_traduction(objet.niveau, langue)
-    appliquer_traduction(objet, langue)
-    sections_pdf = traduire_objets(list(objet.sections.all()), langue)
+    appliquer_traduction_complete(objet.niveau, langue, ("titre", "description"))
+    appliquer_traduction_complete(objet, langue, ("titre", "contenu", "objectifs", "points_cles"))
+    sections_pdf = list(objet.sections.all())
+    for section in sections_pdf:
+        appliquer_traduction_complete(section, langue, ("titre", "texte"))
 
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = (
