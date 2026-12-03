@@ -50,7 +50,7 @@
             <span id="lesson-audio-status" class="help-text" role="status" aria-live="polite"></span>
         </div>
     {% endif %}
-    <article id="lecture" class="card lesson">
+    <article id="lecture" class="card lesson" data-speech-locale="{{ etape.audio_locale|default:'fr-FR' }}" data-interface-language="{{ langue_active|default:'fr' }}">
         <p class="eyebrow">
             Étape {{ etape.numero }} · {{ etape.get_type_etape_display }}
             {% if etape.niveau.demonstration %} · Démonstration non clinique{% endif %}
@@ -205,7 +205,7 @@
             </p>
             <form method="post">
                 {% csrf_token %}
-                {% for question in etape.questions.all %}
+                {% for question in questions %}
                     <fieldset>
                         <legend>{{ forloop.counter }}. {{ question.question }}</legend>
                         {% for option in question.options %}
