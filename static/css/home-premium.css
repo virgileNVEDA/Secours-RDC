@@ -174,3 +174,24 @@
  .home-featured-visual, .home-featured-visual img { min-height:128px; }
  .home-shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Accueil : photographie réelle et mouvement doux, sans gêner la lecture. */
+.home-hero-art>img{
+  animation:home-photo-drift 18s ease-in-out infinite alternate;
+  object-position:center 48%;
+}
+.home-hero-art{overflow:visible}
+.home-hero-art::after{
+  content:"FORMATION AUX PREMIERS SECOURS";
+  position:absolute;z-index:2;right:12px;top:12px;
+  padding:7px 11px;border:1px solid #ffffff75;border-radius:99px;
+  background:#062958c9;color:#fff;font-size:.62rem;font-weight:850;letter-spacing:.08em;
+  backdrop-filter:blur(8px)
+}
+@keyframes home-photo-drift{
+  from{transform:scale(1) translateY(0)}
+  to{transform:scale(1.035) translateY(-3px)}
+}
+.home-community-card>img{content:none;object-fit:cover;opacity:.38;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.home-hero-art>img{animation:none}}
