@@ -605,16 +605,22 @@ function speakResponse(text) {
     );
 
 
-  utterance.lang = responseBox.dataset.voiceLocale || "fr-FR";
-
-
-  utterance.rate =
-    0.95;
-
-
-  speechSynthesis.speak(
-    utterance
-  );
+  const locale = responseBox.dataset.voiceLocale || "fr-FR";
+  utterance.lang = locale;
+  utterance.rate = 0.95;
+  const base = locale.toLowerCase().split(/[-_]/)[0];
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(item => item.lang.toLowerCase() === locale.toLowerCase())
+    || voices.find(item => item.lang.toLowerCase().startsWith(base + "-") || item.lang.toLowerCase().startsWith(base + "_"));
+  const audioStatus = document.getElementById("sos-audio-status");
+  if (voice) {
+    utterance.voice = voice;
+    if (audioStatus) audioStatus.textContent = "";
+  } else if (base !== "fr") {
+    if (audioStatus) audioStatus.textContent = "Aucune voix " + locale + " n’est installée sur cet appareil. La réponse reste lisible à l’écran.";
+    return;
+  }
+  speechSynthesis.speak(utterance);
 
 }
 
