@@ -40,3 +40,12 @@ summary { cursor:pointer; min-height:44px; padding:8px 0; font-weight:650; }
 @media(max-width:767px) { .reader-layout { grid-template-columns:1fr; } .reader-outline { position:static; } .reader-outline a { padding:8px 0; } .lesson-section { scroll-margin-top:12px; } .reader-navigation { align-items:stretch; flex-direction:column; } }
 
 .demo-banner{background:#fff2c5;color:#3b2a00;border-bottom:2px solid #bc8700;padding:1rem 0}.demo-banner p{margin:.4rem 0 0;font-size:.9rem}
+
+/* Sélecteur des premières langues d'interface */
+.header-inner{flex-wrap:wrap}
+.language-picker{display:flex;align-items:center;gap:7px;color:#fff;font-size:.78rem}
+.language-picker label{font-weight:700}
+.language-picker select{max-width:130px;border:1px solid #d6e3f5;border-radius:8px;padding:8px;background:#fff;color:#17375e}
+.language-picker button{border:0;border-radius:8px;padding:8px 11px;background:#ffc934;color:#17375e;font-weight:800;cursor:pointer}
+.language-notice{max-width:1200px;margin:0 auto;padding:0 24px 10px;color:#e3edff;font-size:.72rem}
+@media(max-width:767px){.header-inner{gap:10px}.language-picker{width:100%;justify-content:flex-start;padding-left:58px}.language-notice{padding:0 16px 10px;font-size:.68rem}}
